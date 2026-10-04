@@ -1,0 +1,9 @@
+A nine-week, fully remote, open-source challenge running October 14 to December 16, 2026. Teams build transparent tools that estimate how state-level housing reforms are likely to affect housing supply.
+The U.S. housing shortage is estimated at 1.2 to 4.7 million homes. States are actively weighing reforms to close that gap, but the people making those decisions rarely have accessible, transparent tools to estimate what a given reform would actually do, which leaves high-stakes choices resting on anecdote and instinct. The Challenge exists to build those tools in the open and put them directly in decision-makers’ hands.
+
+What are we being asked to build?
+A transparent, replicable, explainable tool: a simulator, dashboard, model, or analytical tool that estimates how housing reforms affect housing production or aggregate housing stock at the state level, measured against a baseline. Every tool models a baseline plus at least three of five benchmark reform scenarios, which keeps submissions comparable to one another. The scenarios and their shared modeling assumptions are defined in the participant handbook. Teams are encouraged to add scenarios reflecting live policy debates in the state they choose.
+We’re methodology-agnostic. Your tool might be an econometric model, a pro forma simulator, a rule-based policy engine, a geospatial analysis, or something we haven’t imagined. What matters is that it rigorously and transparently addresses real policy questions and is usable by the people it’s built for.
+
+What do we submit?
+A working tool, a slide deck, a five-minute demo video, a Model and Assumptions Overview, your source code in a public repository, a Software Bill of Materials (SBOM), and a short non-technical comparison of the scenarios you modeled. Full specifications are in the [Official Rules](https://housingchallenge.turnout.rocks/rules.html).
