@@ -112,7 +112,10 @@ is also saved in `AGENTS.md` for future assistant work.
 - License remains to be selected before publishing code, using the challenge's
   permitted licenses.
 - Private GitHub repository: [TinaPStacy/State-housing-supply](https://github.com/TinaPStacy/State-housing-supply).
-- Initial upload is in progress.
+- Project skeleton uploaded through the connected GitHub account.
+- Local `origin` points to the private repository. Command-line push requires
+  GitHub authentication for this account. Local and remote initial commits
+  have separate histories; use a fresh clone for ongoing Git-based work.
 
 ## References
 
@@ -138,12 +141,11 @@ storage rules, and API workflow to this README. Reviewed the linked World Bank
 guidance and verified the required sections. Data sources and software
 requirements remain pending until analysis begins.
 
-
 ### 2026-10-04: Folder placeholders and GitHub preparation
 
 Replaced folder placeholders with blank `.empty` files in `data/`, `code/`,
-and `output/`. Verified that each file is zero bytes. GitHub creation and upload
-are being completed using the existing private GitHub repository.
+and `output/`. Verified that each file is zero bytes. Uploaded the skeleton
+to the existing private GitHub repository.
 
 ### 2026-10-04: Challenge brief
 
@@ -151,3 +153,11 @@ Saved the supplied challenge details in `project_details.txt` and linked the
 file here. The text includes the project purpose, modeling expectations,
 and submission deliverables. Verified that the file contains the supplied text.
 
+### 2026-10-04: Private GitHub repository
+
+Kept `TinaPStacy/State-housing-supply` private as requested and uploaded the
+seven skeleton files through the connected GitHub account. Linked local
+`origin` to that repository. Verified repository visibility and uploaded files.
+Command-line push authentication still needs configuration for this account.
+Local and remote initial commits have separate histories; clone the GitHub
+repository for ongoing Git-based work.
