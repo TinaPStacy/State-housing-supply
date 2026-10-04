@@ -111,7 +111,8 @@ is also saved in `AGENTS.md` for future assistant work.
 - R is preferred; versions, packages, state, and scenarios remain pending.
 - License remains to be selected before publishing code, using the challenge's
   permitted licenses.
-- GitHub creation and upload are pending authentication.
+- Private GitHub repository: [TinaPStacy/State-housing-supply](https://github.com/TinaPStacy/State-housing-supply).
+- Initial upload is in progress.
 
 ## References
 
@@ -142,10 +143,11 @@ requirements remain pending until analysis begins.
 
 Replaced folder placeholders with blank `.empty` files in `data/`, `code/`,
 and `output/`. Verified that each file is zero bytes. GitHub creation and upload
-are pending sign-in; no remote repository has been created yet.
+are being completed using the existing private GitHub repository.
 
 ### 2026-10-04: Challenge brief
 
 Saved the supplied challenge details in `project_details.txt` and linked the
 file here. The text includes the project purpose, modeling expectations,
 and submission deliverables. Verified that the file contains the supplied text.
+
