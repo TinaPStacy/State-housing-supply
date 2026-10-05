@@ -1,0 +1,2 @@
+"filename","source_url","retrieved_date","vintage","md5","rights"
+"pep_housing_2019.csv","https://api.census.gov/data/2019/pep/housing?get=NAME,HUEST,DATE_CODE,DATE_DESC&for=state:*&DATE_CODE=3:12","2026-10-05",2019,"de26dbe7e523ec7e6613f00ccf63ef1f","Public federal data; Census attribution retained"

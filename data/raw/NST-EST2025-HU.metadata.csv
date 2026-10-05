@@ -1,0 +1,2 @@
+source_url,source_filename,retrieved_utc,source_sha256,csv_md5,stored_format
+https://www2.census.gov/programs-surveys/popest/tables/2020-2025/housing/totals/NST-EST2025-HU.xlsx,NST-EST2025-HU.xlsx,2026-10-05T11:04:05.936017+00:00,a1ff31e0dc318bb00e4ac546dbba45601adb17ab56f31893e01fc29b072f94a8,e9d5fc69822ae6f3089ffb7fe35966a0,CSV conversion of first worksheet; no Excel stored

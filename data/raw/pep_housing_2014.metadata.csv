@@ -1,0 +1,2 @@
+"source_url","vintage","retrieved_date","csv_md5"
+"https://api.census.gov/data/2014/pep/housing?get=STNAME,HUEST,DATE_&for=state:*&DATE_=3:7",2014,"2026-10-05","7c90f1161d0123930b03ccdb42852f92"

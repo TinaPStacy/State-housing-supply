@@ -1,0 +1,2 @@
+source_url,source_filename,retrieved_utc,source_sha256,csv_md5,stored_format
+https://www2.census.gov/programs-surveys/popest/tables/2010-2020/intercensal/housing/nst-est2020int-hu.xlsx,nst-est2020int-hu.xlsx,2026-10-05T11:04:05.239958+00:00,0d48d13ac5504f67b2391229e419208bee789158ddbbc5bc9e80ab636b7aebab,f330a9c25c9a97ac86125164b27731ae,CSV conversion of first worksheet; no Excel stored

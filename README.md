@@ -2,6 +2,26 @@
 
 ## Overview
 
+Task history, October 5: archived authorized Census tables as CSV,
+verified source checksums and state-to-national totals, audited the 2020
+boundary, and generated 1,020 state/model/horizon baseline candidates.
+Baseline tests and candidate uniqueness/coverage checks passed.
+
+**Estimation update, October 5, 2026:** The first all-state baseline audit
+now runs on a single Census PEP vintage, separately from the mixed-vintage
+ACS display. Four models are compared at one- through five-year horizons.
+Results remain research diagnostics because the available history supports
+only one five-year test per state. See `output/estimation/README.md`.
+Initial study-specific effects are in `data/effect_extraction.csv`;
+none has yet been approved as a transferable state policy coefficient.
+
+Authorized direct Census downloads now extend the analysis through 2025.
+Official housing tables are supplied as XLSX; the extractor reads them
+in memory and stores CSV values and provenance, with no Excel data files
+in the repository. Four preliminary baseline candidates per state extend
+to 2030 in `output/estimation/current_baseline_candidates.csv`. These are
+research alternatives, not validated no-new-policy projections.
+
 A reproducible housing-policy research tool with an R pipeline and a
 SvelteKit website. Historical coverage includes all 50 states and DC. Pennsylvania remains the first calibration target. The three benchmark scenarios
 are missing middle, transit-oriented density, and parking reform.
@@ -22,6 +42,42 @@ and `output/research_status.md` for specifications and remaining work.
 The original challenge brief is in `project_details.txt`.
 
 ## Data Availability
+
+Archived PEP housing API vintages 2014-2018 are stored as
+`data/raw/pep_housing_YYYY.csv`, with corresponding `.metadata.csv` files
+containing exact endpoints, retrieval dates, and checksums. Variables are
+HUEST, state, DATE_ or DATE_CODE, and STNAME or GEONAME. Access year: 2026.
+These are public Census federal statistical data, legitimately retrieved
+for redistribution under the Census reuse policy below. They support
+historical validation, not current housing levels.
+
+New public source tables (access year 2026):
+
+| Exact source filename | Archived CSV | Coverage |
+|---|---|---|
+| NST-EST2025-HU.xlsx | data/raw/NST-EST2025-HU.csv | 2020-2025 |
+| nst-est2020int-hu.xlsx | data/raw/nst-est2020int-hu.csv | 2010-2020 |
+
+Source URLs:
+https://www2.census.gov/programs-surveys/popest/tables/2020-2025/housing/totals/NST-EST2025-HU.xlsx
+https://www2.census.gov/programs-surveys/popest/tables/2010-2020/intercensal/housing/nst-est2020int-hu.xlsx
+
+The Census Bureau supplies these public federal statistical tables.
+Legitimate access and redistribution follow the Census reuse policy below.
+Whole first-worksheet values, including source notes, are archived as CSV.
+Each matching `.metadata.csv` records source and converted-file checksums.
+The analysis uses state names, July 1 housing counts, and April benchmark
+counts. `data/cleaned/pep_housing_segmented.csv` retains source vintages.
+
+`data/raw/pep_housing_2019.csv` contains public Census PEP Vintage 2019
+API responses (HUEST, NAME, DATE_CODE, DATE_DESC, and state). It covers
+July 1, 2010-2019 for all 50 states and DC. Access year: 2026.
+`data/pep_source_manifest.csv` records the exact endpoint, retrieval date,
+and checksum, which is checked on reuse. These federal statistical data
+were legitimately retrieved and may be redistributed with Census
+attribution under the Census reuse policy linked below.
+`data/cleaned/pep_housing_2019.csv` is the corresponding analysis panel.
+This older vintage is for method development, not current forecasting.
 
 Public Census ACS one-year API data cover 19 releases, 2005–2024, excluding
 2020. Raw responses are stored as `data/raw/acs1_YYYY.csv`. The exact source
@@ -50,6 +106,26 @@ rights. Census housing units are the agreed fallback, and are not labeled
 as postal addresses. Never splice the two measures into an unlabeled series.
 
 ## Instructions for Replicators
+
+Run `Rscript code/run_estimation.R` to reproduce the full research step,
+including archived-vintage validation and tests. This does not alter the
+website. First retrieval needs the locally stored API key; checked-in
+CSV caches support offline reruns.
+
+After the baseline audit below, run `Rscript code/estimate_current_baseline.R`
+to reproduce revised historical tests and current forecast candidates.
+Python 3 (tested with 3.14, no third-party libraries) must be on PATH for
+the source-table conversion. All statistical estimation remains in R.
+This adds less than 10 MB and takes seconds with cached inputs.
+
+For the new, separate baseline audit, run
+`Rscript code/estimate_baseline.R`, then
+`Rscript code/tests/test_baseline_audit.R` from the root. Existing R
+dependencies suffice. Outputs are `output/estimation/baseline_errors.csv`
+and `output/estimation/baseline_scores.csv`. Retrieval takes a network
+request on the first run; cached estimation takes seconds and uses less
+than 10 MB of additional storage. This research script does not publish
+numbers into the website.
 
 1. Work from the repository root. Install the R and Node versions below.
 2. Run `Rscript code/bootstrap.R` to restore the project-local R library.
@@ -255,3 +331,12 @@ Repository remains private. Local previews have not been published.
 Validation: Svelte checks, three data checks, production build, and four
 browser tests passed. GitHub authentication is working; the earlier access
 limitation recorded in task history is resolved.
+
+### 2026-10-05: Estimation and archived-vintage validation
+
+Archived Census source tables and historical API releases with checksums.
+Built all-state baseline candidates through 2030 and separated benchmark
+revisions from forecast-growth errors. The complete cached research run
+and tests pass. Documented the decision to retain candidate models without
+claiming validated policy effects or uncertainty bands in
+output/estimation/validation_decision.md. No website results were changed.

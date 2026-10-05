@@ -1,6 +1,23 @@
 # Research and release status
 
-Last reviewed: October 4, 2026.
+Last reviewed: October 5, 2026.
+
+## New estimation work
+
+The prior mixed-vintage baseline is withdrawn. A separate PEP Vintage
+2019 API panel now supports four-model historical forecast comparisons
+for every state and DC. Results and limitations are documented in
+`output/estimation/README.md`. Direct Census downloads were subsequently
+authorized. Revised intercensal and Vintage 2025 tables are now archived
+as CSV, with national-total checks and an explicit benchmark-boundary
+audit. Current baseline candidates run through 2030 for every state.
+These do not yet establish validated no-new-policy or reform effects.
+
+Initial source-specific findings are recorded in
+`data/effect_extraction.csv`, preserving outcomes and denominators.
+Lower Hutt's permitting response is not a percentage stock effect.
+LA's reported lack of supply-rate response remains in the evidence base.
+Buffalo parking provision cannot substitute for a housing supply effect.
 
 ## Completed
 
@@ -50,9 +67,8 @@ is not a criterion for selecting a design.
 9. Propagate joint uncertainty and publish evidence-coverage measures.
 10. Independently reproduce results before preparing final submission media.
 
-The current baseline extrapolates observed trends. It is not yet a
-validated structural no-new-policy counterfactual. Forecast-error bands
-are exploratory and do not incorporate all survey or policy uncertainty.
+The earlier trend baseline and its ranges are withdrawn. No current
+structural no-new-policy counterfactual is validated.
 
-Git command-line authentication still cannot fetch the private remote.
-No history was overwritten, remote visibility changed, or site published.
+Git access was restored and histories reconciled on October 4.
+The repository remains private and the website remains local.
