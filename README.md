@@ -2,162 +2,256 @@
 
 ## Overview
 
-A project for the [Housing Data and Technology Innovation Challenge](https://housingchallenge.turnout.rocks/),
-administered by The Turnout and sponsored by Arnold Ventures.
+A reproducible housing-policy research tool with an R pipeline and a
+SvelteKit website. Historical coverage includes all 50 states and DC. Pennsylvania remains the first calibration target. The three benchmark scenarios
+are missing middle, transit-oriented density, and parking reform.
 
-Build a transparent, replicable, and explainable tool to estimate how state
-housing reforms affect housing supply relative to a baseline, for use by
-non-technical policymakers. The challenge calls for a baseline and at least
-three benchmark reform scenarios.
+The homepage is a four-chapter introduction (about two minutes), with a
+state choice, everyday examples, and a skip option. Its three takeaways are
+that supply affects choices, development takes time, and local context
+matters. Four dashboard steps progressively reveal history, baseline,
+policy controls, and comparisons. The HCI+ reference project is unchanged.
 
-See [project_details.txt](project_details.txt) for the supplied challenge brief.
+**Current status: research preview, not a validated policy simulator.**
+Historical Census levels are available for all 50 states and DC. The earlier Pennsylvania baseline has been withdrawn: ACS totals use different Population Estimates Program vintages and cannot yet support comparable annual changes. Forecasts require a consistent series.
+Policy effects are not calibrated. Missing results appear as not yet
+estimated. No policy effects are invented or added together.
 
-This repository contains a skeleton. The state, datasets, methodology, and
-scenarios remain to be selected. R is preferred. The planned workflow is API
-retrieval, data preparation, analysis, and generation of reproducible results.
+See `output/project_specification.md`, `output/model_and_assumptions.md`,
+and `output/research_status.md` for specifications and remaining work.
+The original challenge brief is in `project_details.txt`.
 
 ## Data Availability
 
-No datasets have been selected, downloaded, or committed. There are currently
-no public, partially public, or private datasets in the repository.
+Public Census ACS one-year API data cover 19 releases, 2005–2024, excluding
+2020. Raw responses are stored as `data/raw/acs1_YYYY.csv`. The exact source
+table is B25001 (Housing Units), not a downloadable source filename.
+Variables are NAME, B25001_001E, B25001_001M, and state. The source is the
+U.S. Census Bureau; access year is 2026. `data/source_manifest.csv` lists
+each filename, endpoint, vintage, access date, variables, and checksum.
 
-Pull data through APIs using extraction code saved in `code/`. Save raw and
-prepared data as CSV in `data/`, keeping them separate. Do not use Excel for
-storage or data that others cannot access and verify.
+Example API endpoint (append the locally stored key for retrieval):
+https://api.census.gov/data/2024/acs/acs1?get=NAME,B25001_001E,B25001_001M&for=state:*
 
-For each dataset added, document:
+These are publicly released federal statistical data, retrieved legitimately
+through the API with a user-supplied key. Census attribution is retained.
+They may be redistributed under the Census reuse policy:
+https://www.census.gov/about/policies/copyright.html
+The key is stored only in ignored `.Renviron`, never in public assets.
 
-- Availability category (public, partially public, or private).
-- Exact source filename and local CSV filename.
-- Source name, URL, API endpoint, and access year/date.
-- Variable names if only a subset was downloaded.
-- License, where applicable, and a statement certifying legitimate access and
-  redistribution permission. Verify these rights before certifying them.
-- Extraction script, retrieval steps, and relevant version information.
+`data/cleaned/acs1_history.csv` assembles the state histories.
+`data/evidence_inventory.csv` is an original screening inventory with links
+to public research, not redistributed paper text or calibrated estimates.
+Tina's Land-Use Reforms and Housing Costs paper is excluded.
 
-Prefer World Bank data via `wbstats` when relevant and ILOSTAT for labor market
-data. Housing sources will be chosen based on project needs.
+No private or restricted datasets are included. HUD–USPS data remain a
+potential validation source, pending reproducible acquisition and sharing
+rights. Census housing units are the agreed fallback, and are not labeled
+as postal addresses. Never splice the two measures into an unlabeled series.
 
 ## Instructions for Replicators
 
-No executable analysis or main script exists yet. No paths need updating and
-there are no installation requirements for this empty skeleton.
+1. Work from the repository root. Install the R and Node versions below.
+2. Run `Rscript code/bootstrap.R` to restore the project-local R library.
+3. For fresh retrieval, set CENSUS_API_KEY in ignored `.Renviron`.
+   Existing cached public CSVs allow reproduction without another API call.
+4. Run `Rscript code/main.R` for the targets pipeline, then
+   `Rscript code/create_manifest.R` for provenance and R dependencies.
+5. Run `Rscript code/tests/test_models.R` for model checks.
+6. From `code/app`, run `npm ci`, then `npm run dev`. Open the printed
+   local address, normally http://127.0.0.1:5173.
+7. Run `npm run check`, `npm test`, and `npm run build`.
+8. Install the test browser with `npx playwright install chromium`, then
+   run `npm run test:e2e`.
+9. `npm run release:check` deliberately fails until validated Pennsylvania
+   results exist for all three benchmarks. A build is not empirical approval.
 
-The intended workflow, to be replaced with exact commands as code is added, is:
-
-1. Clone or download this repository and work from its root directory.
-2. Install the R version and packages listed under Requirements.
-3. Run the documented API extraction scripts to save raw CSV data in `data/`.
-4. Run preparation and analysis through a documented main script in `code/`.
-5. Find generated CSV tables, figures, and reports in `output/`.
-
-Use paths relative to the repository root. Record package versions and random
-seeds when relevant to reproducibility.
+On this machine Rscript is at
+`C:/Program Files/R/R-4.6.0/bin/Rscript.exe`. In PowerShell invoke a quoted
+path with `&`. All project paths are relative to the repository root.
+To force fresh API retrieval, archive existing raw CSVs and invalidate the
+raw_files target first. Do not overwrite a published vintage without review.
 
 ## List of Exhibits
 
-No manuscript tables or figures exist yet. Add a row for each exhibit when
-created, including the producing script's line number.
+No final manuscript exists. Current development exhibits are:
 
-| Exhibit name | Output filename | Script | Note |
+| Exhibit | Output filename | Producing script | Note |
 | --- | --- | --- | --- |
-| None yet | Not applicable | Not applicable | No results generated |
+| Historical stock | output/publication/history.csv | code/R/publish.R (line 6) | Pennsylvania ACS |
+| Baseline projection | output/publication/projections.csv | code/R/baseline.R (line 49) | Exploratory |
+| Forecast backtests | output/publication/backtests.csv | code/R/baseline.R (line 23) | Three- and five-year errors |
+| Website previews | output/previews/*.png | code/app/scripts/capture-preview.mjs (line 1) | Development screenshots |
+
+The Svelte Chart component renders historical and projection CSVs. Website
+users can export an SVG chart. Policy-summary CSVs currently contain headers
+only because no policy estimate has passed validation.
 
 ## Requirements
 
-| Requirement | Current status |
+| Requirement | Tested configuration |
 | --- | --- |
-| Operating system | Skeleton created on Windows; analysis compatibility untested |
-| Software and versions | R preferred; required version not selected |
-| Packages/libraries | None required yet; record versions as introduced |
-| Memory | Analysis requirement not measured |
-| Runtime | No analysis exists; runtime not measured |
-| Storage | No data or results; analysis requirement not measured |
+| OS | Windows; other operating systems not verified |
+| R | 4.6.0; dependency versions in renv.lock |
+| JavaScript | Node 24.18.0, npm 11.16.0; package-lock.json pins dependencies |
+| Core packages | targets, jsonlite, quadprog, renv; Svelte 5, SvelteKit 2, D3 |
+| Memory | Peak usage not measured; no large geographic analysis yet |
+| Runtime | Initial data/pipeline run about 13 seconds after installation; network-dependent |
+| Storage | Raw data about 34 KB; dependencies and test browser require additional space |
+
+R reports locale and package-build-version warnings on this machine; the
+pipeline and model checks pass. The R dependency inventory is
+`output/r_dependency_inventory.csv`. The website CycloneDX SBOM is
+`output/software_bill_of_materials.json` (regenerate with `npm run sbom`).
 
 ## Code Description
 
-`code/` contains only a `.empty` placeholder. No extraction, cleaning,
-analysis, or main script exists yet. Document each script's purpose, inputs,
-outputs, and execution order as it is added.
+- `code/main.R` executes `_targets.R` from extraction to publication.
+- `code/R/data.R` retrieves and validates Census annual housing-unit data.
+- `code/R/baseline.R` compares recent and damped trends using held-out years.
+- `code/R/publish.R` writes publication CSVs and website data assets.
+- `code/R/synthetic_control.R` fits convex controls and donor sensitivity.
+  No original empirical policy evaluation is claimed.
+- `code/R/scenarios.R` handles joint draws, exposure, lags, and net stock.
+  Its policy inputs remain uncalibrated.
+- `code/app` contains SvelteKit pages, charts, data validation, and tests.
+- `code/create_manifest.R` writes source and R dependency inventories.
 
 ## Folder Structure
 
 ```text
 State-housing-supply/
-|-- data/        # Raw and prepared CSV datasets
-|-- code/        # API extraction, preparation, analysis, and application code
-|-- output/      # Generated CSV tables, figures, and reports
-|-- project_details.txt  # Challenge details supplied by the project owner
-|-- README.md    # Overview, reproduction instructions, and task history
-|-- AGENTS.md    # Tina's instructions and assistant workflow
-`-- .gitignore  # Local files excluded from version control
+|-- data/
+|   |-- raw/                 # Public API response CSVs
+|   |-- cleaned/             # Prepared annual series
+|   |-- evidence_inventory.csv
+|   `-- source_manifest.csv
+|-- code/
+|   |-- R/                   # Analysis functions
+|   |-- app/                 # SvelteKit frontend and browser tests
+|   |-- tests/               # R model tests
+|   |-- bootstrap.R
+|   `-- main.R
+|-- output/
+|   |-- publication/         # Website-ready CSVs
+|   |-- previews/            # Rendered screenshots
+|   `-- *.md                 # Methods, specification, research status
+|-- _targets.R
+|-- renv.lock
+|-- project_details.txt
+|-- AGENTS.md
+|-- LICENSE
+`-- README.md
 ```
 
-Each folder contains `.empty` so Git can track it before files are added.
-Add subfolders for raw/cleaned data and tables/figures as needed.
+The original blank `.empty` files are retained. Dependencies, credentials,
+build caches, restricted data folders, and browser-test artifacts are ignored.
+
+## Validation and Interpretation
+
+The baseline compares a five-observation recent slope with damping of 0.9.
+Rolling historical forecast mean absolute percentage errors are about 0.81%
+(three years) and 1.01% (five years) for the selected damped model, compared
+with 0.91% and 1.23% for the recent trend. These are exploratory backtests,
+not a guarantee of future accuracy. Error ranges are not confidence intervals.
+
+Completed checks: R calendar-gap, exposure, completion-lag, and known-effect
+synthetic-control tests; three data-contract tests; four browser tests;
+Svelte type checks; static production build; desktop screenshot inspection.
+Browser tests cover mobile overflow, state persistence, question branching,
+keyboard map selection, unavailable results, and research pages.
+
+The empirical release gate correctly rejects the incomplete policy results.
+Remaining work includes local treatment/donor panels, policy screening,
+placebo and spillover analysis, synthetic difference-in-differences, existing
+policy mapping, all three calibrations, joint uncertainty, independent
+replication, final slide deck, and five-minute demo video. See research_status.
+
+## Repository and Release Status
+
+Private repository: https://github.com/TinaPStacy/State-housing-supply
+
+The original skeleton was uploaded through the connected GitHub account.
+Local and remote initial commits have separate histories. A fetch attempt
+still returns Repository not found with command-line credentials. Local work
+has not been pushed, and no histories were overwritten. Reconcile access and
+histories before the next Git upload. Repository visibility was not changed.
+
+Code uses MIT, permitted by the challenge rules checked October 4, 2026.
+Source datasets and dependencies retain their own terms. Public repository
+conversion and website deployment require Tina's release authorization.
 
 ## Documentation Workflow
 
-Update this README after every completed task, including documentation and
-maintenance. Keep status, data sources, dependencies, script descriptions,
-exhibits, and reproduction steps current. Append a dated task-history entry
-with changes, validation, limitations, and pending decisions. This instruction
-is also saved in `AGENTS.md` for future assistant work.
-
-## Project Status
-
-- Local Git repository initialized on `main`; skeleton verified.
-- No datasets, executable analysis, or exhibits exist yet.
-- R is preferred; versions, packages, state, and scenarios remain pending.
-- License remains to be selected before publishing code, using the challenge's
-  permitted licenses.
-- Private GitHub repository: [TinaPStacy/State-housing-supply](https://github.com/TinaPStacy/State-housing-supply).
-- Project skeleton uploaded through the connected GitHub account.
-- Local `origin` points to the private repository. Command-line push requires
-  GitHub authentication for this account. Local and remote initial commits
-  have separate histories; use a fresh clone for ongoing Git-based work.
+Update this README after every completed task. Keep data, dependencies,
+reproduction steps, exhibits, status, and limitations current. Append a dated
+entry. Keep inputs and tabular outputs as CSV and use API retrieval code.
 
 ## References
 
-- [Challenge website](https://housingchallenge.turnout.rocks/)
-- [Participant handbook](https://housingchallenge.turnout.rocks/handbook.html)
-- [Official rules](https://housingchallenge.turnout.rocks/rules.html)
-- [World Bank reproducible research guidance](https://worldbank.github.io/wb-reproducible-research-repository/guidance_note_wb.html)
+- https://housingchallenge.turnout.rocks/handbook.html
+- https://housingchallenge.turnout.rocks/rules.html
+- https://worldbank.github.io/wb-reproducible-research-repository/guidance_note_wb.html
+- Individual study links are in data/evidence_inventory.csv.
 
 ## Task History
 
-### 2026-10-04: Repository setup
+### 2026-10-04: Repository setup and challenge brief
 
-Created `data/`, `code/`, and `output/` with Git placeholders, this README,
-ignore rules, and `AGENTS.md`. Initialized the local Git repository on `main`.
-Verified the expected files exist and placeholders are not ignored.
-No executable code or tests exist yet.
+Created data, code, and output with blank `.empty` files. Saved project
+brief and Tina's instructions, established the README reproducibility
+sections, initialized local Git, and uploaded the seven-file skeleton to
+the private repository through the connected account. Recorded the separate
+local/remote histories and command-line authentication limitation.
 
-### 2026-10-04: Reproducibility instructions
+### 2026-10-04: Research and analysis foundation
 
-Saved Tina's coding, writing, plotting, data, and documentation instructions in
-`AGENTS.md`. Added the required reproducibility sections, R preference, CSV
-storage rules, and API workflow to this README. Reviewed the linked World Bank
-guidance and verified the required sections. Data sources and software
-requirements remain pending until analysis begins.
+Added the candidate evidence inventory, parking feasibility assessment,
+project specification, scenario comparison, and Model and Assumptions
+Overview. Retrieved 19 ACS annual releases through the API, cached CSVs,
+compared baseline models, and generated Pennsylvania exploratory outputs.
+Added targets workflow, renv lockfile, model arithmetic, and model tests.
+The Census key remains ignored and absent from publication outputs.
 
-### 2026-10-04: Folder placeholders and GitHub preparation
+### 2026-10-04: Guided SvelteKit website
 
-Replaced folder placeholders with blank `.empty` files in `data/`, `code/`,
-and `output/`. Verified that each file is zero bytes. Uploaded the skeleton
-to the existing private GitHub repository.
+Built a six-chapter introduction with three takeaways, state selection,
+interactive everyday examples, a skip option, and question-based dashboard
+entry points. Moved the explorer off the homepage. Four dashboard steps
+mirror the introduction. Added methods, evidence, downloads, URL persistence,
+and accessible alternatives. No policy estimates are fabricated.
 
-### 2026-10-04: Challenge brief
+### 2026-10-04: Verification and local preview
 
-Saved the supplied challenge details in `project_details.txt` and linked the
-file here. The text includes the project purpose, modeling expectations,
-and submission deliverables. Verified that the file contains the supplied text.
+R tests, three contract tests, four browser tests, Svelte checks, and static
+build pass. Fixed an initial hydration interaction uncovered by browser
+testing. Reviewed desktop screenshots and mobile overflow. Generated
+provenance and dependency inventories. Verified that the empirical release
+gate blocks unvalidated scenarios. Opened a local preview; did not publish.
 
-### 2026-10-04: Private GitHub repository
+### 2026-10-04: Clarified slide five's illustration
 
-Kept `TinaPStacy/State-housing-supply` private as requested and uploaded the
-seven skeleton files through the connected GitHub account. Linked local
-`origin` to that repository. Verified repository visibility and uploaded files.
-Command-line push authentication still needs configuration for this account.
-Local and remote initial commits have separate histories; clone the GitHub
-repository for ongoing Git-based work.
+Labeled the housing-capacity illustration as before and after on the same
+lot. Separated it from the local-context discussion with a divider and
+heading, and stacked the urban and rural examples to remove the misleading
+alignment between four homes and rural areas.
+
+## Latest task: design, review, and national coverage (2026-10-04)
+
+Shortened the introduction to four slides, added clearly fictional household
+examples and licensed neighborhood photographs, and applied lavender and
+baby blue colors. Photo attribution, source URLs, and license verification
+are recorded in data/photo_credits.csv. Photographs do not depict the
+fictional households or their homes.
+
+Reviewed REVIEW.md and recorded addressed and pending items in
+output/review_response.md. Historical levels now cover all 50 states and
+DC. Points represent separate Census vintages, not construction counts.
+National causal estimates and forecasts remain pending. Earlier baseline
+backtests are development diagnostics, not validated release results.
+
+Repository remains private. Local previews have not been published.
+
+Validation: Svelte checks, three data checks, production build, and four
+browser tests passed. GitHub authentication is working; the earlier access
+limitation recorded in task history is resolved.
