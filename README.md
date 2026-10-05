@@ -2,44 +2,17 @@
 
 ## Overview
 
-Task history, October 5: archived authorized Census tables as CSV,
-verified source checksums and state-to-national totals, audited the 2020
-boundary, and generated 1,020 state/model/horizon baseline candidates.
-Baseline tests and candidate uniqueness/coverage checks passed.
+A reproducible state housing research tool built with R and SvelteKit.
+The local website shows Census housing history for all 50 states and DC,
+plus evidence for missing middle, transit density, and parking reforms.
+The four-slide introduction leads to two dashboard views: state overview
+and reform evidence. The repository remains private.
 
-**Estimation update, October 5, 2026:** The first all-state baseline audit
-now runs on a single Census PEP vintage, separately from the mixed-vintage
-ACS display. Four models are compared at one- through five-year horizons.
-Results remain research diagnostics because the available history supports
-only one five-year test per state. See `output/estimation/README.md`.
-Initial study-specific effects are in `data/effect_extraction.csv`;
-none has yet been approved as a transferable state policy coefficient.
-
-Authorized direct Census downloads now extend the analysis through 2025.
-Official housing tables are supplied as XLSX; the extractor reads them
-in memory and stores CSV values and provenance, with no Excel data files
-in the repository. Four preliminary baseline candidates per state extend
-to 2030 in `output/estimation/current_baseline_candidates.csv`. These are
-research alternatives, not validated no-new-policy projections.
-
-A reproducible housing-policy research tool with an R pipeline and a
-SvelteKit website. Historical coverage includes all 50 states and DC. Pennsylvania remains the first calibration target. The three benchmark scenarios
-are missing middle, transit-oriented density, and parking reform.
-
-The homepage is a four-chapter introduction (about two minutes), with a
-state choice, everyday examples, and a skip option. Its three takeaways are
-that supply affects choices, development takes time, and local context
-matters. Four dashboard steps progressively reveal history, baseline,
-policy controls, and comparisons. The HCI+ reference project is unchanged.
-
-**Current status: research preview, not a validated policy simulator.**
-Historical Census levels are available for all 50 states and DC. The earlier Pennsylvania baseline has been withdrawn: ACS totals use different Population Estimates Program vintages and cannot yet support comparable annual changes. Forecasts require a consistent series.
-Policy effects are not calibrated. Missing results appear as not yet
-estimated. No policy effects are invented or added together.
-
-See `output/project_specification.md`, `output/model_and_assumptions.md`,
-and `output/research_status.md` for specifications and remaining work.
-The original challenge brief is in `project_details.txt`.
+The primary publication pipeline now uses revised Census PEP history,
+with separate 2010-2019 and 2020-2025 segments. It does not publish policy
+estimates or baseline candidates. Research forecasts remain unvalidated.
+Archived-vintage errors are revision diagnostics, not model-selection
+criteria. See output/estimation/validation_decision.md.
 
 ## Data Availability
 
@@ -107,46 +80,26 @@ as postal addresses. Never splice the two measures into an unlabeled series.
 
 ## Instructions for Replicators
 
-Run `Rscript code/run_estimation.R` to reproduce the full research step,
-including archived-vintage validation and tests. This does not alter the
-website. First retrieval needs the locally stored API key; checked-in
-CSV caches support offline reruns.
+1. Install R 4.6.0, Node 24, and Python 3 (python3 or python on PATH).
+2. From the root, run `Rscript code/bootstrap.R` to restore R dependencies.
+3. Run `Rscript code/main.R`. The targets pipeline retrieves missing Census
+   tables, verifies cached source checksums, prepares the segmented series,
+   evaluates research models, and publishes only historical observations.
+   The cached public data support reruns without a key or network access.
+4. Run `Rscript code/tests/run_offline.R` for all analytical tests without
+   retrieval or Python. Tests use the checked-in source CSVs.
+5. In code/app, run `npm ci`, `npm run check`, `npm test`, and
+   `npm run build`. Start the local preview with `npm run dev`.
+6. Install Chromium once (`npx playwright install chromium`) and run
+   `npm run test:e2e` from code/app for browser tests.
+7. Optional research: run `Rscript code/run_estimation.R`, then
+   `Rscript code/revision_diagnostics.R`. Archived API retrieval requires
+   CENSUS_API_KEY in ignored .Renviron only when a cache is missing.
 
-After the baseline audit below, run `Rscript code/estimate_current_baseline.R`
-to reproduce revised historical tests and current forecast candidates.
-Python 3 (tested with 3.14, no third-party libraries) must be on PATH for
-the source-table conversion. All statistical estimation remains in R.
-This adds less than 10 MB and takes seconds with cached inputs.
-
-For the new, separate baseline audit, run
-`Rscript code/estimate_baseline.R`, then
-`Rscript code/tests/test_baseline_audit.R` from the root. Existing R
-dependencies suffice. Outputs are `output/estimation/baseline_errors.csv`
-and `output/estimation/baseline_scores.csv`. Retrieval takes a network
-request on the first run; cached estimation takes seconds and uses less
-than 10 MB of additional storage. This research script does not publish
-numbers into the website.
-
-1. Work from the repository root. Install the R and Node versions below.
-2. Run `Rscript code/bootstrap.R` to restore the project-local R library.
-3. For fresh retrieval, set CENSUS_API_KEY in ignored `.Renviron`.
-   Existing cached public CSVs allow reproduction without another API call.
-4. Run `Rscript code/main.R` for the targets pipeline, then
-   `Rscript code/create_manifest.R` for provenance and R dependencies.
-5. Run `Rscript code/tests/test_models.R` for model checks.
-6. From `code/app`, run `npm ci`, then `npm run dev`. Open the printed
-   local address, normally http://127.0.0.1:5173.
-7. Run `npm run check`, `npm test`, and `npm run build`.
-8. Install the test browser with `npx playwright install chromium`, then
-   run `npm run test:e2e`.
-9. `npm run release:check` deliberately fails until validated Pennsylvania
-   results exist for all three benchmarks. A build is not empirical approval.
-
-On this machine Rscript is at
-`C:/Program Files/R/R-4.6.0/bin/Rscript.exe`. In PowerShell invoke a quoted
-path with `&`. All project paths are relative to the repository root.
-To force fresh API retrieval, archive existing raw CSVs and invalidate the
-raw_files target first. Do not overwrite a published vintage without review.
+The empirical release check deliberately fails until independent evidence
+signoff is implemented and validated policy results exist. A build is not
+scientific release approval. CI configuration runs offline analytical and
+app tests after dependency installation; remote execution is not yet verified.
 
 ## List of Exhibits
 
@@ -154,14 +107,13 @@ No final manuscript exists. Current development exhibits are:
 
 | Exhibit | Output filename | Producing script | Note |
 | --- | --- | --- | --- |
-| Historical stock | output/publication/history.csv | code/R/publish.R (line 6) | Pennsylvania ACS |
-| Baseline projection | output/publication/projections.csv | code/R/baseline.R (line 49) | Exploratory |
-| Forecast backtests | output/publication/backtests.csv | code/R/baseline.R (line 23) | Three- and five-year errors |
-| Website previews | output/previews/*.png | code/app/scripts/capture-preview.mjs (line 1) | Development screenshots |
+| Historical stock | output/publication/history.csv | code/R/publish.R (line 6) | All-state segmented PEP |
+| Revision bias | output/estimation/revision_bias_diagnostics.csv | code/revision_diagnostics.R (line 1) | Diagnostic only |
+| Website previews | output/previews/*.png | code/app/scripts/capture-preview.mjs (line 1) | Local screenshots |
 
-The Svelte Chart component renders historical and projection CSVs. Website
-users can export an SVG chart. Policy-summary CSVs currently contain headers
-only because no policy estimate has passed validation.
+The chart shows annual stock changes, omitting the 2020 boundary. It exports
+an SVG with title, source, and legend. Forecast and policy-summary CSVs
+contain only headers because no estimate has passed release validation.
 
 ## Requirements
 
@@ -173,7 +125,7 @@ only because no policy estimate has passed validation.
 | Core packages | targets, jsonlite, quadprog, renv; Svelte 5, SvelteKit 2, D3 |
 | Memory | Peak usage not measured; no large geographic analysis yet |
 | Runtime | Initial data/pipeline run about 13 seconds after installation; network-dependent |
-| Storage | Raw data about 34 KB; dependencies and test browser require additional space |
+| Storage | Raw tables are under 1 MB; dependencies and browser need additional space |
 
 R reports locale and package-build-version warnings on this machine; the
 pipeline and model checks pass. The R dependency inventory is
@@ -183,8 +135,10 @@ pipeline and model checks pass. The R dependency inventory is
 ## Code Description
 
 - `code/main.R` executes `_targets.R` from extraction to publication.
-- `code/R/data.R` retrieves and validates Census annual housing-unit data.
-- `code/R/baseline.R` compares recent and damped trends using held-out years.
+- `code/R/data.R` retains the legacy ACS extraction for archival research.
+- `code/R/housing_tables.R` prepares the active PEP tables.
+- `code/R/accounting.R` implements uncalibrated redevelopment arithmetic.
+- `code/R/baseline_audit.R` compares four research baseline models using held-out years.
 - `code/R/publish.R` writes publication CSVs and website data assets.
 - `code/R/synthetic_control.R` fits convex controls and donor sensitivity.
   No original empirical policy evaluation is claimed.
@@ -225,23 +179,14 @@ build caches, restricted data folders, and browser-test artifacts are ignored.
 
 ## Validation and Interpretation
 
-The baseline compares a five-observation recent slope with damping of 0.9.
-Rolling historical forecast mean absolute percentage errors are about 0.81%
-(three years) and 1.01% (five years) for the selected damped model, compared
-with 0.91% and 1.23% for the recent trend. These are exploratory backtests,
-not a guarantee of future accuracy. Error ranges are not confidence intervals.
+Five-year baseline validation remains incomplete. Archived-vintage errors
+reflect method changes and revisions, not just forecasting error. No model
+or uncertainty interval is selected for release. The fixed revised series
+also offers only one five-year origin per state and uses hindsight revisions.
 
-Completed checks: R calendar-gap, exposure, completion-lag, and known-effect
-synthetic-control tests; three data-contract tests; four browser tests;
-Svelte type checks; static production build; desktop screenshot inspection.
-Browser tests cover mobile overflow, state persistence, question branching,
-keyboard map selection, unavailable results, and research pages.
-
-The empirical release gate correctly rejects the incomplete policy results.
-Remaining work includes local treatment/donor panels, policy screening,
-placebo and spillover analysis, synthetic difference-in-differences, existing
-policy mapping, all three calibrations, joint uncertainty, independent
-replication, final slide deck, and five-minute demo video. See research_status.
+Checks cover exposure, completion lags, synthetic-control arithmetic,
+forecast leakage, revision decomposition, source parsing, publication,
+accounting depletion, scenario contracts, and browser navigation.
 
 ## Repository and Release Status
 
@@ -340,3 +285,43 @@ revisions from forecast-growth errors. The complete cached research run
 and tests pass. Documented the decision to retain candidate models without
 claiming validated policy effects or uncertainty bands in
 output/estimation/validation_decision.md. No website results were changed.
+
+### 2026-10-05: Second-review implementation
+
+Replaced the active ACS forecast pipeline with segmented PEP history,
+removed withdrawn public backtests, consolidated forecasting, added a fixed
+state lookup, portable Python discovery, and header-based table parsing.
+Added offline source/publication/accounting tests, signed revision-bias
+outputs, scenario contract tests, CI and security workflow configuration.
+The dashboard now has two useful views, annual stock-change bars, printable
+briefs, self-contained chart labels, base-aware links, and filtered evidence.
+No hypothetical coefficient was promoted to a state policy estimate.
+See output/review_response.md for verification and unresolved research work.
+
+## AI, licenses, and release responsibilities
+
+OpenAI Codex assisted with code, documentation, research screening, and
+interface development. No pretrained model weights or embeddings are
+included. The team must review, explain, and independently reproduce the
+work before submission. External services include Census data endpoints
+and source websites; dependency and data terms are documented separately.
+
+MIT was selected for a short, permissive code license that supports reuse.
+Photographs are excluded from the MIT grant and retain Unsplash terms;
+see LICENSE and data/photo_credits.csv. Data retain their source terms.
+
+The challenge's dependency rule requires organizer clarification for GPL
+analysis tools, including R and several locked packages. No compliance
+claim is made. Dependabot and CodeQL configuration files are present, but
+repository security settings, private-repository eligibility, zero-alert
+status, and workflow execution have not been verified. R is outside the
+configured CodeQL language coverage. Before submission, export GitHub's
+SBOM and supplement its coverage with the R dependency inventory. The
+current npm SBOM is a development artifact, not the required final export.
+
+
+Validation for the second review: the offline R tests, four JavaScript
+contract tests, four browser tests, Svelte checks, and static build pass.
+Desktop previews were inspected and mobile overflow checked. Remote CI,
+CodeQL execution, organizer clarification, and scientific release remain
+pending. REVIEW.md was preserved as supplied.

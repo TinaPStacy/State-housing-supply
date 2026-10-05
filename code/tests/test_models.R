@@ -1,12 +1,5 @@
-source("code/R/baseline.R")
 source("code/R/scenarios.R")
 source("code/R/synthetic_control.R")
-
-# Test calendar-aware forecasting across the missing 2020 observation.
-history <- data.frame(period = c(2017:2019, 2021:2024))
-history$value <- 1000 + 10 * (history$period - 2017)
-stopifnot(abs(forecast_stock(history, 2025) - 1080) < 1e-7)
-stopifnot(forecast_stock(history, 2025, "damped_trend") < 1080)
 
 # Zero exposure leaves every joint draw unchanged.
 baseline_draws <- matrix(100, 5, 4)

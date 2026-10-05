@@ -1,353 +1,433 @@
 # Review: State Housing Supply (code, data, approach, app)
 
-Reviewed October 4, 2026, against the working tree (most files are
-uncommitted, see item 6). Line numbers refer to files as they stood that day.
+Second pass, October 5, 2026. This replaces the October 4 text, which stays
+in the Git history. It covers the working tree as of commit `a87c1e9` plus
+uncommitted app changes. Line numbers refer to files as they stood that day.
 
-## How this review was done
+## How this pass was done
 
-- Read every R script, the targets pipeline, the R tests, all Svelte routes
-  and components, the validation and test scripts, the published CSVs, the
-  evidence inventory, the methods documents, and the three preview screenshots.
-- Recomputed the backtest errors independently from
-  `data/cleaned/acs1_history.csv`. The README figures (0.81%, 1.01%, 0.91%,
-  1.23%) reproduce exactly.
-- Ran `npm test` (3 of 3 pass) and `npm run release:check` (fails as designed).
-- Scanned the repository for the Census key outside `.Renviron`. None found.
-- **Not run:** the R pipeline, the R tests, the Svelte build, and the
-  Playwright tests (no R or Windows browser stack in the review environment).
-  Comments on those are from reading the code, not from execution.
-- **Not checked:** whether the links in `data/evidence_inventory.csv` resolve
-  or say what the inventory says they do.
+- Reread all R code, including the new audit and vintage-validation scripts,
+  the Python extractor, the tests, the estimation outputs, the updated
+  Svelte routes and chart, `output/review_response.md`, and the new previews.
+- Read the challenge handbook and official rules and checked the repository
+  against them.
+- Recomputed from the CSVs: the vintage-validation table (reproduces
+  exactly), the fixed-series audit scores, error signs by training vintage,
+  and revision sizes.
+- **Not run:** R, the Svelte build, and the Playwright tests. Comments on
+  those come from reading the code.
+- **Not checked:** the links in the evidence inventory.
 
 ## Summary
 
-The engineering scaffolding is good for a first day: small documented
-functions, a targets pipeline, lockfiles on both sides, a release gate, and
-an app that never shows an invented policy number. The status language is
-honest throughout.
+The response to the first pass was fast and went to the right places: the
+mixed-vintage series is relabeled, forecasts are withdrawn, every state has
+history, a consistent series is in the repository, and model checks now run
+on all states at each horizon. Work is committed.
 
-The main problems are upstream of the code:
+What matters most now:
 
-1. The outcome series is not a consistent time series, and the two most
-   visible movements in the Pennsylvania chart are estimate revisions, not
-   construction.
-2. Because of that, the backtests, the model choice, and the uncertainty band
-   mostly measure revisions. A simpler benchmark beats both candidate models.
-3. The scenario timing contract (implementation year fixed at 2025, baseline
-   ending in 2029) cannot support the comparisons the app describes.
-4. In the app, the story and the dashboard walk the reader through the same
-   two charts twice, steps 3 and 4 are the same screen, and 50 of the 51
-   selectable states lead to an empty panel.
+1. **Challenge rules.** Several repository choices conflict with the rules
+   as written (dependency licenses, AI disclosure, security scanning, SBOM
+   source). Registration closes October 7.
+2. **The new vintage validation mostly measures a Census method change.**
+   Its three and five-year numbers should not guide model choice.
+3. **The stock series is itself modeled from permits.** Forecasting it
+   forecasts permits with added revision noise. Model permits directly.
+4. **There is still no path from baseline to a reform estimate.** A
+   transparent accounting model with adjustable assumptions fits the judging
+   weights better than original causal estimation, and gives the app
+   something to show for every state.
+5. **The app shows the old series and has four steps but two screens.**
 
-Priorities are listed at the end.
+## 1. Status of first-pass items
 
-## 1. Data: the stock series has breaks (high priority)
+| Item | Status |
+| --- | --- |
+| Commit the work | Done |
+| Relabel ACS series, withdraw forecasts | Done |
+| Publish history for all states | Done |
+| Consistent stock series | In repository, not yet used by pipeline or app |
+| Drift and no-change benchmarks, all states, each horizon | Done (research scripts) |
+| Remove tile map, mark missing 2020, axis note | Done |
+| Integer check on `step`, explicit option values | Done |
+| Story shortened, character carried forward | Done (four chapters) |
+| `.gitattributes` for CSV | Done |
+| Timing convention for implementation year | Open |
+| Steps that duplicate each other | Open, and now worse (section 5) |
+| Base paths, self-contained SVG export | Open |
+| Release gate, scenario test fixture | Open |
+| Manifest and checksums inside targets, CI, standard renv | Open |
+| Evidence inventory fields and link check | Open |
+| Synthetic control issues | Open (not urgent, see section 4) |
 
-`B25001_001E` at state level is recorded as `quality_flag = "survey_estimate"`
-(`code/R/data.R` line 51). To my knowledge, ACS housing-unit totals are
-controlled to the Census Population Estimates Program (PEP) housing-unit
-estimates of each vintage, so they are not independent survey estimates, and
-each ACS release keeps the vintage it was published with. Please confirm in
-the ACS design and methodology documentation. The data are consistent with it:
+One first-pass question is now answered. The rules accept work "created
+during the Registration and/or Coding Periods", and registration runs
+September 14 to October 7, so work from October 4 qualifies.
 
-- The margin of error is 0 for all 51 areas in 2005 and a few hundred units
-  afterwards on a base of millions.
-- Pennsylvania's annual change is about 20,000 units in normal years, but
-  +50,241 in 2010 and +82,407 in 2017, and it is negative in 2012 and 2013.
-- Across all areas, the stock falls year on year in 21 states in 2012, 14 in
-  2013, 8 in 2010, and 12 between 2019 and 2021. It falls in at most one
-  state in every other year since 2014. Physical housing stock does not
-  behave this way. These are re-benchmarking and method changes.
+## 2. Challenge rules compliance (new, high priority)
 
-Consequences:
+Quotations are from the official rules and handbook as retrieved on
+October 5 through an automated page reader. Check exact wording against
+the originals before relying on it.
 
-- A reader of step 1 ("How has supply changed?") sees two jumps and a dip
-  that did not happen on the ground.
-- Any synthetic control or trend model on this series fits the breaks.
-- The margin of error column is not a usable measure of uncertainty.
+- **Dependency licenses.** "All dependencies in your Submission must use a
+  permissive, OSI-compliant license compatible with closed-source downstream
+  integration." `renv.lock` lists nine GPL packages: quadprog, igraph,
+  base64url, Matrix, lattice, codetools, backports, highr, and knitr. Most
+  arrive through targets. R itself is GPL. Ask the organizers in writing
+  whether GPL tools used to produce outputs are acceptable. If not, the
+  options are a base-R pipeline with only MIT packages, or moving the
+  pipeline to another language. Either way, quadprog is easy to drop: a
+  projected-gradient solver using the existing `simplex_weights()` would do.
+- **Photographs.** The Unsplash license is not an open-source license and
+  the two JPGs sit in a repository licensed MIT as a whole. Replace them
+  with public-domain or own photographs, or state clearly in `LICENSE` and
+  the README that the images are excluded from the MIT grant.
+- **License choice.** MIT is allowed. The sponsors recommend Apache 2.0, and
+  judges score "open-source licensing and rationale", so record the reason
+  for the choice.
+- **AI disclosure.** Teams must "disclose any use of AI-assisted
+  code-generation tools", and will "score lower if their code cannot be
+  verified, explained, or reproduced". The README has no disclosure. Add
+  one, and plan time for the team to be able to explain each module.
+- **Security scanning.** The public repository needs Dependabot and CodeQL
+  enabled. There is no `.github/` directory yet.
+- **SBOM.** The rules point to GitHub's dependency-graph export. The current
+  file comes from `npm sbom` and omits R. Check whether GitHub's graph reads
+  `renv.lock`; I do not think it does, so the R inventory may need to be
+  submitted alongside.
+- **Tests.** "Automated tests cover the core analytical logic, pass on a
+  clean checkout, and include a documented command to run them."
+  `run_estimation.R` runs tests only after network pulls and a Python step.
+  Add one offline command that runs every test.
+- **Data acquisition.** "An automated data acquisition process that
+  retrieves all required datasets from their authoritative source" with
+  "minimal manual intervention." The current mix of an API key, Python on
+  PATH, and scripts run in a required order needs to become one command.
+- **Horizon.** The handbook says "assume a five year time horizon". The
+  ten-year code paths in the dashboard (`has_ten`, lines 42 to 43, 70, and
+  210 to 217) can be deleted.
+- **Outcome.** Teams choose "permits, starts, completions, or housing stock
+  growth" and must "clearly define and justify that choice". See section 3.
+- **Document limits.** Model and Assumptions Overview up to 25 pages, scenario
+  comparison up to 4 pages, deck up to 30 slides, video up to 5 minutes.
+- **Judging weights.** Transparency and explainability 30%, replicability
+  and scalability 25%, usability 20%, methodological soundness 15%, policy
+  insight 10%. Judges favor "the ability to apply their methodology to
+  states with less complete data" and discourage "single-point predictions
+  without uncertainty". Sections 4 and 5 use these weights.
 
-Suggestions:
+## 3. Data and baseline, second pass
 
-- Use a revision-consistent stock series: PEP housing-unit estimates
-  (intercensal for closed decades, latest postcensal vintage for the current
-  one), pulled through the Census API. Check API coverage by vintage first.
-- Add the Census Building Permits Survey as the flow outcome. The challenge
-  brief accepts "housing production or aggregate housing stock", most of the
-  studies in the inventory report permits or consents, and
-  `permits_to_stock()` already expects permit inputs.
-- Whatever the series, flag break years in the data and mark them on the
-  chart. Rename the quality flag (for example `controlled_estimate`).
-- The 2025 ACS one-year release had no confirmed date as of this review
-  (Census advisory), so the 2024 cutoff is current.
+### The vintage validation measures a method change
 
-## 2. Baseline model and backtests (high priority)
+`output/estimation/validation_decision.md` reports growth errors of about
+1.0% of stock at three years and 1.85% at five. These reproduce, but:
 
-Code: `code/R/baseline.R`.
+- Three-year results use training vintages 2014 to 2016 only. Five-year
+  results use vintage 2014 only.
+- Those vintages predate a visible change in the estimates. Pennsylvania's
+  July 2014 stock is 5,590,373 in vintages 2014 to 2016 and about 5,632,900
+  in vintages 2017 and 2018. That is the same jump seen in the ACS series.
+- The errors are one-sided. With drift, 92% of state forecasts under-predict
+  growth at three and five years, and the median error is about half of
+  actual growth. At one year, the share under-predicting falls from about
+  0.9 for vintages 2014 to 2016 to about 0.7 for 2017 and 2018.
 
-- **A simpler model wins.** On the same 21 origin and horizon pairs, mean
-  absolute percentage errors are:
+So the table mainly says that pre-2017 vintages understated growth relative
+to the revised series. It is evidence about data revisions, not about which
+trend model forecasts better. Report signed bias next to absolute error, and
+do not use these horizons for model choice.
 
-  | Model | 3 years | 5 years | Pooled |
-  | --- | --- | --- | --- |
-  | Recent trend (5 observations) | 0.91 | 1.23 | 1.07 |
-  | Damped trend (selected) | 0.81 | 1.01 | 0.91 |
-  | Average change since 2005 (drift), not in the code | 0.71 | 0.87 | 0.78 |
-  | No change, not in the code | 1.13 | 1.89 | 1.49 |
+### What the fixed-series audit supports
 
-  The comparison set should include the drift and no-change benchmarks. As it
-  stands, the selection rule (line 56) picks between two variants of the same
-  short-window idea.
-- **Errors are dominated by the 2017 break.** Seven of the 21 pairs span
-  2017. Their mean error is 1.5% (recent) and 1.7% (damped), against 0.8% and
-  0.5% for the other 14. The damped model is better in 12 pairs and worse in
-  9. With 21 overlapping forecasts from one state, the 5% tie rule does not
-  establish a real difference.
-- **Use all states.** The cleaned file already holds 51 areas. Backtesting
-  on all of them gives about 1,000 pairs instead of 21 and a selection that
-  is not specific to Pennsylvania's history. Lines 24 and 59 hard-code "42".
-- **Uncertainty band.** The band is plus or minus 95,377 units for years 1
-  to 3 and 125,318 for years 4 and 5 (lines 64 to 70). Projected five-year
-  growth is 99,137 units, so the band is wider than the growth it brackets.
-  Year 1 carries a three-year error. The lower bound falls from 5,831,548 in
-  2027 to 5,819,256 in 2028 while the estimate rises, which shows as a kink
-  in the chart. Compute errors for each horizon from 1 to 5.
-- **Implication for the product.** Plausible reform effects for one state
-  over five years are likely to be smaller than this band. If scenario lines
-  are drawn with level bands, every reform will look indistinguishable from
-  the baseline. Report the difference from baseline using paired draws (the
-  scenario engine already supports this) and show that difference, with its
-  own range, as the headline.
-- Smaller points: `method` is not validated, so a typo silently returns the
-  recent trend (line 14, use `match.arg()`). The window (5) and damping (0.9)
-  are fixed constants, not arguments or estimates (lines 8 and 15).
-  `implementation_year` has no meaning for a baseline row (line 73).
-  `tar_option_set(seed = ...)` has no effect because nothing is random.
+On the revised 2010 to 2019 series (`revised_baseline_errors.csv`), mean
+absolute error as a percentage of stock is:
 
-## 3. Scenario timing contract (high priority)
+| Model | 1 year | 3 years | 5 years |
+| --- | --- | --- | --- |
+| No change | 0.75 | 2.22 | 3.66 |
+| Drift | 0.24 | 0.82 | 1.45 |
+| Recent trend | 0.18 | 0.73 | 1.47 |
+| Damped trend | 0.23 | 0.98 | 1.97 |
 
-- The dashboard sets the implementation year to the last data year plus one,
-  that is 2025 (`dashboard/+page.svelte` lines 52 to 60). The site will be
-  used in late 2026 or later, so "three and five years after implementation"
-  means 2027 and 2029 for a reform that would have had to start last year.
-- The baseline is published only to 2029. The app clips series at
-  `implementation_year + horizon - 1` (line 40) and the validator looks up
-  the baseline at that period (`validate-data.mjs` lines 59 to 67). A reform
-  starting in 2027 needs a baseline to 2031, which does not exist, so the
-  summary check would fail and the chart would stop early.
-- Decide the convention now: either a fixed illustrative start year stated on
-  the page, or a baseline that extends to the latest allowed start year plus
-  five. The second conflicts with the stated rule that ten-year projections
-  are withheld, so it needs a decision, not a code fix.
-- The year convention differs by table: in backtests, horizon 5 means origin
-  plus 5; in summaries, horizon 5 means implementation year plus 4. Both
-  land on 2029 today. Document it in the data contract.
+- The no-change row equals average growth, so drift and recent trend miss
+  five-year growth by about 40% of that growth. That is the number to
+  communicate: the baseline is known to within roughly plus or minus 40% of
+  five-year growth, at best.
+- Drift and recent trend are indistinguishable. Pick the simpler one by a
+  rule written down in advance. Damped trend, which the first-day pipeline
+  selected, is clearly worse here.
+- This test is optimistic. Intercensal series spread the census correction
+  smoothly over the decade, which favors trend models, and five-year results
+  rest on one origin per state.
+- Express errors as a share of growth, or in homes per 1,000 existing homes.
+  A percentage of total stock makes large misses look small.
 
-## 4. Scenario and synthetic control code
+### The stock estimates are built from permits
 
-`code/R/scenarios.R` is careful: dimension checks, joint draws kept aligned,
-unsupported areas block aggregation. Notes:
+To my knowledge, the population-program housing estimates are produced from
+the last census count plus building permits, manufactured-home shipments,
+and assumed losses (please confirm in the methodology statement). If so:
 
-- `permits_to_stock()` applies one completion rate per draw for all years and
-  does not lag demolitions. Fine for now, worth stating in the methods file.
-- Neither file is part of `_targets.R`, so nothing in the pipeline exercises
-  them. That is correct while inputs are uncalibrated, but the README should
-  say they are library code only.
+- A trend model on stock is a trend model on permits with fixed lag and loss
+  assumptions, plus revision error. The average state revision at 2019
+  between vintage 2019 and the revised series is 1.3% of stock (range -4.2%
+  to +6.9%), which is larger than any plausible five-year reform effect.
+- The Building Permits Survey measures the flow directly, has long annual
+  state history, and is on the handbook's recommended list. Most studies in
+  the evidence inventory report permits or consents.
+- Suggested outcome definition: permitted units per year as the modeled
+  quantity, converted to completions with `permits_to_stock()`, and shown
+  cumulatively as "additional homes after five years". Keep the stock series
+  for context and as the denominator.
 
-`code/R/synthetic_control.R` is an arithmetic check, not yet an estimator:
+### Specific checks
 
-- It fits on raw levels with no normalization. States and cities differ in
-  size by orders of magnitude, so a convex combination will rarely match a
-  large treated unit. Index to a base year or use per capita or log changes.
-- With more donors than pretreatment periods (the usual case with annual
-  data), weights are not identified. The `1e-10` ridge (line 28) picks one
-  solution among many and pretreatment fit will look perfect.
-- `converged <- TRUE` is hard-coded (line 34). Remove it or wrap `solve.QP`
-  in `tryCatch` and report the real status.
-- `simplex_weights()` (lines 4 to 9) is never called.
-- No placebo or permutation inference, and `pre_period` contiguity is not
-  checked. The test (line 28 onward) recovers weights from noise-free data
-  that is an exact convex combination, which any solver passes.
-- With about 19 annual points and the breaks in section 1, state-level stock
-  is a weak outcome for evaluating city-level reforms. The planned local
-  panels matter more than refining this function.
+- Pennsylvania adds 43,861 units in 2022 in the vintage 2025 table, against
+  about 22,000 in each neighboring year. Only two states show a spike of
+  that size that year, so it is not a national pattern. Find the cause
+  before fitting a trend through 2021 to 2025, since Pennsylvania is the
+  calibration target.
+- The 2020 to 2025 segment has six points and includes the pandemic. One
+  one-year test per state cannot rank models. Say so in the methods text.
 
-## 5. Evidence inventory
+### Code and pipeline
 
-- All 13 cases are cities or one canton. The challenge is about state
-  reforms. Consider adding state-level cases that I recall as relevant
-  (please verify each): Oregon HB 2001, California's ADU laws, SB 9 and
-  AB 2097, Washington HB 1110, Montana's 2023 package, plus Minneapolis and
-  Houston as well-studied city cases.
-- Add columns for authors, title, publication year, and version or access
-  date. `operational_date` mixes formats (`2017-09`, `2016`, `1996-2020`), so
-  it cannot be parsed. Two rows share one URL.
-- I did not open the links. Check each by hand before the page goes public,
-  since a wrong citation on an "Evidence" page is costly.
-- The app shows the raw `scenario` id (`missing_middle`) as a label.
+- **Two pipelines.** `_targets.R` still pulls ACS, backtests the withdrawn
+  models on Pennsylvania, builds a baseline, and then discards it
+  (`publish.R` line 13). The new work runs as standalone scripts. Move the
+  new series and audit into targets and delete the ACS forecast path,
+  including `backtests.csv`, which is still copied into the website's static
+  data although it describes a withdrawn model.
+- **Two forecasting functions.** `forecast_stock()` and
+  `predict_baseline_audit()` implement the same models. Keep one.
+- **Hidden order dependence.** `estimate_current_baseline.R` line 37 reads
+  `pep_housing_2019.csv` only to get state names and codes, so it fails
+  unless another script ran first. Use a fixed lookup.
+- **Python step.** `download_housing_tables.R` line 11 calls `python`, which
+  does not exist on systems that only provide `python3`. The parser relies
+  on fixed positions (row 4 for years, columns 13 and 2 for the April 2020
+  base, lines 14 and 31 of `estimate_current_baseline.R`). The national-sum
+  check is a good guard. Simpler options: check whether the Census
+  `popest/datasets` folders offer the same tables as CSV (I believe they do,
+  but have not verified), or read the workbook in R with an MIT-licensed
+  package and store only the CSV.
+- **Three manifest formats.** `source_manifest.csv`,
+  `pep_source_manifest.csv` (one row, rewritten by `baseline_audit.R` lines
+  24 to 28), and per-file `.metadata.csv` with a mix of MD5 and SHA-256.
+  Use one manifest and one hash.
+- Checksum verification on reuse is now in the new loaders, which is good.
+  `data.R` still trusts ACS files on existence and still reports every API
+  failure with the same message.
+- `release.csv` still carries `Sys.Date()`.
+- Tests remain plain scripts. The leakage tests (changing a future value
+  must not change a prediction) are well chosen. Still missing: tests for
+  `read_housing_table()`, the publish step, and the app data contract with
+  scenario rows present.
+- The README now opens with task history and lists replication steps out of
+  order ("After the baseline audit below"). Restore a short overview and one
+  ordered list, and move history to the end.
 
-## 6. Reproducibility and repository
+## 4. Approach: how a reform estimate gets produced
 
-- **Nothing is committed.** `git status` shows the whole pipeline, app, data
-  and outputs as untracked. The three commits contain only the skeleton, and
-  the remote cannot be fetched. Commit locally now and fix authentication.
-- `code/create_manifest.R` runs outside targets, hard-codes
-  `access_date = "2026-10-04"` (line 11), and labels every package "CRAN"
-  (line 22). Make it a target, and record the retrieval date when a file is
-  first written.
-- Cached files are trusted on existence alone (`data.R` line 13). The md5
-  values in the manifest are never checked. Verify them in `prepare_history()`.
-- Add `.gitattributes` (`*.csv -text`) so Git on Windows cannot change line
-  endings and invalidate the checksums.
-- `data.R` lines 20 to 26 turn every failure (bad key, timeout, missing
-  vintage) into the same message. Keep the key out of logs but report the
-  HTTP status. There is no retry or timeout.
-- The methods file says negative margin-of-error codes are annotations, but
-  line 49 converts them to numbers and nothing checks the sign. None occur
-  today.
-- `publish.R` writes `Sys.Date()` into `release.csv` (line 21), so outputs
-  change every day they are rebuilt. It also writes the cleaned data (lines
-  32 to 33), which belongs in the cleaning step.
-- The renv setup is custom: no `renv/activate.R`, a hand-written `.Rprofile`,
-  and `bootstrap.R` installs unpinned packages from CRAN (line 7) before
-  restoring. It may work, but a replicator who knows renv will not expect it.
-  Use the standard `renv::init()` layout or explain the choice in the README.
-- Tests are a single `stopifnot` script outside the pipeline. There are no
-  tests for `data.R`, `publish.R`, or `build_baseline()`. Move to testthat and
-  add a GitHub Actions workflow that runs the pipeline from cached data, the
-  R tests, `npm test`, and the build.
-- The SBOM covers npm only (81 components). R packages are in a separate CSV.
-  Check whether the challenge expects one SBOM. All npm packages, including
-  Playwright and TypeScript, are listed as runtime `dependencies`; move build
-  and test tools to `devDependencies`.
-- `output/publication` and `code/app/static/data` are identical today, but
-  nothing enforces it. Add the comparison to `validate-data.mjs`, or copy at
-  build time.
-- README: the raw files are converted CSVs, not raw API responses. The folder
-  tree omits `code/create_manifest.R`, `.Rprofile`, and `renv/`.
-- `AGENTS.md` carries rules for country labels and `wbstats` (lines 33 to 38
-  and 42) that do not apply to a US state project and may mislead an agent.
-- The challenge window opens October 14. Confirm that the rules allow work
-  done before that date.
+The repository has a baseline candidate, an evidence list, and one usable
+extracted number (Lower Hutt: 3,006 additional consents out of 4,867). The
+planned route is original causal estimates transferred to states. Nine weeks
+is short for three reforms, the status file already says parking has no
+clean identification, and methodological soundness is 15% of the score
+against 75% for transparency, replicability, and usability.
 
-## 7. The app
+A simpler structure, which the handbook explicitly allows (a "rule-based
+policy engine" or "pro forma simulator"):
 
-### Is the logic sound?
+    additional permits per year =
+        exposed stock in the state
+        x share where the rule binds
+        x annual take-up rate
+        x net new homes per project
 
-Mostly, for what is live today. The issues are in parts that are switched
-off, which means they will appear the day real results arrive.
+    additional homes after five years =
+        permits passed through delivery lags and completion rates
 
-- **Timing.** See section 3. This is the main logic problem.
-- **Steps 3 and 4 are the same screen.** Both reveal the reform panel and the
-  table under `stage >= 2` (lines 175 and 254). Only the paragraph of text
-  changes. Step 4's text promises "evidence coverage", which nothing shows.
-- **"Existing policies in baseline"** (line 207) and "No-new-policy
-  projection" overstate a trend extrapolation. The methods page says
-  existing policies are not modeled. Use "Trend projection".
-- **Missing 2020.** The chart draws a straight line from 2019 to 2021 and
-  prints a "2020" tick on the dashboard. Break the line or mark the gap.
-- **Selection state.** The uncertainty selector can stay on a reform after it
-  is unticked, and the band then disappears with no message. A value such as
-  `step=1.5` passes the check on line 72 and renders a blank heading (the
-  story page checks for integers, the dashboard does not).
-- **Implementation-year select** (lines 192 to 199): the options have no
-  explicit `value`. Set `value={year}` so the bound value stays a number and
-  the strict comparisons on lines 39 and 50 keep working.
-- **Paths.** All links and data fetches are root-absolute (`/dashboard/`,
-  `/data/history.csv`). On GitHub Pages under `/State-housing-supply/` every
-  link and every CSV request breaks. Use `base` from `$app/paths` and set
-  `kit.paths.base`.
-- **Release gate.** It passes when `release.csv` says `validated` and six
-  summary rows exist. `publish.R` writes that string itself, so the gate is a
-  self-declaration. Tie it to something checked, such as required evidence
-  fields per scenario and a reviewer name and date.
-- **Tests encode the unfinished state** (all three checkboxes disabled, New
-  York empty). They will fail when results arrive. That is fine, but there is
-  no test yet of the real path: a fixture with scenario rows rendered in a
-  test-only build.
-- The two page loaders are identical; move them to `+layout.ts`.
-  `backtests.csv` is shipped to the site but never shown or linked.
+- **Exposure from national data, for every state.** For missing middle, the
+  count of single-family detached homes (ACS units-in-structure tables). For
+  transit density, homes near major stops (National Transit Database, with a
+  stated distance threshold, which the handbook asks teams to define). For
+  parking, new multifamily permits as the affected flow.
+- **Take-up and yield as stated ranges.** Low, central, and high values
+  anchored to the reviewed studies, each shown with its source. This is
+  where the evidence inventory becomes an input rather than a reading list.
+  To be transferable, `effect_extraction.csv` needs each effect expressed
+  per eligible home per year, so add the eligible stock and period length.
+- **Uncertainty from the ranges**, propagated through the existing joint-draw
+  functions, and reported as a difference from baseline.
+- **Synthetic control becomes optional validation** for one case, not the
+  critical path. The earlier comments on that file still apply if it is used.
 
-### Is it simple for a reader?
+This gives judges every assumption in one table, works for states with
+thin data, and lets users change assumptions, which is the transparency the
+rules reward.
 
-The writing is the strongest part: plain sentences, concrete examples, and
-caveats in everyday words. The structure works against it.
+Scenario choice is worth one more look. The fee-reduction benchmark is the
+most tractable of the five: the handbook fixes fees at $50,000 per unit and
+the cut at 50%, so the cost change is given and the response follows from a
+stated supply elasticity. Parking is the hardest to identify. Consider
+swapping parking for fees, or adding fees as a fourth scenario.
 
-- **The reader meets the same content twice.** Story chapters 3 and 4 show
-  the history chart and the baseline chart. The dashboard then opens at step
-  1 and shows them again with a second narrative strip and a second state
-  selector. Let the story end by dropping the reader at the reform step, or
-  remove the stepper and make the dashboard a single view.
-- **The payoff is empty.** After six chapters and two steps the reader
-  reaches three disabled checkboxes and six cells saying "Not yet
-  estimated". For the preview, replace that panel with what is known for
-  each reform (cases reviewed, what is missing, link to the evidence cards).
-- **Too many disclaimers per screen.** The dashboard shows a status pill, a
-  research-preview notice, small print under the chart, "Not yet estimated"
-  labels, and a footer tag at once. One clear status banner is easier to
-  absorb than five.
-- **The first chart misleads without help.** With the axis starting near 5.4
-  million, 8% growth over 19 years looks steep, and the two visible jumps
-  are revisions (section 1). Add a y-axis title, a note that the axis does
-  not start at zero, and break markers. A companion chart of homes added per
-  year would answer "how has supply changed" more directly.
-- **Chart legibility.** Axis text is 13px inside an 880-unit viewBox. In the
-  story panel and on phones it renders at roughly 6 to 9px. The legend sits
-  outside the SVG and uses text glyphs, and reform entries are told apart by
-  color only. The downloaded SVG therefore has no title, legend, source, or
-  font. Put those inside the SVG.
-- **The tile map.** At panel width the state labels are about 6px and cannot
-  be read (see `output/previews/dashboard.png`). It duplicates the dropdown,
-  adds 51 tab stops for keyboard users, and 50 tiles lead to an empty panel.
-  Remove it until more than one state has content.
-- **Terms that need a plain gloss or removal:** "baseline", "calibrated",
-  "evidence coverage", "Forecast boundary: 2024", and the raw word
-  `baseline` in the values table.
-- **Chapter labels drift.** "Start with the homes already here" sits under
-  "TIME TO BUILD", and the final menu sits under "LOCAL CONTEXT".
-- The "What matters most to you?" choice changes one caption and is then
-  dropped. Either carry it forward or cut it to keep the story short.
+## 5. The app, second set of suggestions
 
-### Does the functionality match the description?
+### Logic and consistency
 
-| README or page claim | What the app does | Match |
-| --- | --- | --- |
-| Six-chapter introduction, state choice, everyday examples, skip option | Present and working in code | Yes |
-| Three takeaways | Listed in chapter 6 | Yes |
-| Four dashboard steps reveal history, baseline, policy controls, comparisons | Three distinct screens; steps 3 and 4 are identical | Partly |
-| National selector | 51 options, only Pennsylvania has content | Partly |
-| "Pennsylvania has the first historical series" (story, chapter 1) | The pipeline already holds all 51 areas; `publish.R` line 11 drops the rest | No |
-| "Verified historical series" | Series has known breaks, not flagged | No |
-| "Existing policies in baseline" | Trend extrapolation only | No |
-| URL persistence | Dashboard: yes. Story: URL updates only on chapter change, not on state or concern change | Partly |
-| Export an SVG chart | Works, but exported file lacks title, legend, source | Partly |
-| Downloads | History, projections, evidence CSVs linked; backtests not linked | Mostly |
-| Missing results shown as not yet estimated; effects not added | Enforced in UI and validator | Yes |
-| Empirical release gate | Checks a status string and row presence | Weak |
-| Methods page "Return to explorer" | Links to the story homepage | No |
-| Empty-state text "once the API connection is ready" | Stale; data are already there | No |
+- **Four steps, two screens.** With projections withdrawn, steps 1 and 2
+  render the same chart, and steps 3 and 4 still share one layout (lines 154
+  and 234). The README still describes four progressive steps. Reduce to
+  what exists: a state overview and a reforms view.
+- **The app shows the series the team rejected.** `history.csv` is still the
+  mixed-vintage ACS file, drawn as dots with a caveat. The consistent series
+  for 2010 to 2025 is in `data/cleaned/pep_housing_segmented.csv`. Switch,
+  and the caveat about vintages can shrink to one line about the 2020 join.
+- **Stale text.** Lines 225 to 229 still say data "will appear here once
+  the API connection is ready" and "The first release focuses on
+  Pennsylvania". The chart note says "Source: Census ACS". The step 2 text
+  promises that "the baseline will retain existing policies", which no
+  planned model does.
+- **Dead controls.** The uncertainty selector, the ten-year option, and the
+  implementation-year select have nothing to act on. Remove them until there
+  are results, so that every visible control does something.
+- **Preview images** are captured before the page finishes loading, so the
+  Continue button appears disabled in `output/previews/homepage.png`. Wait
+  for the button to be enabled in `capture-preview.mjs`.
+- Still open from the first pass: root-absolute paths, the bare SVG export,
+  the self-declared release gate, and step numbers that start at 0 in URLs.
 
-Quick win: publish history for all 51 areas. The data are already cleaned,
-and it turns the state selector from 50 dead ends into a working feature.
+### Making it simpler and more useful for a reader
 
-## 8. Suggested order of work
+- **Lead with change, not level.** A policymaker's question is "how much do
+  we build?", not "how many homes exist?". Show homes added per year as
+  bars, with total stock as a single headline number. Pennsylvania's bars
+  would read about 11,000 to 22,000 a year in most years, which is easier to grasp and to
+  compare with a reform effect than a line near 5.8 million.
+- **Give the reforms view content now.** For each reform and the selected
+  state, show three things that need no causal estimate: the rule in one
+  sentence (use the handbook wording), how much of the state it could touch
+  (the exposure measure from section 4), and what the evidence says so far
+  (number of studies, direction, including null results).
+- **Put assumptions on the page.** A panel listing each parameter, its
+  value, its range, and its source, with sliders. Encode the settings in the
+  URL so a shared link reproduces a view. This is the feature most aligned
+  with the 30% transparency weight.
+- **One comparison graphic.** For "ease of scenario comparison", show the
+  three reforms on one shared axis of additional homes after five years,
+  each as a point with a range, sorted. Three toggled lines on a stock chart
+  will overlap and hide the differences.
+- **Say what the tool cannot say** in one fixed box (rents, displacement,
+  combined packages, local detail). The rules ask for this in the written
+  comparison as well, so the same text serves both.
+- **A one-page state brief.** A print stylesheet or download that puts the
+  state's numbers, assumptions, and caveats on one page. Staff will forward
+  a page more readily than a link with query parameters.
+- **Carry the story through or drop it.** The chosen household now appears
+  on chapter 3 but not in the dashboard. Either open the dashboard with one
+  line that ties back ("for someone like Maya, this is how many more homes
+  could be near jobs"), or keep the introduction as general context.
+- **Plain labels.** "Housing supply over time" sits above a chart of stock.
+  "Census vintage-specific levels" will not mean anything to most readers.
+- **Show data currency.** Print the data cutoff and release date from
+  `release.csv` beside the chart.
+- **Evidence page.** Add a filter by reform, show the extracted effects
+  table, and replace raw ids with labels.
 
-1. Commit the working tree and fix remote access.
-2. Decide the outcome: revision-consistent stock series, permits, or both.
-   Rebuild history and mark any remaining breaks.
-3. Rerun backtests on all states with drift and no-change benchmarks and
-   horizon-specific errors. Then choose the baseline.
-4. Settle the implementation-year and horizon convention, and extend the
-   data contract and validator to match.
-5. Simplify the app: one pass through history and baseline, merge steps 3
-   and 4, remove the tile map, publish all-state history, fix base paths,
-   put title, legend and source inside the chart.
-6. Bring the manifest, checksum verification, and tests into the pipeline and
-   add CI.
-7. Verify the evidence inventory links and add state-level cases.
-8. Only then invest in the synthetic control and calibration code.
+## 6. Ideas for visuals in JavaScript
+
+All of these can be built with Svelte and the D3 modules already installed
+(d3-scale, d3-shape), plus at most d3-array and d3-force, which carry
+permissive licenses. Each should respect `prefers-reduced-motion`, keep a
+table alternative, and carry its title, legend, and source inside the SVG.
+
+1. **From permit to keys (development takes time).** Draw 100 permitted
+   homes as small squares. A year slider or a play button moves them through
+   three columns: permitted, under construction, completed. A second control
+   changes the delivery lag. The count that never completes stays grey. This
+   is `permits_to_stock()` made visible, and it explains why year 1 shows
+   little.
+
+2. **One hundred eligible lots (permission is not construction).** A 10 by
+   10 grid of lot icons. Applying the reform outlines every lot as eligible.
+   A take-up slider then fills only a few, and each filled lot shows two to
+   six small homes. The caption reports the arithmetic: "100 eligible lots,
+   3 redeveloped in five years, 9 net new homes." This is the core of the
+   accounting model in section 4 in one picture.
+
+3. **The gap is the effect (compare against a baseline).** Bars of homes
+   added per year: grey for the baseline, a colored cap for the reform. The
+   caps start small and grow with the delivery lag. A toggle switches to the
+   cumulative view, where the shaded wedge between two lines is labeled
+   directly with the five-year total. This avoids the problem that a reform
+   line is invisible next to a stock of millions.
+
+4. **Possible outcomes as dots (uncertainty without a band).** Show 20 or 50
+   dots along an axis of additional homes after five years, each one a draw
+   from the assumption ranges, stacked where they coincide. Readers count
+   dots ("in 4 of 20 cases, fewer than 2,000 homes") more reliably than they
+   read shaded intervals. Three rows, one per reform, also serve as the
+   comparison graphic.
+
+5. **Fifty-one small charts (local context).** A grid of small bar charts
+   of homes added per 1,000 existing homes, one per state, sorted by recent
+   growth, with the selected state highlighted and clickable. It replaces
+   the removed tile map as a national selector and shows at a glance that
+   states build at very different rates.
+
+6. **How much of the state the rule touches (exposure).** For the selected
+   state, one horizontal bar per reform showing the share of homes that are
+   exposed: single-family detached homes for missing middle, homes near
+   major transit for transit density, and the multifamily share of new
+   permits for parking. A faint row of ticks behind each bar shows where the
+   other states fall. This explains why the same reform yields different
+   numbers in different states before any effect is estimated.
+
+7. **What the studies found (evidence at a glance).** A dot-and-range plot
+   with one row per study, grouped by reform, on a common scale such as
+   additional permits per 1,000 homes per year. Studies with no extracted
+   number appear as hollow markers at the margin, and null findings sit on
+   the zero line in the same style as the rest. The thinness of the evidence
+   is then visible, not only stated.
+
+8. **The past keeps being revised (methods page).** Faint lines for each
+   archived vintage of one state's series, with the revised series in bold
+   (data already in `data/cleaned/pep_archived_vintages.csv`). Hovering a
+   vintage highlights it. This shows in five seconds why the tool reports
+   reform effects as differences and why stock levels carry a caveat.
+
+9. **From law to keys (story).** A horizontal timeline for the chosen
+   household: law passed, local rules updated, permit issued, construction,
+   move-in, with typical durations from the lag assumptions. It links the
+   introduction to the model's timing parameters.
+
+If time allows only three, build 2, 3, and 4. Together they explain the
+model, the result, and the uncertainty.
+
+## 7. Suggested order of work
+
+1. Before October 7: confirm registration. Before October 14: write to the
+   organizers about GPL dependencies and the SBOM source.
+2. Add the AI disclosure, replace or carve out the photographs, enable
+   Dependabot and CodeQL, and add an offline test command with CI.
+3. Fold the consistent series into targets, delete the ACS forecast path,
+   and switch the app to the new series.
+4. Add permits data and fix the outcome definition.
+5. Build the accounting model for one reform end to end for all states, with
+   stated ranges, then repeat for the other two.
+6. Rebuild the dashboard around a state overview, a reforms view with
+   exposure and assumptions, and one comparison graphic (visuals 2, 3, 4).
+7. Verify the evidence links and re-express extracted effects per eligible
+   home per year.
+8. Draft the three written deliverables against their page limits.
 
 ## Sources consulted
 
-- Census advisory on 2025 ACS release timing:
-  https://www.census.gov/newsroom/press-releases/2026/iphi-acs-media-advisory.html
+- Challenge handbook: https://housingchallenge.turnout.rocks/handbook.html
+- Official rules: https://housingchallenge.turnout.rocks/rules.html
 - All other statements are based on files in this repository.

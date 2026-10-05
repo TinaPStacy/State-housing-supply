@@ -26,7 +26,7 @@ Buffalo parking provision cannot substitute for a housing supply effect.
 - Public Census ACS API extraction runs using a locally stored key.
 - Annual 2005–2024 observations are cached as CSV, excluding standard 2020
   ACS one-year estimates, which were not released.
-- Pennsylvania baseline model comparison and exploratory forecasts run.
+- Research baseline candidates run; no model is selected for release.
 - A SvelteKit introduction and progressively disclosed dashboard consume
   published CSV outputs.
 - Synthetic-control and scenario arithmetic are implemented and tested
@@ -72,3 +72,12 @@ structural no-new-policy counterfactual is validated.
 
 Git access was restored and histories reconciled on October 4.
 The repository remains private and the website remains local.
+
+
+## October 5 review remediation
+
+The active targets pipeline and website now use segmented PEP history,
+not mixed-vintage ACS. Archived-release tests are treated as revision
+bias diagnostics. An accounting prototype is tested but has no calibrated
+state exposures or response parameters. See output/review_response.md for
+completed engineering work and remaining research and release decisions.

@@ -28,3 +28,22 @@ test('fixtures and combined policies cannot enter publication', () => {
   assert.ok(errors.some(error => error.includes('Fixture')));
   assert.ok(errors.some(error => error.includes('combined')));
 });
+
+test('scenario summaries require matching baseline and percent arithmetic', () => {
+  const tables = read_tables();
+  const version = tables.release[0].model_version;
+  const common = { state_fips: '42', implementation_year: '2027',
+    period: '2031', lower: '900', upper: '1200',
+    model_version: version, status: 'research' };
+  tables.projections.push({ ...common, scenario: 'baseline', estimate: '1000' },
+    { ...common, scenario: 'missing_middle', estimate: '1100' });
+  tables.summaries.push({ state_fips: '42', scenario: 'missing_middle',
+    implementation_year: '2027', horizon: '5', additional_stock: '100',
+    percent_difference: '10', lower: '50', upper: '150' });
+  assert.deepEqual(validate_tables(tables), []);
+  tables.summaries[0].percent_difference = '20';
+  assert.ok(validate_tables(tables).some(item => item.includes('percentage')));
+  tables.summaries[0].percent_difference = '10';
+  tables.projections[0].implementation_year = '2028';
+  assert.ok(validate_tables(tables).some(item => item.includes('reconcile')));
+});

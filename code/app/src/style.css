@@ -226,3 +226,16 @@ details a { margin-right: 18px; }
 @media (max-width: 650px) {
   .story_photo img { height: 220px; }
 }
+
+@media print {
+  header, nav, button, select, label, .actions { display: none !important; }
+  main { padding: 0; max-width: none; }
+  .panel, .notice { break-inside: avoid; box-shadow: none; padding: 10px; }
+  body { font-size: 11pt; background: white; }
+  h1 { font-size: 24pt; }
+  svg { max-height: 300px; }
+}
+
+.chart_scroll { overflow-x: auto; max-width: 100%; }
+.chart_scroll svg { min-width: 620px; }
+@media print { .chart_scroll svg { min-width: 0; } }

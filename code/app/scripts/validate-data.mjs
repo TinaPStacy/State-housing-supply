@@ -59,14 +59,27 @@ export function validate_tables(tables, release = false) {
     const period = +row.implementation_year + +row.horizon - 1;
     const matches = tables.projections.filter(point =>
       point.state_fips === row.state_fips && +point.period === period);
-    const baseline = matches.find(point => point.scenario === 'baseline');
+    const baseline = matches.find(point => point.scenario === 'baseline' &&
+      point.implementation_year === row.implementation_year);
     const scenario = matches.find(point => point.scenario === row.scenario &&
       point.implementation_year === row.implementation_year);
     if (!baseline || !scenario ||
       Math.abs(+scenario.estimate - +baseline.estimate -
         +row.additional_stock) > 0.01) errors.push('Summary does not reconcile');
+    if (baseline && scenario) {
+      const expected = (+scenario.estimate - +baseline.estimate) /
+        +baseline.estimate * 100;
+      if (!Number.isFinite(expected) ||
+        Math.abs(expected - +row.percent_difference) > 0.001) {
+        errors.push('Summary percentage does not reconcile');
+      }
+    }
+    if (+row.lower > +row.additional_stock ||
+      +row.additional_stock > +row.upper) errors.push('Invalid summary bounds');
   }
+  if (tables.release.length !== 1) errors.push('Expected one release row');
   if (release) {
+    errors.push('Empirical release blocked: independent evidence signoff pending');
     if (tables.release[0]?.validation_status !== 'validated') {
       errors.push('Empirical release requires validated status');
     }

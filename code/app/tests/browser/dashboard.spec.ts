@@ -3,12 +3,9 @@ import { test, expect } from '@playwright/test';
 test('real history, unavailable policies, state changes and URL', async ({ page }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/dashboard/?step=3');
+  await page.goto('/dashboard/?view=overview');
   await expect(page.locator('#housing_chart')).toBeVisible();
-  await expect(page.getByRole('checkbox')).toHaveCount(3);
-  for (const checkbox of await page.getByRole('checkbox').all()) {
-    await expect(checkbox).toBeDisabled();
-  }
+  await expect(page.getByRole('checkbox')).toHaveCount(0);
   await page.getByLabel('State', { exact: true }).selectOption('36');
   await expect(page.locator('#housing_chart')).toBeVisible();
   await expect(page).toHaveURL(/state=36/);
@@ -20,7 +17,7 @@ test('real history, unavailable policies, state changes and URL', async ({ page 
 });
 test('mobile layout and research pages', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/dashboard/?step=3');
+  await page.goto('/dashboard/?view=overview');
   expect(await page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(390);
   await page.getByRole('link', { name: 'Methods', exact: true }).click();
@@ -41,9 +38,9 @@ test('introduction guides, branches and carries the selected state', async ({ pa
   await page.getByRole('button', { name: 'Chapter 4:', exact: false }).click();
   await page.getByRole('link', { name: 'What do we know about reforms?' }).click();
   await expect(page).toHaveURL(/state=36/);
-  await expect(page).toHaveURL(/step=2/);
+  await expect(page).toHaveURL(/view=reforms/);
   await expect(page.getByLabel('State', { exact: true })).toHaveValue('36');
-  await expect(page.getByRole('heading', { name: 'Explore a reform' }))
+  await expect(page.getByRole('heading', { name: 'Explore reforms' }))
     .toBeVisible();
 });
 

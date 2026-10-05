@@ -1,28 +1,28 @@
+<script lang="ts">import { base } from '$app/paths';</script>
 <svelte:head><title>Methods | State Housing Supply</title></svelte:head>
 <main id="main" class="prose">
   <p class="eyebrow">METHODS & ASSUMPTIONS</p>
   <h1>Start with the evidence.</h1>
   <p class="lead">A no-new-policy baseline, three separate reforms,
     and a clear account of what we can estimate.</p>
-  <div class="notice">Review update: forecasts have been withdrawn pending
-    a revision-consistent Census series. Historical levels are available
-    for all 50 states and DC. No policy effect is validated yet.</div>
+  <div class="notice">Consistent housing history is available for every
+    state. Baseline candidates and policy effects remain under validation.</div>
   <h2>What are we measuring?</h2>
-  <p>The public-data implementation uses annual Census ACS housing-unit
-    estimates, not USPS addresses. Standard 2020 ACS one-year estimates
-    are unavailable and are omitted. We retain actual calendar years in
-    all calculations. Housing-unit totals are controlled to Census
-    population-estimate vintages. Revisions can affect comparisons.</p>
-  <h2>The earlier baseline (withdrawn from the dashboard)</h2>
-  <p>We compare a five-observation recent trend with a damped trend using
-    historical forecasts three and five years ahead. Damping reduces
-    annual trend increments by a factor of 0.9. The simpler trend wins
-    when the improvement is less than five percent. Both start at the
-    latest observed stock.</p>
-  <p>Displayed ranges use the 90th percentile of absolute historical
-    forecast errors. These are exploratory error ranges, not calibrated
-    prediction intervals or causal confidence intervals. They do not yet
-    explicitly model implementation of existing policies.</p>
+  <p>The chart shows changes in Census PEP housing stock estimates, not
+    direct counts of construction. These estimates incorporate building
+    permits, completion assumptions, manufactured homes, and housing losses.
+    We omit the annual change at the 2020 Census boundary.</p>
+  <h2>What do the baseline tests establish?</h2>
+  <p>We compare no change, drift, recent trend, and damped trend. The latest
+    segment has only six annual observations. It cannot rank models at a
+    five-year horizon. Archived-release errors also reflect changes in
+    Census methods, so they are revision diagnostics, not model-selection
+    evidence. No uncertainty interval is validated.</p>
+  <h2>From permission to completed homes</h2>
+  <p>A transparent accounting model can link eligible properties, the share
+    constrained by a rule, take-up, and net homes per project. Translating
+    permits into housing requires explicit delivery and completion
+    assumptions. These parameters have not yet been calibrated.</p>
   <h2>Which reforms?</h2>
   <ul><li>Missing middle: 2–6 homes on single-family parcels, up to three
     stories, with accommodating setbacks and lot coverage.</li>
@@ -45,11 +45,10 @@
   <h2>Reading the scenarios</h2>
   <p>Years are counted from implementation, including delivery delays.
     Selecting two reforms compares two separate paths; it does not estimate
-    a combined package. Ten-year results remain unavailable until an
-    extrapolation method is justified.</p>
+    a combined package. The comparison horizon is five years.</p>
   <h2>Limitations</h2>
   <p>We have not completed original causal evaluations, local policy
     exposure mapping, or international transfer calibration. The research
     preview is not a forecast of the effect of any particular legislation.</p>
-  <a href="/dashboard/">Return to explorer →</a>
+  <a href={`${base}/dashboard/`}>Return to explorer →</a>
 </main>

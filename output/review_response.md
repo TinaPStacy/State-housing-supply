@@ -48,3 +48,55 @@ decision to exclude ADUs from the three selected benchmark scenarios.
 
 The pre-October-14 work eligibility question in the review has not been
 resolved with the challenge organizer. No submission has been made.
+
+
+## Second pass, October 5
+
+Implemented:
+- Corrected archived-vintage interpretation and added signed bias and
+  underprediction frequency by vintage, horizon, and model.
+- Verified that Census stock estimates use permits, completion assumptions,
+  nonpermitted construction, manufactured homes, losses, and local updates.
+- Replaced the active targets publication path with segmented PEP data.
+  Removed the withdrawn ACS forecast function and static backtest outputs.
+- Added fixed state lookup, portable Python executable discovery, and
+  header-based year/benchmark parsing with national-total reconciliation.
+- Added offline analytical test runner and publication/parser/accounting
+  tests, plus scenario-bearing data-contract tests and stronger arithmetic.
+- Added a pure accounting function with constrained-stock depletion. No
+  state exposure, take-up rate, or yield is claimed to be calibrated.
+- Simplified the dashboard to overview and reform evidence. Removed dead
+  controls and ten-year choices. Published data now extend to 2025.
+- Added annual-change bars (2020 join omitted), explicit source/currency,
+  chart-export labels, print styling, evidence filters/extracted findings,
+  shared loading, and base-aware internal links.
+- Added AI disclosure, photo license exception, MIT rationale, CI,
+  Dependabot, and CodeQL configuration. These are configuration changes,
+  not verification that remote security services are enabled.
+
+Remaining:
+- Organizer clarification of GPL analysis tooling, actual registration
+  confirmation, and final GitHub SBOM/security-settings verification.
+  No message was sent and no registration was submitted on the user's behalf.
+- Permits ingestion and investigation of Pennsylvania's 2022 increase.
+  We do not infer its cause from the jump alone.
+- Eligible exposure maps, binding shares, take-up, yields, completion lags,
+  and supported ranges for the three selected reform scenarios.
+- Full evidence link/bibliographic audit and comparable effect denominators.
+- Uniform manifest format, standard renv activation, complete targets
+  integration of historical-vintage research, and scientific signoff gates.
+- Synthetic-control identification and solver improvements remain research
+  work. No causal estimate is released from that prototype.
+- Assumption sliders and comparison plots await defensible parameter ranges.
+  The fee scenario was not substituted for the user's selected parking reform.
+
+The review's suggestion to call typical errors a plus/minus 40% range is
+not adopted: a mean absolute error is not an uncertainty interval.
+
+
+Validation of this pass: R offline tests passed, including source parsing,
+publication, and accounting logic. Four JavaScript contract tests and four
+browser tests passed. Svelte reports zero errors or warnings; the static
+build passes. Desktop previews were inspected and mobile overflow checked.
+CI and CodeQL were configured but have not been run on GitHub. No scientific
+release approval, organizer contact, or public deployment occurred.

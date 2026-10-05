@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { base } from '$app/paths';
   import { onMount, tick } from 'svelte';
   import Chart from '$lib/Chart.svelte';
   import { states, format_number } from '$lib/model';
@@ -25,7 +26,7 @@
     (row: any) => row.state_fips === state_fips).map((row: any) => ({
       ...row, period: +row.period, value: +row.value
     })));
-  let dashboard_url = $derived(`/dashboard/?state=${state_fips}`);
+  let dashboard_url = $derived(`${base}/dashboard/?state=${state_fips}`);
   async function go_to_slide(index: number) {
     slide = index;
     await tick();
@@ -61,7 +62,7 @@
 <main id="main" class="story_main">
   <div class="story_top">
     <span class="eyebrow">THE HOUSING STORY · ABOUT 2 MINUTES</span>
-    <a href={`${dashboard_url}&step=2`}>Skip to dashboard ↗</a>
+    <a href={`${dashboard_url}&view=reforms`}>Skip to dashboard ↗</a>
   </div>
   <nav class="story_progress" aria-label="Introduction chapters">
     {#each titles as title, index}
@@ -101,8 +102,8 @@
           and five years, against a future without that new reform.</p>
         <p>Start with {state_name}'s housing estimates. These counts include
           occupied and vacant homes. They do not measure affordability.</p>
-        <p class="small">Census revisions affect year-to-year comparisons.
-          Forecasts are paused while we assemble a consistent series.</p>
+        <p class="small">The chart shows changes in estimated housing stock.
+          Forecasts and reform effects remain under validation.</p>
       {:else if slide === 2}
         <p class="story_lead">The same policy can have different effects.</p>
         <p>Allowing more homes on a lot, more density near transit, or less
@@ -121,17 +122,17 @@
         </ol>
         <p>What would you like to explore in <strong>{state_name}</strong>?</p>
         <div class="adventures">
-          <a href={`${dashboard_url}&step=0`}>See the housing estimates →</a>
-          <a href={`${dashboard_url}&step=2`}>What do we know about reforms? →</a>
-          <a href="/evidence/">Read the research →</a>
+          <a href={`${dashboard_url}&view=overview`}>See the housing estimates →</a>
+          <a href={`${dashboard_url}&view=reforms`}>What do we know about reforms? →</a>
+          <a href={`${base}/evidence/`}>Read the research →</a>
         </div>
       {/if}
     </section>
     <section class="story_visual" aria-label="Visual explanation">
       {#if slide === 0 || slide === 2}
         <figure class="story_photo">
-          <img src={slide === 0 ? '/images/philadelphia.jpg' :
-            '/images/pittsburgh.jpg'}
+          <img src={slide === 0 ? `${base}/images/philadelphia.jpg` :
+            `${base}/images/pittsburgh.jpg`}
             alt={slide === 0 ? 'Row houses along a Philadelphia street' :
               'Colorful homes in a Pittsburgh neighborhood'} />
           <figcaption>Illustrative neighborhood photo, not a story location.
@@ -156,7 +157,7 @@
         {#if history.length}
           <div class="big_stat">{format_number(history.at(-1)!.value)}</div>
           <p class="small">Census estimate for {history.at(-1)!.period}.</p>
-          <Chart {history} projections={[]} />
+          <Chart {history} projections={[]} state_name={state_name ?? ''} />
         {/if}
         <div class="delivery_steps"><span>Rules take effect</span>
           <span>Projects develop</span><span>Homes are completed</span></div>
@@ -177,7 +178,7 @@
     <span>{slide + 1} of 4</span>
     {#if slide < 3}<button class="primary" disabled={!ready}
       onclick={() => go_to_slide(slide + 1)}>Continue →</button>
-    {:else}<a class="primary" href={`${dashboard_url}&step=2`}>
+    {:else}<a class="primary" href={`${dashboard_url}&view=reforms`}>
       Explore reforms →</a>{/if}
   </div>
   <details class="story_sources"><summary>Sources, stories, and photos</summary>
@@ -186,6 +187,6 @@
       supply, not household wellbeing or rent changes.</p>
     <a href="https://unsplash.com/license">Photo license</a> ·
     <a href="https://www.philadelphiafed.org/community-development/housing-and-neighborhoods/supply-shock-versus-demand-shock-the-local-effects-of-new-housing-in-low-income-areas">
-      Research on supply and rents</a> · <a href="/methods/">Methods</a>
+      Research on supply and rents</a> · <a href={`${base}/methods/`}>Methods</a>
   </details>
 </main>

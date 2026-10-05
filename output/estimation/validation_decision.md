@@ -26,8 +26,8 @@ averaged equally across state-origin observations:
 These are forecast errors, not policy effects or confidence interval widths.
 Each state contributes three forecast dates at three years and one at
 five years. Recent trend performs best at three years; drift's five-year
-advantage is small. Pennsylvania shows the same ranking. No final model
-is selected.
+advantage is small. Pennsylvania shows the same numerical ordering. These horizons mostly use vintages before a Census method change.
+They must not guide model choice. No final model is selected.
 
 ## Limits and next work
 
@@ -49,3 +49,11 @@ totals in national tables reconcile exactly to U.S. totals. The website
 exposes no new forecasts or reform coefficients.
 
 Reproduce with `Rscript code/run_estimation.R` from the repository root.
+
+## Review correction
+
+The archived tests are revision diagnostics. Signed bias and the share of
+positive growth errors must accompany absolute errors. A typical error as
+a share of growth is not a calibrated plus/minus uncertainty interval.
+The 2022 Pennsylvania stock increase remains unresolved. Do not attribute
+it to a reform or use it to calibrate take-up.

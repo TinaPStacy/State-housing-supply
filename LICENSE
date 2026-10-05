@@ -21,3 +21,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 Source datasets and third-party dependencies retain their own terms.
+
+Third-party exclusions
+
+The MIT grant covers original project code and documentation. It does not
+relicense third-party dependencies, datasets, or photographs. The files
+code/app/static/images/philadelphia.jpg and pittsburgh.jpg are governed by
+the Unsplash license (https://unsplash.com/license), not MIT. Attribution
+and source URLs are recorded in data/photo_credits.csv.

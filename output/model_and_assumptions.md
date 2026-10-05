@@ -2,57 +2,50 @@
 
 ## Question and estimand
 
-The intended estimand is additional net housing stock under each benchmark
-relative to no additional policy reform. Policies are compared separately.
-Pennsylvania is the pilot. No calibrated policy estimates are released.
+Estimate additional housing under missing-middle, transit-density, and
+parking reforms, each compared separately with no additional reform.
+Five years is the comparison horizon. No policy coefficient is calibrated.
 
-## Historical measure
+## Historical context
 
-ACS one-year total housing units, B25001_001E, for 2005–2024. The standard
-2020 release is absent. Counts include occupied and vacant housing units.
-They are neither postal address counts nor an estimate of the shortage.
-Raw margins of error are retained; negative Census margin-of-error codes
-are special annotations, not negative sampling error estimates.
+The site uses Census PEP stock estimates: revised intercensal 2010-2019
+and Vintage 2025 for 2020-2025. The join is not interpreted as annual
+construction. Counts include vacant housing. Stock changes also reflect
+permits, completion assumptions, manufactured housing, losses, and local
+administrative updates. They are not independent construction counts.
 
-## Exploratory baseline
+Source: https://www2.census.gov/programs-surveys/popest/technical-documentation/methodology/2020-2025/2025-hu-meth.pdf
 
-Fit a slope to the five most recent available observations using actual
-calendar years. Anchor projections at the latest observed value. Compare
-the undamped slope with annual damping of 0.9. Use rolling-origin mean
-absolute percentage error across three- and five-year horizons; require
-a 5 percent relative improvement to choose the more complex damped model.
+## Baseline research
 
-These retrospective tests use published vintage estimates, not a fully
-reconstructed real-time information set. Shared observations across
-forecast origins make error draws dependent. Error ranges use the 90th
-percentile of absolute held-out errors for the corresponding horizon
-group. They are not calibrated confidence intervals. The baseline needs
-additional validation and explicit existing-policy treatment before release.
+Four candidate models exist: no change, drift, recent trend, and damped
+trend. None is selected. Archived-vintage errors are revision diagnostics
+and must not guide model selection. Revised-series tests are optimistic
+because they use hindsight data, and have only one five-year origin per
+state. Pennsylvania's 2022 increase is unresolved. No statistical range is
+published. Existing policies have not been explicitly modeled.
 
-## Scenario arithmetic
+## Accounting approach
 
-The scenario engine accepts jointly indexed draws of cumulative net-stock
-effects by eligible geographic group. It keeps shared draw indices across
-groups, avoiding an assumption of independent local uncertainty.
-Ineligible areas have no incremental exposure. Unsupported areas with
-positive exposure block statewide aggregation unless a separate bounded
-assumption is supplied and justified.
+The prototype multiplies eligible stock by the constrained share, annual
+redevelopment take-up, and net additional homes per project. It depletes
+the remaining eligible sites so the same site is not redeveloped each year.
+Permits then pass through completion and delivery-lag assumptions. Net
+units must already account for replaced homes, which must not also be
+subtracted as additional demolitions. All substantive parameters remain
+uncalibrated. No prototype output is presented as a state forecast.
 
-The permits-to-stock function applies completion probabilities, a discrete
-delivery-lag distribution, and incremental demolitions. Delayed completions
-beyond the horizon are not counted early. Its inputs remain uncalibrated.
+Implementation year means the first full calendar year when a reform is
+operational. Horizon five means the end of the fifth implementation year.
+A July 1 stock origin is a different reference date; conversion to annual
+flows must make that distinction explicit before publication.
 
-## Original evaluation infrastructure
+## Evidence and interpretation
 
-Convex synthetic control fits nonnegative donor weights summing to one,
-using pretreatment observations only. A tiny numerical ridge of 1e-10
-stabilizes the quadratic objective. Leave-one-out counterfactuals expose
-donor sensitivity. Empirical eligibility panels, placebos, synthetic
-difference-in-differences, and spillover analysis remain to be completed.
-
-## Interpretation
-
-The introduction explains three ideas: supply affects choices, development
-takes time, and local context matters. Household examples are hypothetical.
-The application does not estimate rents, commuting, wellbeing, or a combined
-policy package. Ten-year projections are withheld pending justification.
+Study-specific outcomes and denominators are preserved. Permitting effects
+are not percentage stock effects. Local urban estimates do not transfer
+automatically to rural areas. Null findings remain in the evidence base.
+Synthetic-control code is research infrastructure without completed causal
+identification diagnostics. The tool does not estimate rent, wellbeing,
+local displacement, or combined packages. Scenario assumption ranges will
+be labeled sensitivity ranges, not confidence intervals.
