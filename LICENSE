@@ -29,3 +29,5 @@ relicense third-party dependencies, datasets, or photographs. The files
 code/app/static/images/philadelphia.jpg and pittsburgh.jpg are governed by
 the Unsplash license (https://unsplash.com/license), not MIT. Attribution
 and source URLs are recorded in data/photo_credits.csv.
+The file code/app/static/images/family-walking.jpg is governed by the
+Pexels license (https://www.pexels.com/license/), not MIT.

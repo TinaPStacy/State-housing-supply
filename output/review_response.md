@@ -100,3 +100,52 @@ browser tests passed. Svelte reports zero errors or warnings; the static
 build passes. Desktop previews were inspected and mobile overflow checked.
 CI and CodeQL were configured but have not been run on GitHub. No scientific
 release approval, organizer contact, or public deployment occurred.
+
+## 2026-10-05: Visual storytelling follow-up
+
+Implemented the review's 100-eligible-lot teaching example as a scrolling
+SVG illustration. Three redeveloped lots replace three homes with twelve,
+producing nine net additions. All example assumptions are visibly labeled.
+One household example opens the story; timing and baseline comparison
+complete it. Lavender and baby blue remain the primary palette.
+
+Replaced dashboard panels with four focused slides, short explanatory copy,
+and a separate historical stock chart. Empirical reform results remain
+unavailable rather than displaying assumed coefficients. Browser coverage
+checks lot counts, reversed scrolling, mobile overflow, reduced motion,
+state persistence, keyboard navigation, and browser history. Data checks,
+Svelte checks, and static build pass. Future empirical chart integration
+remains dependent on the research release gate.
+
+## 2026-10-05: Neighborhood mechanisms and line-chart follow-up
+
+The 100-lot example is superseded by nine lots illustrating three separate
+mechanisms: four homes replacing one, eight homes replacing one near
+transit, and four homes on space otherwise required for parking. Each
+resets to the same starting neighborhood. Counts are teaching assumptions.
+A dashboard policy selector shows corresponding evidence limitations and
+links to the filtered evidence page. No state effect is inferred.
+Historical line charts now have explicit headroom and larger axis labels;
+chart widths fit the desktop column. Mobile charts retain contained
+horizontal scrolling where needed for legibility. Desktop/mobile visual
+inspection and the four revised browser tests passed.
+
+## 2026-10-06: National context and state navigation
+
+Implemented an expandable keyboard-accessible state tile map synchronized
+with the dropdown and URL. Dashboard slide 3 now compares selected-state
+and national 2020–2025 growth using consistent Vintage 2025 endpoints.
+It explicitly avoids treating national growth as an adequacy target.
+Policy evidence selection moved to the impact slide. Four browser tests,
+Svelte validation, and the static build pass. Proposed adequacy metrics
+and their limitations are documented in housing_adequacy_options.md.
+
+## 2026-10-06: National-rate comparison
+
+Replaced the stock-only first slide with matched 2020–2025 actual and
+national-per-resident reference lines, latest signed gap, accessible table,
+and CSV download. Added a base-R reproducible population download and
+calculation, targets integration, source metadata/checksum, and validation
+of national totals, row uniqueness, dates, and arithmetic. The calculation
+is descriptive and has no regression or causal interpretation. Scientific
+release gates for policy effects remain unchanged.

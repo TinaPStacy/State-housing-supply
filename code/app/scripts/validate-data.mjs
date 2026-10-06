@@ -1,3 +1,4 @@
+import { validate_reference } from './validate-reference.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
@@ -102,6 +103,8 @@ if (process.argv[1] && resolve(process.argv[1]) ===
     'release'].map(name => [name, csvParse(readFileSync(
       new URL(`${name}.csv`, directory), 'utf8'))]));
   const errors = validate_tables(tables, process.argv.includes('--release'));
+  errors.push(...validate_reference(csvParse(readFileSync(
+    new URL('population_reference.csv', directory), 'utf8')), tables.history));
   for (const file of readdirSync(directory)) {
     if (/fixture|secret|restricted|\.env/i.test(file)) {
       errors.push(`Disallowed publication file: ${file}`);

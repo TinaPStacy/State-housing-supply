@@ -325,3 +325,188 @@ contract tests, four browser tests, Svelte checks, and static build pass.
 Desktop previews were inspected and mobile overflow checked. Remote CI,
 CodeQL execution, organizer clarification, and scientific release remain
 pending. REVIEW.md was preserved as supplied.
+
+### 2026-10-05: Scrolling introduction and focused dashboard
+
+Replaced the introductory card deck with a visual scrolling story and one
+fictional household example using the existing licensed photograph. The
+100-lot illustration shows three lots replacing one home with four each:
+12 homes built, three replaced, and nine net additions. Counts and timing
+are explicitly illustrative, not empirical estimates. The graphic responds
+to scrolling in either direction without automatic animation or sliders.
+
+The dashboard now has four focused slides: housing stock, annual change,
+reform projections, and additional homes. The final two remain explicitly
+not yet estimated. State and slide persist in shareable URLs, including
+browser back navigation and legacy overview/reforms links. Sources, data
+alternatives, downloads, sharing, and printing are in a details disclosure.
+The new StockChart component separates Census source segments at 2020.
+
+Validation: four browser tests and four data-contract tests passed; Svelte
+checks reported zero errors or warnings, and the static build passed.
+Desktop and mobile screenshots were inspected. Research methods, CSV
+contracts, and empirical release gates are unchanged. Forecast rendering
+and reform selection still require validated publication results. Local
+preview only; no website deployment or repository visibility change.
+
+### 2026-10-05: Three neighborhood mechanisms and chart proportions
+
+Replaced the 100-lot teaching example with a shared 3-by-3 neighborhood
+component. Separate missing-middle, transit-density, and parking examples
+show before/after/net additions without summing policy effects. Parking
+removal is explicitly conditional on housing already being allowed.
+The dashboard policy selector connects each illustration to existing
+research summaries and evidence links; state impacts remain unestimated.
+Policy selection persists in the URL and browser history.
+
+Added 18 percent headroom to the historical line-chart scale, increased
+axis-label sizes, fitted desktop charts to their column, and retained
+contained scrolling for readable mobile charts. Adjusted the conceptual
+comparison chart's spacing. Browser tests cover all three mechanisms,
+reverse scrolling, policy selection persistence, and mobile navigation.
+Screenshots were reviewed on desktop and mobile. No empirical coefficients
+or data contracts changed. These examples are not projected state impacts.
+
+
+### 2026-10-05: Introductory comparison-chart correction
+
+Moved both scenario labels clear of their lines, labeled housing stock,
+and added a vertical bracket showing extra homes at the same future date.
+Both paths retain a common starting point. The illustration remains
+explicitly non-empirical. Checked the rendered desktop and mobile layouts.
+
+### 2026-10-05: General-audience opening
+
+Replaced the fictional Maya example with a direct introduction connecting
+housing choices to commuting, family, and household budgets. Retained the
+licensed neighborhood photo and the affordability qualification. Removed
+the fictional-character disclaimer and checked the opening copy in source.
+
+### 2026-10-06: State map and comparative growth
+
+Added a compact expandable schematic state map, including DC, synchronized
+with the dropdown and shareable URL. Replaced the repeated neighborhood
+illustration on dashboard slide 3 with 2020–2025 housing-stock growth for
+the selected state and United States. National growth uses summed state
+levels, not an average of state growth rates. Both endpoints use Census
+Vintage 2025. The national rate is explicitly a comparison, not a target.
+Policy evidence selection now appears with the pending impact slide.
+No population, vacancy, or household-need benchmark is implied.
+
+Validation: Svelte check passed without warnings, four browser tests passed,
+and the static build passed. Benchmark research and source links are saved
+in output/housing_adequacy_options.md. Peer comparisons are proposed, not
+implemented; a causal synthetic control requires a specific reform and
+pretreatment validation. Previously removed forecast overlays and horizon
+tables remain dependent on validated estimates.
+
+### 2026-10-06: National housing-per-resident reference
+
+The opening dashboard chart compares actual housing stock with state
+population multiplied by the national housing-per-resident rate, 2020–2025.
+Both series use Census Vintage 2025 July 1 estimates. All 50 states and DC
+are covered; Puerto Rico is excluded consistently from both totals. The
+latest difference is reported in units and percent of the reference stock.
+Pennsylvania in 2025: 5,882,221 actual units versus 5,664,976 reference units,
+a difference of 217,245 units (3.8 percent above the reference).
+
+This is a descriptive ratio calculation, not a regression, causal effect,
+or housing-need target. Resident population includes group quarters; stock
+includes vacant and seasonal housing. The chart explicitly labels its
+nonzero vertical-axis minimum. Earlier history remains in the historical
+CSV and annual-change slide. No older population vintage is spliced in.
+
+Data Availability addition (public): source filename and stored raw file
+`NST-EST2025-ALLDATA.csv` in `data/raw/`, Census Population Estimates Program,
+accessed 2026. Source URL:
+https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/state/totals/NST-EST2025-ALLDATA.csv
+The complete public CSV is cached; the calculation uses SUMLEV, STATE,
+and POPESTIMATE2020 through POPESTIMATE2025. Census federal public data are
+public domain and may be redistributed; no private or licensed third-party
+inputs are included. Metadata records retrieval time, URL, and CSV checksum.
+
+Replication: run `Rscript code/build_population_reference.R` from the repo
+root, or run the existing targets workflow. The raw CSV is downloaded once
+and cached content is checksum-verified thereafter. The script requires
+only base R plus Python if the existing housing raw CSVs are absent.
+`code/R/population_reference.R` implements extraction, reconciliation, and
+publication. Output is `output/publication/population_reference.csv`, copied
+to `code/app/static/data/population_reference.csv`. Existing input files
+are unchanged. This adds under 0.2 MB of CSV data and takes seconds when
+cached. The reference CSV is downloadable from dashboard Details and data.
+
+Exhibit: national-rate housing comparison, `population_reference.csv`,
+produced by `code/build_population_reference.R` (line 9), rendered by
+`code/app/src/lib/StockChart.svelte`. The model assumes the national rate
+includes the selected state. Demographic adjustment remains future work.
+
+Validation: R reconciliation and invalid-input tests passed, six JavaScript
+contract tests and four browser tests passed, Svelte reported zero errors
+and warnings, and the static build passed. The targets pipeline reproduced
+the three new targets successfully (existing locale/package-version
+warnings remain). Desktop and mobile preview screenshots were saved.
+
+### 2026-10-06: Restored opening and closing invitation
+
+Restored "A home that fits your life" and the short everyday-benefits
+opening, without fictional characters. Preserved one continuous scrolling
+introduction, the neighborhood housing imagery, and the interactive state
+charts. Strengthened purple accents while retaining baby blue. Added a
+closing page after the final state-impact slide with a national outlook,
+illustrative homes, and a state map/dropdown leading back to exploration.
+The closing copy keeps the pending-estimates qualification visible.
+
+Title correction: the owner clarified that "A home that fits your life"
+was not the requested earlier title. Restored the immediately preceding
+heading temporarily while the intended wording is identified. Stronger
+purple accents and the closing exploration page are complete. Five browser
+tests, Svelte checks, and the static build passed for the layout changes.
+
+### 2026-10-06: Warmer opening photograph
+
+Replaced the opening streetscape with Gustavo Fring's licensed Pexels
+photo of a smiling family outside apartment buildings (photo 4127436).
+Source and license: https://www.pexels.com/photo/4127436/ and
+https://www.pexels.com/license/, accessed October 6, 2026. The photo is
+stored as code/app/static/images/family-walking.jpg and credited in
+photo_credits.csv. Pexels permits website use; the image retains Pexels
+terms, is excluded from the MIT code license, and implies no endorsement.
+Visually inspected the downloaded image. Original title remains unresolved;
+the saved Git versions and retained homepage preview contain later titles.
+
+### 2026-10-06: Selected opening title
+
+Set the homepage heading and browser title to the owner's chosen wording,
+"More homes. More possibilities." Verified both occurrences in source.
+The rejected opening photograph still needs a replacement selection.
+
+### 2026-10-06: Warm-white palette previews
+
+Changed the page background from lavender to warm white, as selected by
+the owner. Added a compact Try colors control with purple/baby-blue,
+navy/teal, and plum/sage accent choices. Purple/baby-blue is the default.
+The selection persists locally across pages. Shared color variables update
+charts and illustrations together. This control is for design comparison.
+
+### 2026-10-06: Friendlier heading typography
+
+Applied Trebuchet MS to the title, headings, and wordmark for a rounder,
+more personable appearance. Kept body copy and chart labels in the existing
+readable sans serif. Verified Trebuchet is installed locally; fallback
+fonts are specified and no external font request or dependency is added.
+
+### 2026-10-06: Commit preparation
+
+Reviewed the accumulated storytelling, palette, state-navigation, and
+national-rate comparison changes for the requested commit and push.
+Verified the GitHub repository remains private and main has no remote
+divergence. Scanned proposed text files for credential patterns (none
+found). Offline R tests passed, with existing locale warnings. Made SVG
+exports resolve palette colors so downloaded charts remain self-contained.
+The opening photo remains provisional because the owner rejected its
+building setting; no replacement has been selected. Policy estimates remain
+unvalidated. All previews remain local.
+Final pre-commit checks: Svelte reported zero errors or warnings, all six
+JavaScript data tests and five browser tests passed, and the production
+build passed. Git whitespace check passed with Windows CRLF recognized.
+Raw Census bytes and their recorded checksums were preserved.

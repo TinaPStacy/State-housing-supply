@@ -39,7 +39,7 @@
     <rect x={x_scale(row.period) - 13}
       y={Math.min(y_scale(row.value), y_scale(0))} width="26"
       height={Math.max(1, Math.abs(y_scale(row.value) - y_scale(0)))}
-      fill="#8170ae"><title>{row.period}: {format_number(row.value)}
+      fill="var(--accent)"><title>{row.period}: {format_number(row.value)}
         housing units</title></rect>
   {/each}
   {#each [2011, 2013, 2015, 2017, 2019, 2021, 2023, 2025] as year}

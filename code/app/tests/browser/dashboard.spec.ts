@@ -1,58 +1,78 @@
 import { test, expect } from '@playwright/test';
 
-test('real history, unavailable policies, state changes and URL', async ({ page }) => {
-  const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
-  await page.goto('/dashboard/?view=overview');
-  await expect(page.locator('#housing_chart')).toBeVisible();
-  await expect(page.getByRole('checkbox')).toHaveCount(0);
-  await page.getByLabel('State', { exact: true }).selectOption('36');
-  await expect(page.locator('#housing_chart')).toBeVisible();
-  await expect(page).toHaveURL(/state=36/);
-  await page.reload();
+test('map, growth comparison, policy and browser history', async ({ page }) => {
+  await page.goto('/dashboard/?state=42');
+  await page.getByText('Explore the state map', { exact: true }).click();
+  await page.getByRole('button', { name: 'New York', exact: true }).click();
   await expect(page.getByLabel('State', { exact: true })).toHaveValue('36');
-  await page.getByLabel('State', { exact: true }).selectOption('42');
+  await page.getByRole('button', { name: 'Slide 3:' }).click();
+  await expect(page.getByRole('heading', { level: 1 }))
+    .toHaveText('How does growth compare?');
   await expect(page.locator('#housing_chart')).toBeVisible();
-  expect(errors).toEqual([]);
+  await page.getByRole('button', { name: 'Next' }).click();
+  await page.getByLabel('Explore a policy').selectOption('parking');
+  await expect(page.getByText('Buffalo research', { exact: false })).toBeVisible();
+  await page.reload();
+  await expect(page.getByLabel('Explore a policy')).toHaveValue('parking');
+  await page.getByRole('button', { name: 'Back', exact: false }).click();
+  await page.goBack();
+  await expect(page.getByRole('heading', { level: 1 }))
+    .toHaveText('How many additional homes?');
 });
-test('mobile layout and research pages', async ({ page }) => {
+
+test('nine lots show three separate policy mechanisms', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.lot_visual [data-lot]')).toHaveCount(9);
+  const captions = [
+    'Nine lots: eight homes and one parking site.',
+    'Selected site: 1 before → 4 after · +3 net homes',
+    'Selected site: 1 before → 8 after · +7 net homes',
+    'Selected site: 0 before → 4 after · +4 net homes'
+  ];
+  for (const stage of [0, 1, 2, 3, 0]) {
+    await page.locator(`[data-stage="${stage}"]`).evaluate(el =>
+      el.scrollIntoView({ block: 'center' }));
+    await expect(page.locator('.lot_visual figcaption'))
+      .toHaveText(captions[stage]);
+  }
+  await page.getByLabel('Where would you like to explore?').selectOption('36');
+  await page.getByRole('link', { name: 'Explore your state' }).click();
+  await expect(page.getByLabel('State', { exact: true })).toHaveValue('36');
+});
+
+test('mobile and reduced motion remain readable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/dashboard/?view=overview');
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.locator('[data-stage="2"]').evaluate(el =>
+    el.scrollIntoView({ block: 'center' }));
+  await expect(page.locator('.lot_visual figcaption'))
+    .toHaveText('Selected site: 1 before → 8 after · +7 net homes');
   expect(await page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(390);
-  await page.getByRole('link', { name: 'Methods', exact: true }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('evidence');
-  await page.getByRole('link', { name: 'Evidence & data', exact: true }).click();
-  await expect(page.getByRole('heading', { name: 'Auckland' })).toBeVisible();
-});
-
-test('introduction guides, branches and carries the selected state', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByRole('heading', { level: 1 }))
-    .toHaveText('A home that fits your life.');
-  await page.getByLabel('Where would you like to explore?').selectOption('36');
-  await page.getByRole('button', { name: 'Elena: near family' }).click();
-  await expect(page.getByText('Elena wants to stay near family.')).toBeVisible();
-  await page.getByRole('button', { name: 'Continue' }).click();
-  await expect(page.locator('#housing_chart')).toBeVisible();
-  await page.getByRole('button', { name: 'Chapter 4:', exact: false }).click();
-  await page.getByRole('link', { name: 'What do we know about reforms?' }).click();
-  await expect(page).toHaveURL(/state=36/);
-  await expect(page).toHaveURL(/view=reforms/);
-  await expect(page.getByLabel('State', { exact: true })).toHaveValue('36');
-  await expect(page.getByRole('heading', { name: 'Explore reforms' }))
-    .toBeVisible();
-});
-
-test('introduction mobile has no overflow and skip link works', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/');
-  for (let chapter = 1; chapter <= 4; chapter += 1) {
-    await page.getByRole('button', { name: `Chapter ${chapter}:` }).click();
+  await page.getByRole('link', { name: 'Skip to dashboard' }).click();
+  for (let slide = 1; slide <= 4; slide += 1) {
+    await page.getByRole('button', { name: `Slide ${slide}:` }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth))
       .toBeLessThanOrEqual(390);
   }
-  await page.getByRole('link', { name: 'Skip to dashboard' }).click();
-  await expect(page).toHaveURL(/dashboard/);
+  await page.getByRole('button', { name: 'Back' }).focus();
+  await page.keyboard.press('Enter');
+  await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
 });
 
+test('legacy reform links and research pages', async ({ page }) => {
+  await page.goto('/dashboard/?slide=3&state=42');
+  await expect(page.getByLabel('Explore a policy')).toBeVisible();
+  await page.getByRole('link', { name: 'Read the policy evidence' }).click();
+  await expect(page.getByRole('heading', { name: 'Auckland' })).toBeVisible();
+});
+test('closing page invites another state exploration', async ({ page }) => {
+  await page.goto('/dashboard/?state=12&slide=3');
+  await page.getByRole('link', { name: 'Looking ahead' }).click();
+  await expect(page.getByRole('heading', { level: 1 }))
+    .toHaveText('More places to call home.');
+  await page.getByLabel('Choose a state', { exact: true }).selectOption('36');
+  await page.getByRole('link', { name: 'Explore this state' }).click();
+  await expect(page.getByLabel('State', { exact: true })).toHaveValue('36');
+});

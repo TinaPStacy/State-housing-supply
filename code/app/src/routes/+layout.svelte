@@ -1,7 +1,22 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { base } from '$app/paths';
   import '../style.css';
   let { children } = $props();
+  let palette = $state('purple');
+  function apply_palette(value: string) {
+    palette = value;
+    document.documentElement.dataset.palette = value;
+    try { localStorage.setItem('housing_palette', value); } catch { /* Optional. */ }
+  }
+  onMount(() => {
+    try {
+      const saved = localStorage.getItem('housing_palette');
+      if (saved && ['purple', 'teal', 'plum'].includes(saved)) {
+        apply_palette(saved);
+      }
+    } catch { /* Keep the default when storage is unavailable. */ }
+  });
 </script>
 
 <a class="skip" href="#main">Skip to content</a>
@@ -17,6 +32,16 @@
     <a href={`${base}/evidence/`}>Evidence & data</a>
   </nav>
 </header>
+<details class="palette_preview">
+  <summary>Try colors</summary>
+  <div role="group" aria-label="Preview color combinations">
+    {#each [['purple', 'Purple + baby blue'], ['teal', 'Navy + teal'],
+      ['plum', 'Plum + sage']] as [value, label]}
+      <button aria-pressed={palette === value}
+        onclick={() => apply_palette(value)}>{label}</button>
+    {/each}
+  </div>
+</details>
 {@render children()}
 <footer>
   <span>State Housing Supply · Research preview</span>

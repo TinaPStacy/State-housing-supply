@@ -1,7 +1,8 @@
 import { csvParse } from 'd3-dsv';
 import { base } from '$app/paths';
 export async function load_tables(fetcher: typeof fetch) {
-  const filenames = ['history', 'projections', 'summaries', 'release'];
+  const filenames = ['history', 'projections', 'summaries', 'release',
+    'population_reference'];
   const tables = await Promise.all(filenames.map(async filename => {
     const response = await fetcher(`${base}/data/${filename}.csv`);
     if (!response.ok) throw new Error(`Cannot load ${filename}`);

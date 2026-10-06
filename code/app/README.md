@@ -7,10 +7,11 @@ npm ci
 npm run dev
 ```
 
-The homepage is a six-chapter introduction (about four minutes). A state
-selection and question-based links lead into a four-step dashboard.
-The dashboard starts with history, adds the baseline, then reveals policy
-controls and comparisons. Advanced readers can skip directly to step four.
+The homepage is a scrolling introduction (about two minutes), including a
+3-by-3 neighborhood illustrating three separate reform mechanisms. A state selection leads
+into four dashboard slides: stock, annual change, reform projections, and
+additional homes. The policy slide connects illustrations to research; state impacts
+remain "Not yet estimated" until validated results are available. Advanced readers can skip the introduction.
 
 Publication data come from the R pipeline at the repository root. Do not
 edit generated CSVs to invent policy results. Empty policy tables mean
