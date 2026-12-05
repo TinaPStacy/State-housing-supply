@@ -13,7 +13,7 @@
     <title>{labels[stage]}</title>
     <desc>Each reform starts from the same neighborhood. Only the outlined
       site changes. Examples are not added together.</desc>
-    <path d="M12 28 H468" stroke="#718da5" stroke-width="5" />
+    <path d="M12 28 H468" stroke="var(--secondary-dark)" stroke-width="5" />
     <circle cx="390" cy="28" r="9" fill="var(--accent-dark)" />
     <text x="235" y="17">Transit stop</text>
     {#each Array(9) as _, index}
@@ -33,7 +33,8 @@
           {/each}
           <text x="70" y="117" text-anchor="middle">Parking</text>
         {:else if homes === 1}
-          <path d="M37 55 L70 25 L103 55 V93 H37 Z" fill="#718da5" />
+          <path d="M37 55 L70 25 L103 55 V93 H37 Z"
+            fill="var(--secondary-dark)" />
           <rect x="64" y="69" width="14" height="24" fill="var(--secondary-soft)" />
           <text x="70" y="117" text-anchor="middle">1 home</text>
         {:else}

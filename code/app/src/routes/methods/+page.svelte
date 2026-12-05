@@ -66,6 +66,13 @@
     permits into housing requires explicit delivery and completion
     assumptions. These parameters have not yet been calibrated.</p>
   <h2>Which reforms?</h2>
+  <p>These reforms match the challenge's policy scenarios and have a research
+    base that includes credible causal evaluations of their potential to
+    increase housing supply. The strongest causal evidence concerns broader
+    density reforms. Evidence for parking reform includes changes in parking
+    provision and economic models; its standalone effect on additional homes
+    is less firmly established. Local results do not guarantee the same
+    effects in every state.</p>
   <ul><li>Missing middle: 2–6 homes on single-family parcels, up to three
     stories, with accommodating setbacks and lot coverage.</li>
     <li>Transit-oriented density: greater permitted density near major
@@ -95,7 +102,7 @@
     conditions or ongoing implementation of existing reforms.</p>
   <ul>
     <li>Auckland: additional permits equal to 4.11% of 2016 regional stock
-      over five years, from Greenaway-McGrevy and Phillips (2023). We spread
+      over 2016–2021, from Greenaway-McGrevy and Phillips (2023). We spread
       permits evenly across five years, delay delivery, and apply the
       chosen completion and demolition assumptions. The 95% completion
       setting is the lower end of historical rates cited in the paper.

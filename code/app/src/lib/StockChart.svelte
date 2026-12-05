@@ -36,7 +36,7 @@
   <path d="M150 52 H172" stroke="var(--secondary-dark)" stroke-width="3"
     stroke-dasharray="8 5" />
   <text x="178" y="57" font-size="13">At US homes/person</text>
-  <path d="M345 52 H367" stroke="#986329" stroke-width="3"
+  <path d="M345 52 H367" stroke="var(--reform-transit)" stroke-width="3"
     stroke-dasharray="2 5" />
   <text x="373" y="57" font-size="13">At 90th-percentile homes/person</text>
   {#each y_scale.ticks(4) as value}
@@ -47,7 +47,8 @@
   {/each}
   <path d={line_path('reference_stock')} fill="none" stroke="var(--secondary-dark)"
     stroke-width="3" stroke-dasharray="8 5" />
-  <path d={line_path('percentile_90_stock')} fill="none" stroke="#986329"
+  <path d={line_path('percentile_90_stock')} fill="none"
+    stroke="var(--reform-transit)"
     stroke-width="3" stroke-dasharray="2 5" />
   <path d={line_path('value')} fill="none" stroke="var(--accent)"
     stroke-width="4" />

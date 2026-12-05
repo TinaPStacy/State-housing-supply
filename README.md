@@ -1,5 +1,12 @@
 # State Housing Supply
 
+The approved replacement shortage method uses cost-adjusted household
+formation, with comparable-population headship as sensitivity analysis.
+See [the specification and implementation status](output/shortage_2000_method.md).
+Research functions are available, but microdata acquisition, cost and vacancy
+targets, empirical estimation and validation remain pending. Website numbers
+still use the historical benchmark and have not been replaced.
+
 ## Overview
 
 The website makes one argument in five steps: the US is short of homes;
@@ -268,17 +275,47 @@ accounting depletion, scenario contracts, and browser navigation.
 
 ## Repository and Release Status
 
-Private repository: https://github.com/TinaPStacy/State-housing-supply
+Repository: https://github.com/TinaPStacy/State-housing-supply
 
-The original skeleton was uploaded through the connected GitHub account.
-Local and remote initial commits have separate histories. A fetch attempt
-still returns Repository not found with command-line credentials. Local work
-has not been pushed, and no histories were overwritten. Reconcile access and
-histories before the next Git upload. Repository visibility was not changed.
+On December 5, 2026, repository visibility was verified as private. Tina
+authorized making it public and publishing a GitHub Pages research preview.
+Local and remote main both resolve to f6ee1223 before the website update.
+Command-line Git access now works, with push permission but no administration
+permission. Owner sign-in is required to change visibility and enable Pages.
 
 Code uses MIT, permitted by the challenge rules checked October 4, 2026.
 Source datasets and dependencies retain their own terms. Public repository
-conversion and website deployment require Tina's release authorization.
+conversion and a research-preview deployment were authorized December 5.
+The preview retains provisional estimates and is not an empirical release.
+
+### GitHub Pages preview
+
+The manually triggered workflow `.github/workflows/pages.yml` checks and
+builds the app, then uploads only `code/app/build` for Pages. It does not
+publish on every push. It uses GitHub's
+[custom workflow setup](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages).
+In repository Settings, Pages, select GitHub Actions as the source. Run
+"Website preview on GitHub Pages" from Actions when ready to publish.
+The expected default address is
+https://tinapstacy.github.io/State-housing-supply/ (not yet published).
+
+To reproduce the hosted build in PowerShell from `code/app`:
+
+```powershell
+$env:BASE_PATH = '/State-housing-supply'
+npm run build
+npm run preview -- --port 5175
+```
+
+In another terminal, run the hosted-path browser check:
+
+```powershell
+node scripts/check-pages-preview.mjs http://127.0.0.1:5175/State-housing-supply/
+```
+
+It uses Playwright Chromium by default. Set `BROWSER_CHANNEL=msedge` to use
+installed Edge. It checks direct routes, data and script requests, internal
+navigation, palette persistence, chart color and browser errors.
 
 ## Documentation Workflow
 
@@ -1013,4 +1050,40 @@ distinct concepts. Sources reviewed: Freddie Mac Housing Supply: Still
 Undersupplied by Millions of Units (https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied),
 HUD CHAS 2000 examples (https://www.huduser.gov/portal/datasets/cp/chas/InterestingTables.pdf),
 and Corinth-Dante's 2022 working paper (https://docs.iza.org/dp15447.pdf).
+
+
+### 2026-12-05: Approved shortage method and research implementation
+
+Recorded cost-adjusted household formation as primary and comparable-population
+headship as sensitivity in output/shortage_2000_method.md. Added base-R
+research functions for conditional headship fitting, cost counterfactuals,
+reference-cell standardization and seasonal-aware housing accounting. Added
+synthetic tests to the offline suite; the focused test passed. R emitted
+locale startup warnings. No empirical estimates or website data were changed.
+
+2000 microdata acquisition and harmonization, cost and vacancy targets,
+survey-design inference and empirical validation remain pending. Clarified
+that the saved Official Rules require automated authoritative acquisition
+(section 7(b)(iv)), not API-only retrieval. A scripted Census file download
+can meet that acquisition requirement; API-only is a stricter repository
+instruction. The user subsequently approved official Census downloads;
+acquisition remains pending.
+
+### 2026-12-05: Palette coverage and hosted preview preparation
+
+Connected remaining stock-comparison and neighborhood colors, page accents,
+hover states and notices to palette variables. Added color chips and a
+selection status. All three options now update the same visual system.
+Clarified the causal-evidence rationale and weaker standalone housing-supply
+evidence for parking reform. Retained the populated evidence page under the
+clearer Research label. Added Stacy family credits for Tina, Brian, Tuli and
+Caleb.
+
+Added environment-configured deployment paths, a manual GitHub Pages
+workflow and a reusable production-site browser check. Validation: Svelte
+check found zero errors or warnings; 14 JavaScript tests passed; Edge
+verified all palettes, chart lines, accents and persistence. The production
+build and four-route check passed under /State-housing-supply/, with no
+local failed responses or browser errors. Public visibility and Pages
+activation require owner sign-in; they have not yet been changed.
 

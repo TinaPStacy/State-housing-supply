@@ -9,12 +9,13 @@
   });
   const label = (id: string) => scenarios.find(row => row.id === id)?.name
     ?? 'Cross-cutting evidence';</script>
-<svelte:head><title>Evidence & data | State Housing Supply</title></svelte:head>
+<svelte:head><title>Research & data | State Housing Supply</title></svelte:head>
 <main id="main" class="prose">
-  <p class="eyebrow">EVIDENCE & DATA</p>
+  <p class="eyebrow">RESEARCH & DATA</p>
   <h1>The research behind the estimates.</h1>
-  <p class="lead">Every reform effect in the tool traces to a study here,
-    including studies that found no effect.</p>
+  <p class="lead">Find the studies behind the reform illustrations,
+    what they measured, and the limits of applying them to your state.
+    The inventory also includes studies reporting no effect.</p>
   <div class="notice">No single study applies to every state. Three
     studies set the reform effects in the simulator; how well they
     transfer to a given state is an assumption you control.</div>
