@@ -2,7 +2,8 @@
   import { scaleLinear } from 'd3-scale';
   import { format_number } from './model';
   import type { HistoryRow, ProjectionRow } from './model';
-  let { history, projections = [], state_name = '' }: {
+  let { chart_id = 'housing_chart', history, projections = [], state_name = '' }: {
+    chart_id?: string;
     history: HistoryRow[]; projections?: ProjectionRow[]; state_name?: string;
   } = $props();
   const width = 880, height = 390;
@@ -20,7 +21,7 @@
 </script>
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users need to scroll the chart.) -->
 <div class="chart_scroll" tabindex="0" role="region"
-  aria-label="Scrollable housing chart"><svg id="housing_chart" xmlns="http://www.w3.org/2000/svg"
+  aria-label="Scrollable housing chart"><svg id={chart_id} xmlns="http://www.w3.org/2000/svg"
   viewBox="0 0 {width} {height}" role="img"
   aria-label={`${state_name} annual change in estimated housing stock`}>
   <title>{state_name}: annual change in estimated housing stock</title>

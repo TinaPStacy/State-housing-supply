@@ -32,3 +32,6 @@ renv/cache/
 code/app/test-results/
 code/app/playwright-report/
 data/restricted/
+
+# Raw aerial crops are large and reproducible; provenance CSV is kept.
+data/raw/satellite/*/

@@ -1,0 +1,4 @@
+scenario,case_name,source_rate,source_outcome,source_horizon,source_url,use_status
+missing_middle,Auckland,0.0411,additional_permits_per_2016_regional_dwelling,five_years,https://doi.org/10.1016/j.jue.2023.103555,broader_upzoning_reference_not_benchmark_coefficient
+transit_density,Sao Paulo,0.016,modeled_citywide_stock_increase,equilibrium_not_five_years,https://doi.org/10.1257/pol.20230542,modeled_package_reference_not_state_coefficient
+parking,Hagersten Sweden,0.012,modeled_stock_reduction_with_parking_requirements,equilibrium_not_five_years,https://doi.org/10.1016/j.tranpol.2016.05.005,modeled_example_not_observed_reform_effect

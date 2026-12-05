@@ -149,3 +149,66 @@ calculation, targets integration, source metadata/checksum, and validation
 of national totals, row uniqueness, dates, and arithmetic. The calculation
 is descriptive and has no regression or causal interpretation. Scientific
 release gates for policy effects remain unchanged.
+
+## 2026-10-06: Introductory published evidence
+
+Added one compact cited example for each reform using published journal
+articles. No permits or parking findings are relabeled as completed homes.
+The final São Paulo article's 1.6% model estimate replaces the older 1.9%
+working-paper figure only for this introductory example. Full extraction
+notes are in intro_research_examples.md; existing null findings and
+calibration restrictions remain unchanged. Mobile geometry checks confirm
+that the added text starts below the sticky illustration without overflow.
+Screenshot capture failed, so this check is not a visual screenshot review.
+
+## 2026-10-06: Owner's dashboard and intro follow-up
+
+Implemented an open sidebar map and dropdown, question-based navigation,
+and removal of Back/Next controls. Simplified stock comparison language and
+legend. Added four reproducible descriptive peers for every state and DC;
+matching uses size, income, and region, never post-period housing outcomes.
+See peer_state_methods.md for data, reproduction, and limitations.
+Replaced the intro Buffalo statistic with Manville's LA housing-conversion
+example and shortened Auckland/Sao Paulo copy. No empirical reform
+coefficients or release-ready status were introduced.
+
+Validation: offline peer reproduction, seven data tests, five browser tests,
+Svelte checks (zero errors/warnings), publication validation, production
+build, and whitespace checks passed. Previews remain local.
+
+## 2026-10-06: Story flow, scroll layout, and research follow-up
+
+Revised the full reader journey: importance, national need, policy mechanisms,
+delivery, then state context, progress, peers, and conditional simulations.
+Added cited national context, Census renter-burden data, and the requested
+90th-percentile comparison. The dashboard is now a continuous scroll.
+
+Introduced explicitly exploratory research-reference simulations, separate
+from empirical release outputs. No automatic state exposure, additive policy
+packages, confidence intervals, or validated causal claims were introduced.
+The state-shortage investigation and tested accounting layer are documented
+in state_shortage_methodology.md. Full household-formation and vacancy-target
+estimation remains outstanding; state shortage counts are unavailable.
+
+Validation for the scroll/simulation work: offline R tests passed; targets
+reproduced eight updated stages with existing environment warnings. Ten
+JavaScript tests and seven browser tests passed. Desktop/mobile visual review
+found no page overflow; chart scrolling preserves axis legibility on phones.
+State persistence through the closing page was corrected. Data and method
+limits remain as described above. No publication or push was performed.
+
+
+### 2026-10-07 task history: annual state shortfall estimates
+
+Implemented reproducible Census API extraction, 714 state-year estimates,
+a selected-state headline, annual line chart with vacancy sensitivity,
+accessible table, CSV download, and methodology. Retained the per-resident
+comparison chart in Details. Added the calculation to the targets workflow.
+Validated offline reproduction from cached inputs, all nine R test scripts,
+11 JavaScript tests, Svelte checks (zero errors/warnings), production build,
+and a browser test covering state changes, downloadable data, and mobile
+visibility. Inspected the desktop chart screenshot. The first browser test
+hit a stale development-server 500; restarting the local preview resolved it.
+Remaining limitations: historical benchmark rather than cost-adjusted need;
+no survey confidence intervals, no 2020 value, and no validated empirical
+policy release. Repository remains private and preview local.

@@ -18,3 +18,8 @@ test('missing population and duplicate geography cannot pass', () => {
   rows[1] = rows[0];
   assert.ok(validate_reference(rows, read('history')).length);
 });
+test('a corrupted 90th-percentile line is rejected', () => {
+  const rows = read('population_reference');
+  rows[0].percentile_90_stock = '1';
+  assert.ok(validate_reference(rows, read('history')).length);
+});

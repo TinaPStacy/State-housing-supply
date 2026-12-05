@@ -47,12 +47,18 @@ build_population_reference <- function(history, population_path) {
       all(is.finite(housing$value)), all(housing$value > 0))
     national_housing <- sum(housing$value)
     reference <- population * national_housing / national_population
+    # Equal weight for each of the 50 states; DC is not in the percentile.
+    state_rates <- housing$value / population
+    percentile_rate <- unname(quantile(
+      state_rates[housing$state_fips != '11'], 0.9, type = 7))
     gap <- housing$value - reference
     data.frame(state_fips = housing$state_fips, period = year,
       housing_units = housing$value, population = population,
       national_housing_units = national_housing,
       national_population = national_population,
       reference_stock = reference, gap_units = gap,
+      percentile_90_rate = percentile_rate,
+      percentile_90_stock = population * percentile_rate,
       gap_percent = 100 * gap / reference,
       reference_date = paste0(year, '-07-01'), vintage = 2025,
       comparison_type = 'national_per_resident_not_housing_need')

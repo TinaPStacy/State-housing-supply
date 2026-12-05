@@ -1,0 +1,8 @@
+"variable","label","source_url"
+"H005001","Total","https://api.census.gov/data/2000/dec/sf1/groups/H005.json"
+"H005002","Total!!For rent","https://api.census.gov/data/2000/dec/sf1/groups/H005.json"
+"H005003","Total!!For sale only","https://api.census.gov/data/2000/dec/sf1/groups/H005.json"
+"H005004","Total!!Rented or sold, not occupied","https://api.census.gov/data/2000/dec/sf1/groups/H005.json"
+"H005005","Total!!For seasonal, recreational, or occasional use","https://api.census.gov/data/2000/dec/sf1/groups/H005.json"
+"H005006","Total!!For migrant workers","https://api.census.gov/data/2000/dec/sf1/groups/H005.json"
+"H005007","Total!!Other vacant","https://api.census.gov/data/2000/dec/sf1/groups/H005.json"

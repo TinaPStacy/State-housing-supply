@@ -8,11 +8,13 @@ export type ProjectionRow = {
   model_version: string; status: string;
 };
 export const scenarios = [
-  { id: 'missing_middle', name: 'Missing middle', color: '#b65c35',
+  { id: 'missing_middle', name: 'Missing middle',
+    color: 'var(--reform-missing-middle)',
     detail: 'Allow 2–6 homes on single-family parcels.' },
   { id: 'transit_density', name: 'Transit-oriented density',
-    color: '#6763a7', detail: 'Allow more homes near major transit stops.' },
-  { id: 'parking', name: 'Parking reform', color: '#31869a',
+    color: 'var(--reform-transit)',
+    detail: 'Allow more homes near major transit stops.' },
+  { id: 'parking', name: 'Parking reform', color: 'var(--reform-parking)',
     detail: 'Let builders choose how much parking to provide.' }
 ];
 export const format_number = (value: number) =>

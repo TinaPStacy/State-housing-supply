@@ -1,0 +1,4 @@
+"variable","label","source_url"
+"B25002_001E","Estimate!!Total","https://api.census.gov/data/2016/acs/acs1/groups/B25002.json"
+"B25002_002E","Estimate!!Total!!Occupied","https://api.census.gov/data/2016/acs/acs1/groups/B25002.json"
+"B25002_003E","Estimate!!Total!!Vacant","https://api.census.gov/data/2016/acs/acs1/groups/B25002.json"

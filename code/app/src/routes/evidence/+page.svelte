@@ -12,11 +12,12 @@
 <svelte:head><title>Evidence & data | State Housing Supply</title></svelte:head>
 <main id="main" class="prose">
   <p class="eyebrow">EVIDENCE & DATA</p>
-  <h1>Trace the research.</h1>
-  <p class="lead">Candidate reforms are assessed for policy fit,
-    implementation, identification, and transferability.</p>
-  <div class="notice">All entries are screening records. Inclusion does
-    not imply that a study's coefficient can be used in this simulator.</div>
+  <h1>The research behind the estimates.</h1>
+  <p class="lead">Every reform effect in the tool traces to a study here,
+    including studies that found no effect.</p>
+  <div class="notice">No single study applies to every state. Three
+    studies set the reform effects in the simulator; how well they
+    transfer to a given state is an assumption you control.</div>
   <p><a href={`${base}/data/evidence.csv`} download>Download evidence inventory CSV</a></p>
   <label for="reform">Filter by reform</label>
   <select id="reform" bind:value={reform}>

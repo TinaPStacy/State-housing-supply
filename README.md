@@ -2,11 +2,39 @@
 
 ## Overview
 
+The website makes one argument in five steps: the US is short of homes;
+the shortage raises costs; proven reforms add homes (shown with research
+results and aerial images of six neighborhoods, grouped by reform); those
+results can be scaled to each state; and combining reforms shows how much
+of a state's shortfall they could close. See
+[aerial case-study methods](output/satellite_case_studies.md).
+
+Eligibility work: [exposure measurement design](output/exposure_measures.md)
+and `code/build_exposure_context.R` establish the next data workflow.
+Legal eligibility counts remain pending; ACS housing form is context only.
+
+The proposed [benchmark policy definitions](output/benchmark_policy_definitions.md)
+separate handbook requirements from design choices for missing middle,
+transit density, and parking. These are discussion drafts, not calibrated
+policy estimates.
+
+Challenge references: [Official Rules](challenge_official_rules.md),
+[Participant Handbook](challenge_participant_handbook.md), and
+[revised submission plan](output/submission_plan.md). The references are
+user-supplied October 25 copies; the Official Rules prevail.
+
 A reproducible state housing research tool built with R and SvelteKit.
 The local website shows Census housing history for all 50 states and DC,
 plus evidence for missing middle, transit density, and parking reforms.
-The four-slide introduction leads to two dashboard views: state overview
-and reform evidence. The repository remains private.
+The scrolling introduction leads to state history, provisional historical
+shortfall benchmarks, reform evidence, and exploratory simulations.
+Repository visibility was previously documented as private, not reverified.
+
+A [literature review](data/literature/README.md) now contains 28 studies and
+41 evidence records for the Pennsylvania scenarios. The structured JSON
+separates causal, modeled and descriptive results and identifies outstanding
+calibration needs. Four studies have limited-text coverage; no parameters
+were selected. See the [findings](output/literature/review.md).
 
 The primary publication pipeline now uses revised Census PEP history,
 with separate 2010-2019 and 2020-2025 segments. It does not publish policy
@@ -68,10 +96,39 @@ They may be redistributed under the Census reuse policy:
 https://www.census.gov/about/policies/copyright.html
 The key is stored only in ignored `.Renviron`, never in public assets.
 
+Aerial imagery (access year 2026), used for the homepage case studies:
+
+| Source | Exact source | Local files | License |
+|---|---|---|---|
+| USDA National Agriculture Imagery Program (NAIP), via Microsoft Planetary Computer STAC (`naip` collection) | Item IDs and image URLs in `data/raw/satellite/frames.metadata.csv` | `code/app/static/images/satellite/{houston_shady_acres,seattle_ballard,new_york_far_rockaway,buffalo_larkinville,philadelphia_northern_liberties}_*.webp` | Public domain (US government work) |
+| Toitū Te Whenua LINZ aerial imagery, AWS Open Data bucket `nz-imagery` (Auckland 2015–16 and 2024 surveys, 0.075 m) | Tile IDs and URLs in `data/raw/satellite/frames.metadata.csv` | `code/app/static/images/satellite/auckland_mt_roskill_*.webp` | CC BY 4.0, credit "Toitū Te Whenua LINZ" |
+
+Search endpoints: https://planetarycomputer.microsoft.com/api/stac/v1/search
+and https://nz-imagery.s3.ap-southeast-2.amazonaws.com/catalog.json. Bands
+used: red, green and blue. Both sources were accessed without keys through
+public APIs. NAIP is a US federal work and may be redistributed; LINZ
+imagery may be redistributed under CC BY 4.0 with attribution, which the
+site displays on each frame. Published frames are cropped (2 km by
+1.5 km), resampled and contrast-stretched derivatives. Raw GeoTIFF crops
+are written to `data/raw/satellite/<site>/` and ignored by Git because they
+are large and fully reproducible.
+
 `data/cleaned/acs1_history.csv` assembles the state histories.
 `data/evidence_inventory.csv` is an original screening inventory with links
 to public research, not redistributed paper text or calibrated estimates.
 Tina's Land-Use Reforms and Housing Costs paper is excluded.
+
+`data/literature/evidence_review.json` contains original research summaries
+and selected numerical findings. The requested JSON is the authoritative
+nested record; companion CSVs retain the project's tabular-storage convention.
+`source_catalog.csv` identifies every publication DOI, source URL and version;
+`crossref_metadata.csv` archives public Crossref API bibliographic metadata;
+`retrieval_manifest.csv` records access timestamps, failed downloads and hashes.
+All access occurred in 2026. Eighteen public PDFs are local reading copies,
+ignored by Git; their redistribution rights are not certified. Article-specific
+license metadata does not relicense the papers under MIT. The review includes
+no restricted microdata. Details and reproduction steps are in the linked
+literature README.
 
 No private or restricted datasets are included. HUD–USPS data remain a
 potential validation source, pending reproducible acquisition and sharing
@@ -84,7 +141,8 @@ as postal addresses. Never splice the two measures into an unlabeled series.
 2. From the root, run `Rscript code/bootstrap.R` to restore R dependencies.
 3. Run `Rscript code/main.R`. The targets pipeline retrieves missing Census
    tables, verifies cached source checksums, prepares the segmented series,
-   evaluates research models, and publishes only historical observations.
+   evaluates research models, and publishes history, contextual benchmarks,
+   and separately labeled exploratory simulations.
    The cached public data support reruns without a key or network access.
 4. Run `Rscript code/tests/run_offline.R` for all analytical tests without
    retrieval or Python. Tests use the checked-in source CSVs.
@@ -92,7 +150,10 @@ as postal addresses. Never splice the two measures into an unlabeled series.
    `npm run build`. Start the local preview with `npm run dev`.
 6. Install Chromium once (`npx playwright install chromium`) and run
    `npm run test:e2e` from code/app for browser tests.
-7. Optional research: run `Rscript code/run_estimation.R`, then
+7. Optional: rebuild the aerial frames with
+   `Rscript code/build_satellite_frames.R` (network required, about 15
+   minutes; append site IDs to rebuild only those sites).
+8. Optional research: run `Rscript code/run_estimation.R`, then
    `Rscript code/revision_diagnostics.R`. Archived API retrieval requires
    CENSUS_API_KEY in ignored .Renviron only when a cache is missing.
 
@@ -110,6 +171,10 @@ No final manuscript exists. Current development exhibits are:
 | Historical stock | output/publication/history.csv | code/R/publish.R (line 6) | All-state segmented PEP |
 | Revision bias | output/estimation/revision_bias_diagnostics.csv | code/revision_diagnostics.R (line 1) | Diagnostic only |
 | Website previews | output/previews/*.png | code/app/scripts/capture-preview.mjs (line 1) | Local screenshots |
+| Aerial case-study frames | code/app/static/images/satellite/*.webp | code/R/satellite.R (line 218), via code/build_satellite_frames.R | Homepage section 04 |
+| Aerial frame provenance | data/raw/satellite/frames.metadata.csv | code/build_satellite_frames.R (line 56) | Item IDs, dates, checksums |
+| Aerial site and story tables | output/publication/satellite_sites.csv, satellite_story.csv | code/build_satellite_frames.R (line 60) | Copied from data/ |
+| Combined-reform simulator | Website chart; CSV download | code/app/src/lib/simulation.ts (line 48) | Assumption-driven |
 
 The chart shows annual stock changes, omitting the 2020 boundary. It exports
 an SVG with title, source, and legend. Forecast and policy-summary CSVs
@@ -122,10 +187,10 @@ contain only headers because no estimate has passed release validation.
 | OS | Windows; other operating systems not verified |
 | R | 4.6.0; dependency versions in renv.lock |
 | JavaScript | Node 24.18.0, npm 11.16.0; package-lock.json pins dependencies |
-| Core packages | targets, jsonlite, quadprog, renv; Svelte 5, SvelteKit 2, D3 |
+| Core packages | targets, jsonlite, quadprog, renv, terra, magick, curl; Svelte 5, SvelteKit 2, D3 |
 | Memory | Peak usage not measured; no large geographic analysis yet |
 | Runtime | Initial data/pipeline run about 13 seconds after installation; network-dependent |
-| Storage | Raw tables are under 1 MB; dependencies and browser need additional space |
+| Storage | Raw tables are under 1 MB; aerial web frames 2 MB; ignored raw aerial crops about 28 MB; dependencies and browser need additional space |
 
 R reports locale and package-build-version warnings on this machine; the
 pipeline and model checks pass. The R dependency inventory is
@@ -144,8 +209,15 @@ pipeline and model checks pass. The R dependency inventory is
   No original empirical policy evaluation is claimed.
 - `code/R/scenarios.R` handles joint draws, exposure, lags, and net stock.
   Its policy inputs remain uncalibrated.
+- `code/R/satellite.R` searches NAIP and LINZ imagery, reads only the
+  pixels in each frame, aligns years, and writes WebP frames.
+- `code/build_satellite_frames.R` builds all aerial frames and provenance.
 - `code/app` contains SvelteKit pages, charts, data validation, and tests.
+  `SatelliteScroller.svelte` is the aerial scroller; `Simulation.svelte`
+  and `simulation.ts` combine reforms with an overlap assumption.
 - `code/create_manifest.R` writes source and R dependency inventories.
+- `code/literature/` retrieves public publication metadata and reading copies,
+  prepares provenance, exports evidence CSVs in R, and validates the review.
 
 ## Folder Structure
 
@@ -153,18 +225,24 @@ pipeline and model checks pass. The R dependency inventory is
 State-housing-supply/
 |-- data/
 |   |-- raw/                 # Public API response CSVs
+|   |   `-- satellite/       # Aerial frame provenance (crops ignored)
 |   |-- cleaned/             # Prepared annual series
+|   |-- literature/          # Evidence JSON, CSVs and ignored reading copies
 |   |-- evidence_inventory.csv
+|   |-- satellite_sites.csv  # Aerial case-study sites
+|   |-- satellite_story.csv  # Aerial case-study text
 |   `-- source_manifest.csv
 |-- code/
 |   |-- R/                   # Analysis functions
 |   |-- app/                 # SvelteKit frontend and browser tests
 |   |-- tests/               # R model tests
+|   |-- literature/          # Literature acquisition, export and validation
 |   |-- bootstrap.R
 |   `-- main.R
 |-- output/
 |   |-- publication/         # Website-ready CSVs
 |   |-- previews/            # Rendered screenshots
+|   |-- literature/          # Findings and calibration assessment
 |   `-- *.md                 # Methods, specification, research status
 |-- _targets.R
 |-- renv.lock
@@ -510,3 +588,429 @@ Final pre-commit checks: Svelte reported zero errors or warnings, all six
 JavaScript data tests and five browser tests passed, and the production
 build passed. Git whitespace check passed with Windows CRLF recognized.
 Raw Census bytes and their recorded checksums were preserved.
+
+### 2026-10-06: Revised selected title
+
+Updated the homepage heading and browser title to "Building a future with
+more homes," following the owner's latest selection. Introductory copy
+is unchanged. Verified both title occurrences in the page source.
+
+### 2026-10-06: Published research examples in the introduction
+
+Added concise linked examples to the three reform sections: Auckland's
+approximately 21,800 additional permitted homes (JUE, 2023), São Paulo's
+modeled 1.6% housing-stock gain (AEJ: Economic Policy, 2026), and Buffalo's
+53% fewer parking spaces relative to former requirements (JAPA, 2021).
+Labels distinguish broader reform packages, permits versus completions,
+modeled versus observed effects, and parking versus housing outcomes.
+Source versions, locators, denominators, and limitations are recorded in
+output/intro_research_examples.md. These are illustrative evidence, not
+state calibration coefficients or a comprehensive literature review.
+Validation: Svelte checks returned zero errors and warnings; the production
+build passed. A mobile layout check found no horizontal overflow. Screenshot
+capture was unavailable.
+
+### 2026-10-06: State sidebar, peer comparisons, and clearer copy
+
+Moved the state dropdown and always-visible map into a sidebar. Replaced
+numbered navigation with four questions and removed Back/Next buttons.
+Shortened the stock-chart legend and national-rate explanation. The final
+slide retains the link to the closing story.
+
+Growth comparisons now show four peers selected using standardized log
+population, log income per capita, and a Census-region mismatch penalty.
+Housing outcomes do not enter selection. Pennsylvania peers are Illinois,
+New York, Ohio, and Michigan. These are descriptive peers, not causal
+controls. See output/peer_state_methods.md for the formula and limitations.
+
+Data Availability addition: public 2019 ACS one-year API data, variables
+NAME, B19301_001E, state, accessed 2026. Raw file:
+data/raw/acs2019_state_income.csv (API response has no original filename).
+Source: https://api.census.gov/data/2019/acs/acs1?get=NAME,B19301_001E&for=state:*
+Public federal Census data, legitimately accessed and redistributable.
+Metadata CSV records retrieval date and checksum. Reuses documented
+Vintage 2025 population and region. Run Rscript code/build_peer_states.R
+from the root, or targets::tar_make(); uses existing R/jsonlite dependencies.
+An uncached download uses the locally configured Census key. Cached CSVs
+support offline reproduction. Outputs are output/publication/peer_states.csv
+and code/app/static/data/peer_states.csv. The growth exhibit is rendered by
+code/app/src/lib/GrowthChart.svelte from these matches and history.csv.
+
+Simplified Auckland and Sao Paulo intro text while retaining permitted-home
+and economic-model wording. Replaced Buffalo's parking-space example with
+Manville (2013), documenting thousands of homes from Los Angeles adaptive
+reuse under a reform package including parking relief. Qualifications remain
+in output/intro_research_examples.md; these examples are not calibration.
+
+Validation: cached R peer reproduction passed (existing Windows locale
+warnings only). Svelte checks returned zero errors and warnings. All seven
+data tests and five browser tests passed, including peer labels, state
+switching, question navigation, keyboard use, and mobile overflow checks.
+Publication validation, production build, and Git whitespace check passed.
+
+### 2026-10-06: Single-row chart legend
+
+Placed both stock-chart legend entries on one horizontal row, with their
+line samples beside the labels. Verified matching vertical coordinates and
+sufficient separation within the SVG viewBox. Mobile keeps the existing
+scrollable chart sizing; chart exports use the same layout.
+
+### 2026-10-06: Scrolling story, context, and exploratory simulations
+
+Reworked the introduction around why housing matters, evidence of a national
+shortfall, three policy mechanisms with published examples, delivery delays,
+and what users can do in the tool. The national figure is Freddie Mac's
+3.7 million estimate for Q3 2024, not a current Census count. The dashboard
+now scrolls through four questions with sticky desktop state controls and
+jump links. Each question retains its own data section. State changes update
+all charts. Added a one-row legend and a 90th-percentile homes-per-resident
+reference (equal weights across 50 states, excluding DC), generated in R.
+Neither comparison line estimates missing homes.
+
+Added reproducible ACS 2024 renter cost-burden context for all states and DC.
+Data Availability: public Census ACS one-year API, table B25070, variables
+001E, 007E-011E, NAME and state, accessed 2026. API response has no source
+filename; local file data/raw/acs2024_state_rent_burden.csv. Metadata records
+URL, retrieval date, and checksum. Public federal data were legitimately
+accessed and may be redistributed. Denominator excludes ratios not computed.
+Source: https://api.census.gov/data/2024/acs/acs1/groups/B25070.html
+Run Rscript code/build_housing_pressure.R from the root; existing R/jsonlite
+requirements apply. The first download uses the ignored Census credential;
+cached reproduction is offline. Output: output/publication/housing_pressure.csv.
+
+Implemented a separate what-if simulator for three research reference cases,
+with a trend comparator, year slider, additional-net-homes counter, horizon
+table, and CSV download. Users must choose an assumed comparable-area share;
+missing assumptions do not silently become zero. Transfer strength, delay,
+completion, demolition, and displacement are explicit. R precomputes baseline
+and normalized response paths, while the browser scales those paths using
+chosen inputs. No causal estimation runs in the browser. These are conditional
+illustrations, not calibrated state forecasts. No policy effects are combined.
+Source-specific quantities and limitations remain visible in the methods.
+
+Reproduce: Rscript code/build_exploratory_simulation.R. Inputs are published
+housing history and data/simulation_references.csv. Outputs are in
+output/exploratory/ (sandbox_baseline.csv and sandbox_responses.csv), with
+copies for the preview app. This adds no R/JavaScript dependency. The targets
+pipeline includes these stages. Empirical publication tables remain separate
+and the empirical release gate remains closed. Model version: sandbox_0.1.
+See output/exploratory/README.md for full assumptions and source references.
+
+Exhibits: stock comparison from code/app/src/lib/StockChart.svelte; reform
+illustration and horizon table from code/app/src/lib/Simulation.svelte.
+Both are rendered in the local dashboard; downloadable simulation CSVs record
+assumptions, source and exploratory status. code/tests/run_offline.R includes
+new simulation and shortage-accounting checks.
+
+### 2026-10-06: Freddie Mac state-shortage investigation
+
+Reviewed Freddie Mac's 2024 national and 2020 state methods. Documented
+household-formation counterfactuals, vacancy benchmarks, survey reconciliation,
+and commercial-data constraints in output/state_shortage_methodology.md.
+Added a tested accounting function in code/R/state_shortage.R. Target
+households and state vacancy benchmarks are not yet estimated. A validated
+state headline cannot yet be populated. Homes-per-resident comparisons are
+not relabeled as shortage counts. The proposed headline uses a rounded count,
+reference year, and sensitivity range once the public-data adaptation is
+estimated and validated.
+
+Validation: R offline checks passed, including permit delivery, zero exposure,
+full displacement, missing inputs, and shortage accounting. The cached targets
+pipeline reproduced eight updated targets (five unchanged), with existing
+Windows locale and package-build-version warnings. Ten JavaScript data/model
+tests and seven browser tests passed. Browser coverage includes scrolling,
+state preservation, keyboard/mobile use, simulation controls, URL restoration,
+and CSV download. Desktop and mobile screenshots were reviewed; mobile page
+width stayed at 390px. Small-screen simulation charts now scroll horizontally
+for legibility. The initial-load closing-page state reset was fixed.
+Final Svelte checks returned zero errors/warnings and the production build
+passed. The first dashboard section now reserves the requested shortage
+headline, explicitly displaying not yet estimated until state demand and
+vacancy inputs are validated.
+
+
+## October 7, 2026: implemented annual historical benchmark
+
+This update supersedes earlier statements that no state counts are available.
+The new counts are provisional historical benchmarks, not cost-adjusted
+Freddie Mac replications or release-ready causal estimates.
+
+Coverage: 50 states and DC, 2010–2024 except 2020 (714 observations).
+The standard 2020 ACS one-year release is unavailable. No interpolation or
+2025 extrapolation is used. Census 2000 provides each state's age-specific
+headship rates in eight groups (15–24 through 85+) and nonseasonal vacancy
+rate. Annual ACS provides current populations, households and housing.
+
+For state s and year t:
+- Historical households = sum of age population(t) × headship rate(2000).
+- Potential households = max(observed households, historical households).
+- Vacancy target = (vacant2000 − seasonal2000) / (stock2000 − seasonal2000).
+- Required homes = potential households / (1 − vacancy target)
+  + current seasonal homes.
+- Signed gap = required homes − observed stock; displayed gap = max(0, gap).
+
+The CSV preserves signed gaps, components, required stock, and assumptions.
+Ranges vary only vacancy by ±1 percentage point, not sampling error or
+uncertainty about headship. The population denominator includes group quarters
+in both sources. Changing marriage, preferences, migration, institutional
+living, survey weights and population controls can move these estimates.
+The year 2000 is a transparent reference, not proven housing-market balance.
+Aggregate state gaps do not identify local needs or capture interstate
+migration that scarcity may have prevented. Existing seasonal homes are
+retained, not assumed available for year-round households.
+
+Pennsylvania 2024: 49,343 homes (rounded headline 49,000), vacancy sensitivity
+0–111,709. Sum of positive state gaps: 4,991,500, not Freddie Mac's 3.7 million.
+Do not calibrate these estimates to that total or interpret them as equivalent.
+Annual ACS stock is used throughout this calculation; Census PEP stock remains
+separate in the progress and per-resident charts.
+
+Reproduce from the repository root with
+`Rscript code/build_state_shortages.R`. Inputs cache in `data/raw/shortage/`;
+checksums verify raw table reuse. Run `Rscript code/tests/run_offline.R`.
+Outputs: `output/publication/state_shortages.csv`, the matching app CSV,
+and the rounded 2024 snapshot `output/state_shortages_2024.md`.
+
+Sources: https://api.census.gov/data/2000/dec/sf1.html and
+https://api.census.gov/data/2024/acs/acs1.html (substitute year for earlier ACS).
+Raw filenames: `2000_dec_sf1_{P012,H016,H003,H005}.csv` and
+`{year}_acs_acs1_{B01001,B25007,B25002,B25004}.csv`, with `.metadata.csv`
+and `_dictionary.csv` companions. These API responses have no upstream file
+name; local filenames identify dataset and table. All estimate variables in
+these groups, NAME and state are retained; margins of error are not included.
+Public US Census federal data, accessed October 2026, lawfully downloaded
+through the public API and redistributable as federal statistical data.
+Metadata records public request URL, retrieval UTC and checksum, without keys.
+Existing R/jsonlite and app dependencies suffice; no new dependency added.
+
+
+### 2026-10-07 task history: annual state shortfall estimates
+
+Implemented reproducible Census API extraction, 714 state-year estimates,
+a selected-state headline, annual line chart with vacancy sensitivity,
+accessible table, CSV download, and methodology. Retained the per-resident
+comparison chart in Details. Added the calculation to the targets workflow.
+Validated offline reproduction from cached inputs, all nine R test scripts,
+11 JavaScript tests, Svelte checks (zero errors/warnings), production build,
+and a browser test covering state changes, downloadable data, and mobile
+visibility. Inspected the desktop chart screenshot. The first browser test
+hit a stale development-server 500; restarting the local preview resolved it.
+Remaining limitations: historical benchmark rather than cost-adjusted need;
+no survey confidence intervals, no 2020 value, and no validated empirical
+policy release. Repository remains private and preview local.
+
+
+### 2026-10-25: Requirements, scope, and code review
+
+Reviewed requirements, active pipeline, analytical functions, app contracts,
+and repository status. See [the review](output/project_review_2026-10-25.md).
+The prototype is not submission-ready: validated baseline and three state
+reform scenarios remain pending. Freeze expansion of contextual analyses
+until the Pennsylvania five-year comparisons are defensible.
+
+Validation: all nine R test scripts and 11 JavaScript tests passed.
+Svelte checks, build, and browser tests then failed on missing installed
+dependency files. A clean build is not confirmed. Pipeline inspection marked
+two shortage targets outdated. No full rerun, new data pull, or remote CI
+verification was performed. Code review identified incomplete dependency
+tracking and unchecked shortage dictionaries. Official rules could not be
+retrieved during that review; the subsequent user-supplied copies are linked
+above and inform the revised plan.
+
+### 2026-10-25: Saved challenge references and revised submission plan
+
+Saved the supplied Official Rules and Participant Handbook as root Markdown
+references, with source notes and date. Reviewed baseline, benchmark scenario,
+licensing, security and deliverable requirements. Updated the specification
+and added output/submission_plan.md with a five-year Pennsylvania focus and
+December 16 deadline. Original causal estimation and parcel mapping are not
+mandatory. Registration confirmation and the R dependency-license question
+remain open. No code, data, publication settings or submission were changed.
+
+Validation: checked the saved rules against the attachment after removing
+Markdown heading prefixes; checked handbook section and scenario coverage,
+document links, and planning-document whitespace. No analytical rerun was
+needed for documentation changes. Live organizer amendments remain unverified.
+
+### 2026-10-25: Defined the three benchmark policy proposals
+
+Added output/benchmark_policy_definitions.md, separating handbook requirements
+from proposed entitlements, eligibility, baseline conditions, timing and
+remaining inputs. Proposed six-unit missing middle, rail-oriented density,
+and removal of residential parking minimums. Voluntary parking remains an
+explicit assumption. Literature-to-parameter work is being handled separately;
+no effect sizes or new datasets were introduced. Transit parameters and the
+2027 start are proposals for discussion, not settled requirements.
+
+Validation: checked definitions against the saved handbook and reviewed
+baseline overlap, project-versus-stock denominators, replacement accounting,
+and five-year timing. Consulted official USDOT/BTS sources for transit
+proximity and candidate station data. No analytical code changed or tests
+were rerun. Current Pennsylvania zoning and exposure remain to be established.
+
+### 2026-10-25: Eligibility and exposure measurement workflow
+
+Added output/exposure_measures.md, a header-only regulatory coverage CSV,
+and code/build_exposure_context.R. The workflow separates geographic reach,
+legal exposure, development opportunity and behavioral response. It defines
+parcel-based missing-middle exposure, unique transit-area legal capacity,
+and development-weighted parking exposure. Literature parameter work remains
+separate. No eligibility share was invented or published to the app.
+
+Data Availability (planned acquisition): public Census ACS 2024 five-year
+B25024 API, estimates 001E-011E and margins of error 001M-003M, Pennsylvania
+state/counties/county subdivisions. Source responses have no upstream filename.
+Expected local raw names are data/raw/exposure/acs2024_5yr_pa_{state,county,
+municipality}_B25024.csv with matching metadata CSVs; expected cleaned output
+is data/cleaned/pa_exposure_housing_context.csv. Source documentation:
+https://api.census.gov/data/2024/acs/acs5/groups/B25024.html. Census federal
+statistical data reuse follows the existing Census rights statement. No data
+were acquired in this task, so no access date or completed extraction is
+certified. Uses existing R/jsonlite dependencies and the optional local key.
+Run Rscript code/build_exposure_context.R from the root; not yet in targets.
+
+Validation: R parsing passed. Live API retrieval failed in this environment
+before any data were acquired (connection initialization failure). Geographic
+coverage, count checks and full execution remain unverified. Existing outputs
+were not rebuilt. The regulatory ledger contains no reviewed jurisdictions.
+
+### 2026-10-25: Literature review for evidence-to-parameter mapping
+
+Added `data/literature/` with a structured JSON review of 27 studies and
+40 evidence records, companion CSV tables, Crossref API metadata, source
+catalog, search log and retrieval manifest. Reviewed methods, results and
+limitations for 20 studies and relevant sections of three reviews. Two studies
+have abstract-only coverage and two have partial-text coverage. Saved 18
+public PDF reading copies locally (58.3 MB including extracted text), ignored
+by Git. Included 25 journal articles, one economics handbook chapter and one
+separately identified Urban Institute report. Excluded the project owner's
+specified paper and flagged working papers outside the published core.
+
+Mapped evidence to nine parameter requirements, distinguished causal,
+modeled and descriptive findings, retained nulls, and recorded version,
+uncertainty and transfer limits. Verified that the Auckland 21,808-permit
+aggregate covers 2016–2021 and Sao Paulo's final stock simulation covers ten
+years. Added the findings and calibration assessment in output/literature/.
+No existing simulation coefficients or application outputs were changed.
+
+Validation: R CSV export and offline Python checks passed for identifiers,
+publication dates, source/parameter joins, numerical fields, CSV agreement,
+missing values and 18 cached PDF checksums. All model-selection flags remain
+false. Acquisition failures remain recorded; final-version reconciliation,
+four limited-text reviews, local Pennsylvania inputs and independent
+extraction review remain unresolved. R completed with locale startup warnings.
+No full analytical or website rerun was needed for this separate review.
+
+### 2026-11-07: Aerial case studies and a clearer, single-message site
+
+Added a scrolling aerial before-and-after section to the homepage, modeled
+on the World Bank SDG Atlas time-lapses. Four neighborhoods, three frames
+each: Auckland Mt Roskill (2015, 2017, 2024), Philadelphia Fishtown (2010,
+2017, 2022), Houston Spring Branch (2012, 2016, 2022) and Los Angeles
+Koreatown (2016, 2018, 2022). Imagery is public and keyless (NAIP via
+Planetary Computer; LINZ via AWS Open Data). Sites were chosen from 18
+screened candidates by visible new housing; the text says they are
+illustrative. Portland was dropped for lack of pre-reform imagery. Added
+Gray and Millsap (2020) to the literature review at abstract level for
+Houston (28 studies, 41 records).
+
+Reorganized the site around one message: there is a shortage, it raises
+costs, proven reforms add homes, and here is what they could do in your
+state. The homepage now has five short steps; text was cut and simplified.
+The dashboard has two questions (shortfall; what reforms could add), with
+growth, peer and per-resident charts moved into Details. The simulator now
+combines reforms: effects are added, with every reform after the largest
+discounted by an overlap assumption (default 50%). It shows extra homes as
+stacked bars against the estimated shortfall and states a one-sentence
+takeaway. The 25% comparable-area share is now a default rather than a
+required first choice. The closing page was removed.
+
+Validation: offline R tests (including new aerial tests), the literature
+review validator, svelte-check, 13 Node tests (new combined-reform and
+aerial-data tests) and the production build with data validation passed.
+Pages were checked in a browser at desktop and phone widths. Playwright
+Chromium was then installed and all 7 browser tests pass. Frames were
+widened to 2.4 km by 1.8 km (about 4.3 km², 2 m pixels) at the owner's
+request; aerial assets total 4.2 MB. Unresolved: the overlap discount and the comparison of
+simulated homes with the shortfall (different methods) are assumptions
+needing review; Kāinga Ora public building is visible in the Auckland
+frames (disclosed); the parking example on the homepage (Los Angeles) differs
+from the simulator's parking reference (Hägersten, Sweden).
+
+### 2026-11-07: Aerial sites chosen from a candidate gallery, grouped by reform
+
+Screened 32 candidate neighborhoods in seven cities at 2 km by 1.5 km and
+shared a private swipe-to-compare review gallery (scratch output, not in
+the repository). At the owner's direction the homepage now shows six
+sites grouped by the homepage's reforms: more homes per lot (Houston
+Shady Acres, Seattle Ballard, Auckland Mt Roskill), homes near transit
+(New York Far Rockaway), parking reform (Buffalo Larkinville) and
+rewriting the whole code (Philadelphia Northern Liberties). Each site has
+two frames and two cards. Replaced the city tabs with one continuous
+scroll and a pinned chapter bar for jumping between reforms and places.
+Added `reform_group` to `data/satellite_sites.csv`. Checks now require
+two years per site with at least one after the reform, because Houston
+(1998) and Seattle (1994) reformed before the imagery begins; the text
+says so.
+
+Validation: offline satellite R tests, 13 Node tests, svelte-check, the
+production build and all 7 Playwright browser tests passed; the section
+was checked in the browser. Unresolved: 13 frames from earlier choices
+remain in `code/app/static/images/satellite/` because an automated safety
+check blocked their deletion; remove the files not named in
+`data/satellite_story.csv`. Older raw crops also remain in the
+ignored `data/raw/satellite/` folder.
+
+### 2026-12-05: Local website preview
+
+Started the existing SvelteKit website locally at http://127.0.0.1:5174/
+and opened the preview in Codex. Port 5173 was already occupied. No website
+source, data, or model parameters were changed; no public deployment occurred.
+
+Validation: homepage returned HTTP 200 after restarting the preview outside
+the sandbox network. Browser opening was queued by Codex.
+
+
+### 2026-12-05: Fixed reform chart scale and pastel colors
+
+The state reform chart now fixes its y-axis maximum at the estimated state
+shortfall as coverage and other assumptions change. The exact maximum is
+always labeled. States without a positive shortfall use a fixed maximum
+response envelope. Bars exceeding the scale are capped with an explanatory
+note; numerical totals remain available. Reform colors are purple, light
+pink and baby blue, shared by the chart, legend and policy selector.
+
+Validation: Svelte checks passed with zero errors or warnings; all 13
+JavaScript tests passed. A new browser regression passed in installed Edge,
+checking unchanged axis labels at 10%, 50% and zero coverage while totals
+change. Visually reviewed output/previews/fixed-state-axis.png. Playwright's
+bundled Chromium was unavailable, so Edge was used for browser verification.
+
+
+### 2026-12-05: Interpolated display year and working palette controls
+
+Added a display-only 2020 shortfall and sensitivity bounds, calculated as
+the midpoint of 2019 and 2021. A hollow marker, dashed bridge and table label
+identify interpolation. Source CSVs and analytical estimates are unchanged.
+Updated the methods explanation. Connected reform fills and swatches to
+palette variables, retaining purple, light pink and baby blue as default.
+Disabled palette buttons until hydration and preference restoration finish,
+preventing early clicks from being lost.
+
+Validation: 14 JavaScript tests passed, including all-state interpolation,
+source immutability and missing-endpoint checks. Browser checks passed in
+Edge for the labeled 2020 point and palette changes persisting after reload.
+
+### 2026-12-05: Clarified the 2000 shortfall benchmark
+
+Inspected code/R/annual_shortage.R. Using 2000's own headship and vacancy
+rates mechanically yields a zero central gap in that base year; this does
+not establish adequate housing. Discussed alternative cost-adjusted household
+formation, demographic reference-group, needs-accounting and structural
+price/supply approaches. No replacement benchmark or numerical correction was
+selected. Historical unmet affordability and aggregate unit scarcity remain
+distinct concepts. Sources reviewed: Freddie Mac Housing Supply: Still
+Undersupplied by Millions of Units (https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied),
+HUD CHAS 2000 examples (https://www.huduser.gov/portal/datasets/cp/chas/InterestingTables.pdf),
+and Corinth-Dante's 2022 working paper (https://docs.iza.org/dp15447.pdf).
+

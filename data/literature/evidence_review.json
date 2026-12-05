@@ -1,0 +1,2234 @@
+{
+  "schema_version": "1.0.0",
+  "review_date": "2026-10-25",
+  "review_title": "Housing supply reforms: evidence for Pennsylvania parameters",
+  "review_type": "Structured targeted literature review, not a systematic review or meta-analysis",
+  "scope": {
+    "publication_start": "2016-10-25",
+    "publication_end": "2026-10-25",
+    "date_rule": "Use online-first publication when verified, otherwise the recorded journal issue date. Manuscript dates do not determine eligibility.",
+    "project": "Pennsylvania pilot, separate five-year missing-middle, transit-density and parking scenarios.",
+    "missing_middle": "Two to six units, up to three stories, on single-family-only land.",
+    "primary_literature": "Published economics research on regulation, development and housing supply.",
+    "adjacent_literature": "Published planning and transportation research where directly relevant; one separately identified Urban Institute report.",
+    "outcomes": [
+      "permits",
+      "housing_units",
+      "floor_space",
+      "parking",
+      "rents",
+      "land_values",
+      "moving_chains"
+    ],
+    "languages": [
+      "English"
+    ],
+    "geographic_priority": "United States, with international reform evaluations and explicit transfer limits.",
+    "excluded_project_paper": "Land-Use Reforms and Housing Costs, excluded per project specification.",
+    "coverage_limitations": "Targeted primary-source searches and backward citation checking. No subscription EconLit search, preregistration, exhaustive screening count, or independent second extractor. Inaccessible papers and version mismatches remain explicitly marked."
+  },
+  "interpretation_rules": [
+    "No estimate in this file is an approved Pennsylvania model parameter.",
+    "Retain null findings without converting statistical insignificance to an exact zero.",
+    "Keep permits, building projects, gross completions, housing stock and floor space separate.",
+    "A percentage of counterfactual construction is not a percentage of existing stock.",
+    "Cross-sectional boundary effects describe long-run local contrasts, not five-year reform dynamics.",
+    "Do not divide long-run effects by years, compound descriptive growth rates, or pool incompatible estimands.",
+    "Do not count multiple studies of Auckland as independent reform experiments.",
+    "Do not add effects of density and parking from bundled interventions.",
+    "Scenario ranges, robustness ranges and confidence intervals are different quantities.",
+    "Working versions of published papers are identified and not silently treated as final articles."
+  ],
+  "data_dictionary": {
+    "study_id": "Stable identifier; joins source_catalog.csv and retrieval_manifest.csv.",
+    "evidence_family": "Shared intervention or evidence base, used to avoid double counting.",
+    "review_depth": "methods_results_limitations, partial_text, abstract_only, or review_sections.",
+    "estimates": "Selected project-relevant findings, not every coefficient in a paper.",
+    "value": "Number in the stated original unit; null means not extracted or not a numerical result, never zero.",
+    "range": "Original interval with its meaning in range_type. Not necessarily statistical uncertainty.",
+    "evidence_type": "quasi_experimental, structural_counterfactual, iv_supply_response, descriptive, association, or synthesis.",
+    "source_locator": "Printed page, table, figure or named section in reviewed version.",
+    "parameter_role": "Candidate use in the accounting model or supporting narrative.",
+    "uncertainty": "Original standard error, confidence interval or reported inference; missing endpoints are explicit.",
+    "selected_for_model": "Always false in this research inventory; calibration is a separate decision.",
+    "publication": "Bibliographic metadata from Crossref API or the identified institutional publication.",
+    "reading_copy": "Local PDF and checksum if retrieval succeeded. Cache is ignored by Git.",
+    "publication_date_recorded": "Verified online or issue date, sometimes partial. See publication metadata and reviewed_version; not necessarily earliest online date."
+  },
+  "parameter_requirements": [
+    {
+      "parameter_id": "eligible_exposure",
+      "definition": "Pennsylvania parcels or baseline dwellings actually eligible under each reform.",
+      "study_ids": [
+        "kulka_2026",
+        "urban_nyc_philadelphia_2026",
+        "parking_preemption_2025"
+      ],
+      "use": "Define policy coverage, binding restrictions and implementation, using local data.",
+      "remaining_gap": "No reviewed paper supplies statewide Pennsylvania exposure counts."
+    },
+    {
+      "parameter_id": "redevelopment_take_up",
+      "definition": "Incremental redevelopment probability among eligible sites.",
+      "study_ids": [
+        "dong_portland_2021",
+        "seattle_lowrise_2025",
+        "zurich_2024",
+        "brisbane_2022"
+      ],
+      "use": "Inform heterogeneity and slow uptake; retain an economically plausible null sensitivity.",
+      "remaining_gap": "Long-horizon parcel probabilities and selected-area growth do not identify five-year statewide take-up."
+    },
+    {
+      "parameter_id": "units_per_redevelopment",
+      "definition": "Gross new units minus existing units removed on a redeveloped site.",
+      "study_ids": [
+        "seattle_lowrise_2025",
+        "kulka_2026",
+        "baum_snow_han_2024"
+      ],
+      "use": "Separate unit type, floor area and demolition accounting.",
+      "remaining_gap": "Local type mix, baseline units, demolitions and conversions must be measured."
+    },
+    {
+      "parameter_id": "delivery_lag",
+      "definition": "Annual delivery distribution after legal operation, application and permit issuance.",
+      "study_ids": [
+        "zurich_2024",
+        "dong_portland_2021",
+        "auckland_2023",
+        "sao_paulo_2026"
+      ],
+      "use": "Use timing evidence to constrain optimistic early delivery assumptions.",
+      "remaining_gap": "No transferable Pennsylvania permit-to-completion distribution extracted."
+    },
+    {
+      "parameter_id": "permit_completion_rate",
+      "definition": "Share of incremental permits becoming completed units by each scenario year.",
+      "study_ids": [
+        "auckland_2023"
+      ],
+      "use": "Historical New Zealand rates provide context only.",
+      "remaining_gap": "Need local cohort completion and abandonment data; avoid using eventual completion as five-year completion."
+    },
+    {
+      "parameter_id": "parking_after_reform",
+      "definition": "Spaces developers supply per housing unit without a minimum.",
+      "study_ids": [
+        "buffalo_parking_2021",
+        "seattle_parking_2020",
+        "parking_nine_cities_2025"
+      ],
+      "use": "Differentiate transit access, mixed use, market demand and preexisting exemptions.",
+      "remaining_gap": "Parking-space reductions cannot identify additional housing units without a feasibility and supply mechanism."
+    },
+    {
+      "parameter_id": "parking_feasibility_response",
+      "definition": "Net new feasible projects and subsequent housing delivery from avoided parking costs.",
+      "study_ids": [
+        "seattle_parking_2020",
+        "parking_nine_cities_2025",
+        "parking_preemption_2025"
+      ],
+      "use": "Develop a local cost and feasibility calculation with sensitivity analysis.",
+      "remaining_gap": "No reviewed estimate directly identifies a standalone statewide five-year housing-stock effect."
+    },
+    {
+      "parameter_id": "regional_additionality",
+      "definition": "Share of local gains that are additional statewide rather than relocated development.",
+      "study_ids": [
+        "auckland_2023",
+        "auckland_supply_2026",
+        "sao_paulo_2026"
+      ],
+      "use": "Distinguish treatment-area gains from regional or statewide gains.",
+      "remaining_gap": "Pennsylvania cross-jurisdictional substitution and capacity constraints are unmeasured."
+    },
+    {
+      "parameter_id": "market_response_context",
+      "definition": "Supporting demand, supply elasticity and affordability mechanisms.",
+      "study_ids": [
+        "baum_snow_han_2024",
+        "li_2022",
+        "asquith_2023",
+        "auckland_rents_2026",
+        "mast_2023",
+        "bratu_2023"
+      ],
+      "use": "Explain channels and heterogeneity without adding rental or migration effects to housing totals.",
+      "remaining_gap": "Current project output is housing stock; rent and migration models require separate validation."
+    }
+  ],
+  "studies": [
+    {
+      "study_id": "auckland_2023",
+      "evidence_family": "auckland_aup_2016",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Published Journal of Urban Economics article with Yale cover.",
+      "geography": "Auckland, New Zealand",
+      "policy": "Broad 2016 density reform, with anticipatory treatment in 2015.",
+      "design": "Spatial difference-in-differences with bounds for construction displaced from controls; linear counterfactual supplies the point estimate.",
+      "sample": "479 upzoned statistical areas for the aggregate calculation; permits through 2021.",
+      "summary": "Reform increased dwelling permits, particularly attached housing. Estimated additionality remains positive under substantial displacement assumptions.",
+      "limitations": [
+        "Bundled density changes exceed a two-to-six-unit reform.",
+        "Point estimate depends on the counterfactual trend; permits are not net stock.",
+        "2016–2021 contains six annual observations, although implementation occurred late in 2016."
+      ],
+      "estimates": [
+        {
+          "effect_id": "auckland_2023_permits",
+          "outcome": "additional_dwelling_permits",
+          "value": 21808,
+          "unit": "dwelling_units_permitted",
+          "denominator": "Auckland region; 530300 dwellings at end-2016 for scale comparison",
+          "window": "2016–2021",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Aggregate interval not extracted; annual confidence sets shown in Figure 14."
+          },
+          "source_locator": "Section 5.4, printed p. 13, PDF p. 14; Figure 14",
+          "parameter_role": "regional_additionality",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://economics.yale.edu/sites/default/files/2024-02/p1863.pdf"
+        },
+        {
+          "effect_id": "auckland_2023_stock_normalization",
+          "outcome": "additional_permits_divided_by_initial_stock",
+          "value": 4.11,
+          "unit": "percent",
+          "denominator": "530300 end-2016 dwellings",
+          "window": "2016–2021",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Rounded source normalization, not a separate causal estimate."
+          },
+          "source_locator": "Section 5.4 and footnote 19",
+          "parameter_role": "regional_additionality",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://economics.yale.edu/sites/default/files/2024-02/p1863.pdf"
+        },
+        {
+          "effect_id": "auckland_2023_completion_context",
+          "outcome": "historical_eventual_completion_rate",
+          "value": null,
+          "range": [
+            0.95,
+            0.99
+          ],
+          "range_type": "historical_range_not_confidence_interval",
+          "unit": "share_of_permitted_dwellings",
+          "denominator": "New Zealand permits outside recessions",
+          "window": "Historical source cited by authors",
+          "follow_up_years": null,
+          "evidence_type": "descriptive",
+          "uncertainty": {
+            "status": "Not a causal completion estimate."
+          },
+          "source_locator": "Footnote 20, printed p. 13",
+          "parameter_role": "permit_completion_rate",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://economics.yale.edu/sites/default/files/2024-02/p1863.pdf"
+        }
+      ],
+      "publication_date_recorded": "2023-05-31",
+      "publication": {
+        "title": "The impact of upzoning on housing construction in Auckland",
+        "authors": [
+          "Ryan Greenaway-McGrevy",
+          "Peter C.B. Phillips"
+        ],
+        "venue": "Journal of Urban Economics",
+        "publication_type": "journal_article",
+        "doi": "10.1016/j.jue.2023.103555",
+        "doi_url": "https://doi.org/10.1016/j.jue.2023.103555",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2023-07",
+        "metadata_api_url": "https://api.crossref.org/works/10.1016%2Fj.jue.2023.103555",
+        "metadata_accessed_at": "2026-10-25T11:45:37.451082+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://economics.yale.edu/sites/default/files/2024-02/p1863.pdf",
+      "scenario_relevance": [
+        "missing_middle",
+        "transit_density"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/auckland_2023.pdf",
+        "sha256": "2d8b75cc9224a80f130024be61f6e7b027dd8ff0c7d8a5c988fe428eed7072f5",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "auckland_supply_2026",
+      "evidence_family": "auckland_aup_2016",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "September 2025 working paper; numerical headline checked against 2026 published abstract.",
+      "geography": "Auckland commuting zone, New Zealand",
+      "policy": "2016 Auckland Unitary Plan.",
+      "design": "Synthetic control constructed from other New Zealand commuting zones; placebo and alternative donor checks.",
+      "sample": "One treated commuting zone; national donor pool; postreform permits through 2023.",
+      "summary": "Permitting per capita roughly doubled within five years. Cumulative additional permits are large after seven years.",
+      "limitations": [
+        "Same reform as the 2023 study, not an independent experiment.",
+        "Working-paper geography and details require final-version reconciliation before calibration.",
+        "National shocks and donor selection affect the counterfactual."
+      ],
+      "estimates": [
+        {
+          "effect_id": "auckland_supply_2026_cumulative",
+          "outcome": "additional_dwelling_permits",
+          "value": 52200,
+          "unit": "dwelling_units_permitted_approximately",
+          "denominator": "112300 observed permits; about 46 percent attributed to reform",
+          "window": "2017–2023",
+          "follow_up_years": 7,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Working-paper post/pre-RMSE placebo rank is highest among 50 units; aggregate confidence interval not extracted."
+          },
+          "source_locator": "Published abstract; September 2025 manuscript, main synthetic-control results",
+          "parameter_role": "regional_additionality",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_final_version_and_transfer_review",
+          "source_url": "https://www.auckland.ac.nz/assets/business/our-research/docs/economic-policy-centre/EPC-WP017.pdf"
+        },
+        {
+          "effect_id": "auckland_supply_2026_flow_ratio",
+          "outcome": "permit_flow_per_capita_relative_to_counterfactual",
+          "value": 2,
+          "unit": "ratio_approximately",
+          "denominator": "Synthetic no-reform per-capita permit flow",
+          "window": "Within five years of operation",
+          "follow_up_years": 5,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Rounded headline, not a precise stock coefficient."
+          },
+          "source_locator": "Published abstract and manuscript abstract",
+          "parameter_role": "delivery_lag",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_final_version_and_transfer_review",
+          "source_url": "https://www.auckland.ac.nz/assets/business/our-research/docs/economic-policy-centre/EPC-WP017.pdf"
+        }
+      ],
+      "publication_date_recorded": "2026",
+      "publication": {
+        "title": "Can zoning reform increase housing construction? Evidence from Auckland",
+        "authors": [
+          "Ryan Greenaway-McGrevy"
+        ],
+        "venue": "Economic Modelling",
+        "publication_type": "journal_article",
+        "doi": "10.1016/j.econmod.2026.107592",
+        "doi_url": "https://doi.org/10.1016/j.econmod.2026.107592",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2026-07",
+        "metadata_api_url": "https://api.crossref.org/works/10.1016%2Fj.econmod.2026.107592",
+        "metadata_accessed_at": "2026-10-25T11:46:51.991835+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://www.auckland.ac.nz/assets/business/our-research/docs/economic-policy-centre/EPC-WP017.pdf",
+      "scenario_relevance": [
+        "missing_middle",
+        "transit_density"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/auckland_supply_2026.pdf",
+        "sha256": "b8fd43da1a0dfa3ca9ace80ba8292134cb2288ba9731b0eaf12fe9d7dbe16ad9",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "auckland_rents_2026",
+      "evidence_family": "auckland_aup_2016",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Published Economic Inquiry full HTML.",
+      "reviewed_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/ecin.70075",
+      "geography": "Auckland, New Zealand",
+      "policy": "Widespread 2016 upzoning.",
+      "design": "Synthetic control of hedonic new-tenancy rents, with donor and pandemic sensitivity checks.",
+      "sample": "Rental bonds 2000–2024; preferred donor weights after leave-one-out check: Tauranga 0.578 and Palmerston North 0.422.",
+      "summary": "Quality-adjusted new-tenancy rents grew substantially less than the estimated no-reform path.",
+      "limitations": [
+        "New tenancies, not all tenants; eight-year horizon.",
+        "Counterfactual sensitive to donor choices, pandemic migration and Auckland-specific shocks.",
+        "Rent outcome cannot calibrate additional homes."
+      ],
+      "estimates": [
+        {
+          "effect_id": "auckland_rents_2026_preferred",
+          "outcome": "hedonic_new_tenancy_rent",
+          "value": -23,
+          "unit": "percent",
+          "denominator": "Synthetic no-reform rent in 2024",
+          "window": "2017–2024",
+          "follow_up_years": 8,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Placebo and donor robustness reported; no matching confidence endpoints extracted."
+          },
+          "source_locator": "Abstract; Section 4.4.1, Table 2 and Figure 10",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://onlinelibrary.wiley.com/doi/full/10.1111/ecin.70075"
+        }
+      ],
+      "publication_date_recorded": "2026-07-11",
+      "publication": {
+        "title": "Can zoning reform reduce housing costs? Evidence from rents in Auckland",
+        "authors": [
+          "Ryan Greenaway‐McGrevy",
+          "Yun So"
+        ],
+        "venue": "Economic Inquiry",
+        "publication_type": "journal_article",
+        "doi": "10.1111/ecin.70075",
+        "doi_url": "https://doi.org/10.1111/ecin.70075",
+        "crossref_online_date": "2026-07-11",
+        "crossref_issue_date": "2026-10",
+        "metadata_api_url": "https://api.crossref.org/works/10.1111%2Fecin.70075",
+        "metadata_accessed_at": "2026-10-25T11:46:52.290259+00:00",
+        "status": "published"
+      },
+      "scenario_relevance": [
+        "missing_middle",
+        "transit_density"
+      ],
+      "reading_copy": null,
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "zurich_2024",
+      "evidence_family": "zurich_zoning_revisions",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Published open-access article.",
+      "geography": "Canton of Zurich, Switzerland",
+      "policy": "Municipal FAR increases, 1996–2020.",
+      "design": "Staggered event study with Sun-Abraham and conventional estimates; later-treated grid cells are controls.",
+      "sample": "Residential raster cells linked to zoning, buildings and advertised rents.",
+      "summary": "Housing supply responds after several years, particularly where demand and binding density limits are high. Local relative rents show little change.",
+      "limitations": [
+        "Local rather than statewide additionality.",
+        "Published main figures emphasize floor space; housing-unit results are in supplementary Figure 8.",
+        "Nine percent after five to ten years is not a year-five delivery rate."
+      ],
+      "estimates": [
+        {
+          "effect_id": "zurich_2024_supply",
+          "outcome": "living_space_and_housing_units",
+          "value": 9,
+          "unit": "percent_approximately",
+          "denominator": "Treated raster relative to later-treated counterfactual",
+          "window": "Five to ten years after upzoning",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "95 percent intervals in figures; exact supply endpoints not digitized. Municipality-clustered standard errors."
+          },
+          "source_locator": "Section 5.1, Figure 2; housing units in Online Appendix C, Figure 8",
+          "parameter_role": "redevelopment_take_up",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/87d04a38-1abf-4226-a918-3fa24d86776c/content"
+        },
+        {
+          "effect_id": "zurich_2024_early_response",
+          "outcome": "living_space",
+          "value": null,
+          "unit": "log_points",
+          "denominator": "Treated versus later-treated rasters",
+          "window": "First four years",
+          "follow_up_years": 4,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "No statistically significant increase; not an exact zero."
+          },
+          "source_locator": "Section 5.1, Figure 2",
+          "parameter_role": "delivery_lag",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/87d04a38-1abf-4226-a918-3fa24d86776c/content"
+        },
+        {
+          "effect_id": "zurich_2024_rent_null",
+          "outcome": "local_hedonic_rent",
+          "value": null,
+          "unit": "log_points",
+          "denominator": "Treated versus later-treated rasters",
+          "window": "Ten years after upzoning",
+          "follow_up_years": 10,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Statistically insignificant",
+            "confidence_level": 0.95,
+            "confidence_interval": [
+              -0.0034,
+              0.0138
+            ]
+          },
+          "source_locator": "Section 5.2, Figure 5, printed p. 9",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/87d04a38-1abf-4226-a918-3fa24d86776c/content"
+        }
+      ],
+      "publication_date_recorded": "2024",
+      "publication": {
+        "title": "Making housing affordable? The local effects of relaxing land-use regulation",
+        "authors": [
+          "Simon Büchler",
+          "Elena Lutz"
+        ],
+        "venue": "Journal of Urban Economics",
+        "publication_type": "journal_article",
+        "doi": "10.1016/j.jue.2024.103689",
+        "doi_url": "https://doi.org/10.1016/j.jue.2024.103689",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2024-09",
+        "metadata_api_url": "https://api.crossref.org/works/10.1016%2Fj.jue.2024.103689",
+        "metadata_accessed_at": "2026-10-25T11:45:42.140185+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://www.research-collection.ethz.ch/server/api/core/bitstreams/87d04a38-1abf-4226-a918-3fa24d86776c/content",
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/zurich_2024.pdf",
+        "sha256": "1d703ee1230dbf75838b05b458a6bd3759d96e61a80ced83e01fdca3666b5cf3",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "sao_paulo_2026",
+      "evidence_family": "sao_paulo_zoning_2016",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Final AEJ: Economic Policy article, pp. 235–274, linked by author.",
+      "geography": "Sao Paulo, Brazil",
+      "policy": "2016 construction-area-ratio changes along transportation corridors.",
+      "design": "Spatial border RD of building-permit filings plus estimated supply and demand equilibrium model.",
+      "sample": "Table 2B: 43225 city blocks; permit filings 2016–2019.",
+      "summary": "Higher permitted density increased multifamily project filings. The equilibrium analysis predicts additional housing and modest price declines.",
+      "limitations": [
+        "Building permits count projects, not dwelling units.",
+        "Model results depend on migration, demand and development assumptions.",
+        "Final simulations explicitly cover 2016–2026; earlier working-paper headline values differ."
+      ],
+      "estimates": [
+        {
+          "effect_id": "sao_paulo_2026_filings",
+          "outcome": "multifamily_building_permit_filings",
+          "value": 0.00228,
+          "unit": "additional_building_filings_per_block_per_quarter",
+          "denominator": "Nearby control mean 0.00560; linear RD with subprefeitura fixed effects",
+          "window": "2016–2019",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Reported",
+            "standard_error": 0.00056,
+            "clustering": "commuting_zone"
+          },
+          "source_locator": "Table 2, Panel B, column 2, printed p. 251 (PDF p. 17)",
+          "parameter_role": "redevelopment_take_up",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://www.dropbox.com/scl/fi/72qpj80psmst076jrruvf/anagol-et-al-2026-estimating-the-economic-value-of-zoning-reform.pdf?rlkey=yi2bzl1ym2rha2i76mr326q9e&st=44g1iy31&raw=1"
+        },
+        {
+          "effect_id": "sao_paulo_2026_stock",
+          "outcome": "housing_stock",
+          "value": 1.6,
+          "unit": "percent_approximately",
+          "denominator": "City stock under continued 2004 zoning; Panel A equilibrium",
+          "window": "2016–2026 simulation",
+          "follow_up_years": 10,
+          "evidence_type": "structural_counterfactual",
+          "uncertainty": {
+            "status": "Model scenario; no corresponding confidence interval extracted."
+          },
+          "source_locator": "Table 5A and discussion, printed pp. 266–267",
+          "parameter_role": "regional_additionality",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://www.dropbox.com/scl/fi/72qpj80psmst076jrruvf/anagol-et-al-2026-estimating-the-economic-value-of-zoning-reform.pdf?rlkey=yi2bzl1ym2rha2i76mr326q9e&st=44g1iy31&raw=1"
+        },
+        {
+          "effect_id": "sao_paulo_2026_price",
+          "outcome": "average_housing_price",
+          "value": -0.4,
+          "unit": "percent_approximately",
+          "denominator": "City no-reform price; Panel A equilibrium",
+          "window": "2016–2026 simulation",
+          "follow_up_years": 10,
+          "evidence_type": "structural_counterfactual",
+          "uncertainty": {
+            "status": "Scenario, not observed price impact."
+          },
+          "source_locator": "Table 5A and printed p. 267",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://www.dropbox.com/scl/fi/72qpj80psmst076jrruvf/anagol-et-al-2026-estimating-the-economic-value-of-zoning-reform.pdf?rlkey=yi2bzl1ym2rha2i76mr326q9e&st=44g1iy31&raw=1"
+        }
+      ],
+      "publication_date_recorded": "2026-08-01",
+      "publication": {
+        "title": "Estimating the Economic Value of Zoning Reform",
+        "authors": [
+          "Santosh Anagol",
+          "Fernando Ferreira",
+          "Jonah Rexer"
+        ],
+        "venue": "American Economic Journal: Economic Policy",
+        "publication_type": "journal_article",
+        "doi": "10.1257/pol.20230542",
+        "doi_url": "https://doi.org/10.1257/pol.20230542",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2026-08-01",
+        "metadata_api_url": "https://api.crossref.org/works/10.1257%2Fpol.20230542",
+        "metadata_accessed_at": "2026-10-25T11:45:43.592277+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://www.dropbox.com/scl/fi/72qpj80psmst076jrruvf/anagol-et-al-2026-estimating-the-economic-value-of-zoning-reform.pdf?rlkey=yi2bzl1ym2rha2i76mr326q9e&st=44g1iy31&raw=1",
+      "scenario_relevance": [
+        "transit_density"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/sao_paulo_2026.pdf",
+        "sha256": "2c62d04065f94b7275bb205ca38c9eeffe56ca9b213c19c18aa0911076fe2495",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "kulka_2026",
+      "evidence_family": "boston_regulatory_boundaries",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "February 13, 2026 accepted manuscript; published online March 2026.",
+      "geography": "Greater Boston, Massachusetts",
+      "policy": "Multifamily permission, dwelling units per acre and height limits; Chapter 40A counterfactual.",
+      "design": "Cross-sectional within-municipality regulatory boundary discontinuities; regulation-interaction estimates.",
+      "sample": "Boundary neighborhoods; Table 3 column 1 has 1495 buildings.",
+      "summary": "Density constraints and interactions matter. Multifamily permission changes building composition, while the transit-law exercise predicts heterogeneous long-run rent effects.",
+      "limitations": [
+        "Historical stock contrasts do not identify implementation speed.",
+        "Composition coefficient is not total stock growth.",
+        "Chapter 40A results are predictions, not observed effects of the law."
+      ],
+      "estimates": [
+        {
+          "effect_id": "kulka_2026_small_multifamily",
+          "outcome": "probability_of_two_or_three_unit_building",
+          "value": 0.478,
+          "unit": "probability_points",
+          "denominator": "Versus single-family among relevant buildings; only multifamily rule changes",
+          "window": "Long-run stock, buildings after 1918",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Reported",
+            "standard_error": 0.098,
+            "clustering": "regulatory_boundary"
+          },
+          "source_locator": "Accepted manuscript Table 3, column 1, printed p. 40 (PDF p. 42)",
+          "parameter_role": "units_per_redevelopment",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://wrap.warwick.ac.uk/id/eprint/198969/1/WRAP-under-the-neighbor-hood-understanding-interactions-among-zoning-regulations-26.pdf"
+        },
+        {
+          "effect_id": "kulka_2026_mbta_rents",
+          "outcome": "median_multifamily_rent",
+          "value": -4.9,
+          "unit": "percent",
+          "denominator": "Counterfactual transit-law-covered areas",
+          "window": "Long run, not dated",
+          "follow_up_years": null,
+          "evidence_type": "structural_counterfactual",
+          "uncertainty": {
+            "status": "Counterfactual prediction; confidence interval not extracted."
+          },
+          "source_locator": "Counterfactual section, Figure 5b; printed pp. 32–33",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://wrap.warwick.ac.uk/id/eprint/198969/1/WRAP-under-the-neighbor-hood-understanding-interactions-among-zoning-regulations-26.pdf"
+        }
+      ],
+      "publication_date_recorded": "2026-03-24",
+      "publication": {
+        "title": "Under the (Neighbor)Hood: Understanding Interactions Among Zoning Regulations",
+        "authors": [
+          "Amrita Kulka",
+          "Aradhya Sood",
+          "Nicholas Chiumenti"
+        ],
+        "venue": "Review of Economics and Statistics",
+        "publication_type": "journal_article",
+        "doi": "10.1162/rest.a.1736",
+        "doi_url": "https://doi.org/10.1162/rest.a.1736",
+        "crossref_online_date": "2026-03-24",
+        "crossref_issue_date": null,
+        "metadata_api_url": "https://api.crossref.org/works/10.1162%2Frest.a.1736",
+        "metadata_accessed_at": "2026-10-25T11:45:44.167929+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://wrap.warwick.ac.uk/id/eprint/198969/1/WRAP-under-the-neighbor-hood-understanding-interactions-among-zoning-regulations-26.pdf",
+      "scenario_relevance": [
+        "missing_middle",
+        "transit_density"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/kulka_2026.pdf",
+        "sha256": "344ef75b9d06eaa6a63d402e4f4f08e8da234e5fb960d6c39374f41163f76e96",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "dong_portland_2021",
+      "evidence_family": "portland_upzoning_2001_2002",
+      "literature_role": "adjacent_planning",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Author-uploaded 2021 full text; journal issue 2024.",
+      "reviewed_url": "https://www.researchgate.net/publication/348955586_Exploring_the_Impacts_of_Zoning_and_Upzoning_on_Housing_Development_A_Quasi-experimental_Analysis_at_the_Parcel_Level",
+      "geography": "Portland, Oregon",
+      "policy": "2001–2002 upzonings, mainly low- to medium-density single-family zones.",
+      "design": "Propensity-score parcel matching and development survival comparisons.",
+      "sample": "2197 matched parcel pairs; 93.1 percent initially developed.",
+      "summary": "Upzoned parcels had higher development probability and unit density, but low absolute uptake over fifteen years.",
+      "limitations": [
+        "Matching addresses observables, not all policy selection.",
+        "Main reform is not single-family to unrestricted sixplex zoning.",
+        "Mean development lag is conditional on development, not an unconditional delivery curve."
+      ],
+      "estimates": [
+        {
+          "effect_id": "dong_2021_development",
+          "outcome": "development_probability",
+          "value": 2.4123805188893948,
+          "reported_treated_level": 5.1,
+          "reported_control_level": 2.6,
+          "derivation": "100 * (111 - 58) / 2197; percentage-point difference derived from exact counts. Reported group levels are rounded percentages.",
+          "unit": "percentage_points",
+          "denominator": "2197 parcels in each group; 58 control and 111 treated developments",
+          "window": "Fifteen years after 2001–2002 upzoning",
+          "follow_up_years": 15,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Matched probability difference significant, McNemar p < 0.01; no interval extracted."
+          },
+          "source_locator": "Table 3 and Analysis I, author manuscript pp. 20–22",
+          "parameter_role": "redevelopment_take_up",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://www.researchgate.net/publication/348955586_Exploring_the_Impacts_of_Zoning_and_Upzoning_on_Housing_Development_A_Quasi-experimental_Analysis_at_the_Parcel_Level"
+        },
+        {
+          "effect_id": "dong_2021_lag",
+          "outcome": "unit_weighted_development_lag_on_developed_parcels",
+          "value": 7.8,
+          "unit": "years",
+          "denominator": "Developed treated parcels; control mean 8.8 years",
+          "window": "Fifteen-year observation period",
+          "follow_up_years": 15,
+          "evidence_type": "descriptive",
+          "uncertainty": {
+            "status": "Conditional mean, not a causal lag distribution."
+          },
+          "source_locator": "Analysis I, following Figure 4",
+          "parameter_role": "delivery_lag",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://www.researchgate.net/publication/348955586_Exploring_the_Impacts_of_Zoning_and_Upzoning_on_Housing_Development_A_Quasi-experimental_Analysis_at_the_Parcel_Level"
+        }
+      ],
+      "publication_date_recorded": "2021-02-01",
+      "publication": {
+        "title": "Exploring the Impacts of Zoning and Upzoning on Housing Development: A Quasi-experimental Analysis at the Parcel Level",
+        "authors": [
+          "Hongwei Dong"
+        ],
+        "venue": "Journal of Planning Education and Research",
+        "publication_type": "journal_article",
+        "doi": "10.1177/0739456X21990728",
+        "doi_url": "https://doi.org/10.1177/0739456X21990728",
+        "crossref_online_date": "2021-02-01",
+        "crossref_issue_date": "2024-03",
+        "metadata_api_url": "https://api.crossref.org/works/10.1177%2F0739456X21990728",
+        "metadata_accessed_at": "2026-10-25T11:45:51.898853+00:00",
+        "status": "published"
+      },
+      "scenario_relevance": [
+        "missing_middle"
+      ],
+      "reading_copy": null,
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "seattle_lowrise_2025",
+      "evidence_family": "seattle_lowrise_1990s",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "March 2025 working paper; 2.5 percent headline checked against final publisher record.",
+      "geography": "Seattle low-rise multifamily zones, Washington",
+      "policy": "1990s low-rise zoning and by-right redevelopment of single-family homes to townhomes.",
+      "design": "Longitudinal case study, parcel histories and development feasibility analysis.",
+      "sample": "Approximately 3500 single-family-to-townhome infill redevelopments, 1993–2024.",
+      "summary": "Sustained townhome redevelopment illustrates a feasible small-builder production mechanism.",
+      "limitations": [
+        "Reported growth is descriptive, not an identified incremental reform effect.",
+        "Selected Seattle areas differ from Pennsylvania statewide markets.",
+        "Do not compound the reported rate into a five-year causal scenario."
+      ],
+      "estimates": [
+        {
+          "effect_id": "seattle_2025_growth",
+          "outcome": "housing_stock_growth_in_lowrise_areas",
+          "value": 2.5,
+          "unit": "percent_per_year",
+          "denominator": "Housing stock in affected low-rise markets",
+          "window": "Long-run case-study period",
+          "follow_up_years": null,
+          "evidence_type": "descriptive",
+          "uncertainty": {
+            "status": "No causal standard error or matched counterfactual for this headline."
+          },
+          "source_locator": "Working-paper abstract and introduction; published highlights",
+          "parameter_role": "redevelopment_take_up",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://aei.org/wp-content/uploads/2025/03/Peter-Pinto-Tracy-Low-Rise-Multifamily-WP.pdf"
+        }
+      ],
+      "publication_date_recorded": "2025",
+      "publication": {
+        "title": "Low-rise multifamily and housing supply: A case study of seattle",
+        "authors": [
+          "Tobias Peter",
+          "Edward Pinto",
+          "Joseph Tracy"
+        ],
+        "venue": "Journal of Housing Economics",
+        "publication_type": "journal_article",
+        "doi": "10.1016/j.jhe.2025.102082",
+        "doi_url": "https://doi.org/10.1016/j.jhe.2025.102082",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2025-09",
+        "metadata_api_url": "https://api.crossref.org/works/10.1016%2Fj.jhe.2025.102082",
+        "metadata_accessed_at": "2026-10-25T11:45:49.155528+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://aei.org/wp-content/uploads/2025/03/Peter-Pinto-Tracy-Low-Rise-Multifamily-WP.pdf",
+      "scenario_relevance": [
+        "missing_middle"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/seattle_lowrise_2025.pdf",
+        "sha256": "1ceb5e2d015a9ecc19d60332c32723a9e4aa675f3933f76c0184e553131e5b51",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "freemark_chicago_2019",
+      "evidence_family": "chicago_tod_2013_2015",
+      "literature_role": "adjacent_planning",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Author-hosted published online article; issue 2020.",
+      "geography": "Chicago, Illinois",
+      "policy": "2013 and 2015 transit-area density and parking reforms.",
+      "design": "Difference-in-differences using staged eligibility and outside comparison areas.",
+      "sample": "Transactions and district-level housing-unit permits, 2010–2018.",
+      "summary": "Development rights capitalized into property values; the study does not establish a strong short-run permitting response.",
+      "limitations": [
+        "Policy mixes density and parking incentives.",
+        "Some combined 2015 specifications are weakly significant at 10 percent.",
+        "No significant effect at conventional levels is not proof of zero longer-run response."
+      ],
+      "estimates": [
+        {
+          "effect_id": "chicago_2019_permits_null",
+          "outcome": "housing_units_permitted",
+          "value": null,
+          "unit": "district_level_permitted_units",
+          "denominator": "Staged eligibility and outside-area controls",
+          "window": "Short and medium run, up to roughly five years across reforms",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Table 5 has no 5-percent-significant policy interactions; combined 2015 models are weakly significant at 10 percent."
+          },
+          "source_locator": "Table 5, author PDF pp. 23–24; abstract",
+          "parameter_role": "delivery_lag",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://yonahfreemark.com/media/files/Freemark-Upzoning-Chicago.pdf"
+        }
+      ],
+      "publication_date_recorded": "2019-01-29",
+      "publication": {
+        "title": "Upzoning Chicago: Impacts of a Zoning Reform on Property Values and Housing Construction",
+        "authors": [
+          "Yonah Freemark"
+        ],
+        "venue": "Urban Affairs Review",
+        "publication_type": "journal_article",
+        "doi": "10.1177/1078087418824672",
+        "doi_url": "https://doi.org/10.1177/1078087418824672",
+        "crossref_online_date": "2019-01-29",
+        "crossref_issue_date": "2020-05",
+        "metadata_api_url": "https://api.crossref.org/works/10.1177%2F1078087418824672",
+        "metadata_accessed_at": "2026-10-25T11:45:52.331342+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://yonahfreemark.com/media/files/Freemark-Upzoning-Chicago.pdf",
+      "scenario_relevance": [
+        "transit_density",
+        "parking"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/freemark_chicago_2019.pdf",
+        "sha256": "d9d398873cc8ab7be9c0ec4d7f1159e75a95d704c1d75985e3af8c2d8b5d68d8",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "san_jose_2021",
+      "evidence_family": "san_jose_urban_villages_2011",
+      "literature_role": "core_economics",
+      "review_depth": "abstract_only",
+      "reviewed_version": "Published abstract and highlights; full article inaccessible in this review.",
+      "reviewed_url": "https://www.sciencedirect.com/science/article/abs/pii/S0166046221000089",
+      "geography": "San Jose, California",
+      "policy": "2011 urban village planning initiative.",
+      "design": "Difference-in-differences across parcel, period and identification specifications, per published abstract.",
+      "sample": "Parcel permits, transactions, assessed values and large projects; detailed N not extracted.",
+      "summary": "Reported effects were generally indistinguishable from zero. Authors identify implementation and market obstacles.",
+      "limitations": [
+        "Abstract-only screening, not table-level extraction.",
+        "Planning designation did not necessarily produce actual zoning changes.",
+        "Do not equate this initiative with fully implemented by-right transit upzoning."
+      ],
+      "estimates": [
+        {
+          "effect_id": "san_jose_2021_null",
+          "outcome": "development_permits_and_projects",
+          "value": null,
+          "unit": "not_extracted",
+          "denominator": "Not extracted",
+          "window": "Before and after 2011 initiative",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Abstract reports generally insignificant estimates; numerical coefficients and intervals unavailable."
+          },
+          "source_locator": "Published abstract and highlights only",
+          "parameter_role": "eligible_exposure",
+          "selected_for_model": false,
+          "calibration_status": "blocked_incomplete_text_review",
+          "source_url": "https://www.sciencedirect.com/science/article/abs/pii/S0166046221000089"
+        }
+      ],
+      "publication_date_recorded": "2021",
+      "publication": {
+        "title": "The effects of an “urban village” planning and zoning strategy in San Jose, California",
+        "authors": [
+          "C.J. Gabbe",
+          "Michael Kevane",
+          "William A. Sundstrom"
+        ],
+        "venue": "Regional Science and Urban Economics",
+        "publication_type": "journal_article",
+        "doi": "10.1016/j.regsciurbeco.2021.103648",
+        "doi_url": "https://doi.org/10.1016/j.regsciurbeco.2021.103648",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2021-05",
+        "metadata_api_url": "https://api.crossref.org/works/10.1016%2Fj.regsciurbeco.2021.103648",
+        "metadata_accessed_at": "2026-10-25T11:47:46.854646+00:00",
+        "status": "published"
+      },
+      "scenario_relevance": [
+        "transit_density"
+      ],
+      "reading_copy": null,
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "brisbane_2022",
+      "evidence_family": "brisbane_activity_centres_1996_2016",
+      "literature_role": "adjacent_planning",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Published article, online 2022, issue 2023.",
+      "geography": "Brisbane, Australia",
+      "policy": "Repeated upzonings of nineteen densification areas.",
+      "design": "Longitudinal site-level stock, zoned-capacity and price regressions.",
+      "sample": "25775 sites, 1996–2016.",
+      "summary": "Large increases in zoned capacity coexisted with limited utilization. Capacity and actual supply are distinct.",
+      "limitations": [
+        "No clean untreated counterfactual for the reform package.",
+        "Positive price-supply association does not establish that new supply raises prices.",
+        "Capacity utilization is not a causal take-up coefficient."
+      ],
+      "estimates": [
+        {
+          "effect_id": "brisbane_2022_capacity_use",
+          "outcome": "zoned_capacity_utilized",
+          "value": 2,
+          "unit": "percent",
+          "denominator": "Available zoned dwelling capacity",
+          "window": "Any five-year period in 1996–2016",
+          "follow_up_years": 5,
+          "evidence_type": "descriptive",
+          "uncertainty": {
+            "status": "Descriptive rate; not a causal confidence interval."
+          },
+          "source_locator": "Abstract; capacity and development results",
+          "parameter_role": "redevelopment_take_up",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://www.prosper.org.au/wp-content/uploads/2025/05/We_Zoned_For_Density_And_Got_Higher_House_Prices_Supply_And_Price_Effects_Years.pdf"
+        }
+      ],
+      "publication_date_recorded": "2022-09-26",
+      "publication": {
+        "title": "We Zoned for Density and Got Higher House Prices: Supply and Price Effects of Upzoning over 20 Years",
+        "authors": [
+          "Cameron Murray",
+          "Mark Limb"
+        ],
+        "venue": "Urban Policy and Research",
+        "publication_type": "journal_article",
+        "doi": "10.1080/08111146.2022.2124966",
+        "doi_url": "https://doi.org/10.1080/08111146.2022.2124966",
+        "crossref_online_date": "2022-09-26",
+        "crossref_issue_date": "2023-04-03",
+        "metadata_api_url": "https://api.crossref.org/works/10.1080%2F08111146.2022.2124966",
+        "metadata_accessed_at": "2026-10-25T11:47:47.206306+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://www.prosper.org.au/wp-content/uploads/2025/05/We_Zoned_For_Density_And_Got_Higher_House_Prices_Supply_And_Price_Effects_Years.pdf",
+      "scenario_relevance": [
+        "transit_density"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/brisbane_2022.pdf",
+        "sha256": "d9e1f2c2b1b554c4ead1e9723baeb1eecdfcc84f2552644d9e23de0a3699b145",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "kuhlmann_2021",
+      "evidence_family": "minneapolis_2040_announcement",
+      "literature_role": "adjacent_planning",
+      "review_depth": "abstract_only",
+      "reviewed_version": "Published abstract and author information; full article access unsuccessful.",
+      "reviewed_url": "https://www.tandfonline.com/doi/abs/10.1080/01944363.2020.1852101",
+      "geography": "Minneapolis, Minnesota",
+      "policy": "2018 approval of plan allowing up to three units in single-family zones.",
+      "design": "Affected home-price comparisons with similar properties in surrounding cities, per abstract.",
+      "sample": "Single-family sales; detailed sample and table estimates not extracted.",
+      "summary": "Early home-price capitalization is relevant to redevelopment incentives, not proof of rent increases or housing delivery.",
+      "limitations": [
+        "Abstract-only; detailed causal assumptions unverified here.",
+        "Plan approval differs from implementation.",
+        "No housing-stock estimate extracted."
+      ],
+      "estimates": [
+        {
+          "effect_id": "kuhlmann_2021_price",
+          "outcome": "single_family_sale_price",
+          "value": null,
+          "range": [
+            3,
+            5
+          ],
+          "range_type": "reported_estimate_range_not_confidence_interval",
+          "unit": "percent",
+          "denominator": "Similar unaffected properties in surrounding cities",
+          "window": "Early period around 2018 plan approval",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Headline range; standard errors and exact specification not extracted."
+          },
+          "source_locator": "Published abstract only",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "blocked_incomplete_text_review",
+          "source_url": "https://www.tandfonline.com/doi/abs/10.1080/01944363.2020.1852101"
+        }
+      ],
+      "publication_date_recorded": "2021-02-16",
+      "publication": {
+        "title": "Upzoning and Single-Family Housing Prices: A (Very) Early Analysis of the Minneapolis 2040 Plan",
+        "authors": [
+          "Daniel Kuhlmann"
+        ],
+        "venue": "Journal of the American Planning Association",
+        "publication_type": "journal_article",
+        "doi": "10.1080/01944363.2020.1852101",
+        "doi_url": "https://doi.org/10.1080/01944363.2020.1852101",
+        "crossref_online_date": "2021-02-16",
+        "crossref_issue_date": "2021-07-03",
+        "metadata_api_url": "https://api.crossref.org/works/10.1080%2F01944363.2020.1852101",
+        "metadata_accessed_at": "2026-10-25T11:47:51.093903+00:00",
+        "status": "published"
+      },
+      "scenario_relevance": [
+        "missing_middle"
+      ],
+      "reading_copy": null,
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "buffalo_parking_2021",
+      "evidence_family": "buffalo_green_code_2017",
+      "literature_role": "adjacent_planning",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Published open-access full text via ResearchGate; CC BY-NC-ND 4.0.",
+      "reviewed_url": "https://www.researchgate.net/publication/350040036_Minus_Minimums_Development_Response_to_the_Removal_of_Minimum_Parking_Requirements_in_Buffalo_NY",
+      "geography": "Buffalo, New York",
+      "policy": "Citywide parking minimum repeal within 2017 Green Code.",
+      "design": "Compare approved project parking with requirements under the old code; no untreated causal control.",
+      "sample": "36 major developments, April 2017–April 2019.",
+      "summary": "Developers often supplied less parking, especially for mixed-use projects; single-use projects often exceeded prior minimums.",
+      "limitations": [
+        "Old minimums are a regulatory benchmark, not observed no-reform parking.",
+        "Bundled code and selected approved developments.",
+        "No causal housing-production effect."
+      ],
+      "estimates": [
+        {
+          "effect_id": "buffalo_2021_mixed_use",
+          "outcome": "mixed_use_parking_spaces",
+          "value": -53,
+          "unit": "percent",
+          "denominator": "Parking required by former code for studied mixed-use projects",
+          "window": "First two years",
+          "follow_up_years": 2,
+          "evidence_type": "descriptive",
+          "uncertainty": {
+            "status": "Descriptive aggregate comparison; no causal standard error."
+          },
+          "source_locator": "Published abstract; development and parking characteristics table",
+          "parameter_role": "parking_after_reform",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://www.researchgate.net/publication/350040036_Minus_Minimums_Development_Response_to_the_Removal_of_Minimum_Parking_Requirements_in_Buffalo_NY"
+        },
+        {
+          "effect_id": "buffalo_2021_below_old_minimum",
+          "outcome": "projects_below_previous_parking_minimum",
+          "value": 47,
+          "unit": "percent_of_projects",
+          "denominator": "36 major developments",
+          "window": "April 2017–April 2019",
+          "follow_up_years": 2,
+          "evidence_type": "descriptive",
+          "uncertainty": {
+            "status": "Sample proportion, not identified housing effect."
+          },
+          "source_locator": "Abstract and results",
+          "parameter_role": "parking_after_reform",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://www.researchgate.net/publication/350040036_Minus_Minimums_Development_Response_to_the_Removal_of_Minimum_Parking_Requirements_in_Buffalo_NY"
+        }
+      ],
+      "publication_date_recorded": "2021-03-12",
+      "publication": {
+        "title": "Minus Minimums: Development Response to the Removal of Minimum Parking Requirements in Buffalo (NY)",
+        "authors": [
+          "Daniel Baldwin Hess",
+          "Jeffrey Rehler"
+        ],
+        "venue": "Journal of the American Planning Association",
+        "publication_type": "journal_article",
+        "doi": "10.1080/01944363.2020.1864225",
+        "doi_url": "https://doi.org/10.1080/01944363.2020.1864225",
+        "crossref_online_date": "2021-03-12",
+        "crossref_issue_date": "2021-07-03",
+        "metadata_api_url": "https://api.crossref.org/works/10.1080%2F01944363.2020.1864225",
+        "metadata_accessed_at": "2026-10-25T11:45:52.694919+00:00",
+        "status": "published"
+      },
+      "scenario_relevance": [
+        "parking"
+      ],
+      "reading_copy": null,
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "seattle_parking_2020",
+      "evidence_family": "seattle_parking_2012",
+      "literature_role": "adjacent_planning",
+      "review_depth": "partial_text",
+      "reviewed_version": "Published abstract/highlights and authors' adapted Transfers article; original methods and tables not accessed.",
+      "reviewed_url": "https://transfersmagazine.org/magazine-article/issue-6/how-developers-respond-to-parking-reform/",
+      "geography": "Seattle, Washington",
+      "policy": "2012 reductions and exemptions in central and transit neighborhoods.",
+      "design": "Project-level modeling of parking supply and comparison with prior requirements; detailed identification not independently audited.",
+      "sample": "868 developments, 2012–2017; parking savings calculated across approximately 26300 units.",
+      "summary": "Parking mandates strongly predict supplied parking. Reported avoided parking and costs support a feasibility mechanism.",
+      "limitations": [
+        "Original tables not reviewed; headline cost calculation is not a causal housing estimate.",
+        "Parking supplied voluntarily remains positive.",
+        "Aggregate savings do not measure marginal cost for Pennsylvania projects."
+      ],
+      "estimates": [
+        {
+          "effect_id": "seattle_2020_spaces",
+          "outcome": "parking_spaces_avoided",
+          "value": 18000,
+          "unit": "spaces_approximately",
+          "denominator": "Parking under previous requirements for studied development",
+          "window": "Post-2012 study sample",
+          "follow_up_years": null,
+          "evidence_type": "descriptive",
+          "uncertainty": {
+            "status": "Reported headline, not table-verified causal estimate."
+          },
+          "source_locator": "Published highlights and authors' Transfers adaptation",
+          "parameter_role": "parking_after_reform",
+          "selected_for_model": false,
+          "calibration_status": "blocked_incomplete_text_review",
+          "source_url": "https://transfersmagazine.org/magazine-article/issue-6/how-developers-respond-to-parking-reform/"
+        },
+        {
+          "effect_id": "seattle_2020_cost",
+          "outcome": "estimated_avoided_parking_cost",
+          "value": 537000000,
+          "unit": "USD_source_price_basis_not_extracted",
+          "denominator": "Estimated parking avoided in study sample",
+          "window": "Post-2012 study sample",
+          "follow_up_years": null,
+          "evidence_type": "descriptive",
+          "uncertainty": {
+            "status": "Cost calculation; price year and uncertainty not extracted."
+          },
+          "source_locator": "Published highlights",
+          "parameter_role": "parking_feasibility_response",
+          "selected_for_model": false,
+          "calibration_status": "blocked_incomplete_text_review",
+          "source_url": "https://transfersmagazine.org/magazine-article/issue-6/how-developers-respond-to-parking-reform/"
+        },
+        {
+          "effect_id": "seattle_2020_voluntary_parking",
+          "outcome": "parking_provided_without_minimum",
+          "value": 0.49,
+          "unit": "spaces_per_housing_unit_building_average",
+          "denominator": "Studied developments in areas requiring no parking; not a unit-weighted statewide mean",
+          "window": "2012–2017 developments",
+          "follow_up_years": null,
+          "evidence_type": "descriptive",
+          "uncertainty": {
+            "status": "Reported group mean, not causal. Source adaptation reports 0.91 in reduced-requirement areas, which are not comparable randomized groups."
+          },
+          "source_locator": "Authors' Transfers adaptation, Quantifying Effects of Parking Requirements, Table 1 discussion",
+          "parameter_role": "parking_after_reform",
+          "selected_for_model": false,
+          "calibration_status": "blocked_incomplete_text_review",
+          "source_url": "https://transfersmagazine.org/magazine-article/issue-6/how-developers-respond-to-parking-reform/"
+        }
+      ],
+      "publication_date_recorded": "2020",
+      "publication": {
+        "title": "Parking policy: The effects of residential minimum parking requirements in Seattle",
+        "authors": [
+          "C.J. Gabbe",
+          "Gregory Pierce",
+          "Gordon Clowers"
+        ],
+        "venue": "Land Use Policy",
+        "publication_type": "journal_article",
+        "doi": "10.1016/j.landusepol.2019.104053",
+        "doi_url": "https://doi.org/10.1016/j.landusepol.2019.104053",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2020-02",
+        "metadata_api_url": "https://api.crossref.org/works/10.1016%2Fj.landusepol.2019.104053",
+        "metadata_accessed_at": "2026-10-25T11:45:53.113105+00:00",
+        "status": "published"
+      },
+      "scenario_relevance": [
+        "parking"
+      ],
+      "reading_copy": null,
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "parking_nine_cities_2025",
+      "evidence_family": "nine_city_parking_reforms",
+      "literature_role": "adjacent_planning",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Author-uploaded full manuscript; published online 2025, issue 2026.",
+      "reviewed_url": "https://www.researchgate.net/publication/392779754_Parking_the_Minimum_Parking_Requirement_Evidence_from_Nine_US_Cities",
+      "geography": "Nine US cities, including Buffalo, Hartford, Cincinnati, Champaign, Honolulu and Somerville",
+      "policy": "Citywide, central-district and transit-area parking repeals.",
+      "design": "District/TOD difference-in-differences; citywide cases use before-after designs without suitable control cities.",
+      "sample": "New multifamily developments across nine cities; city-specific reform periods.",
+      "summary": "Parking response varies with demand and prior rules. Targeted repeals have clearer effects in some cities; citywide declines often began earlier.",
+      "limitations": [
+        "Citywide and district estimates have different causal credibility.",
+        "Table coefficients count spaces per development, not spaces per dwelling.",
+        "Concurrent Somerville reforms affect controls as well."
+      ],
+      "estimates": [
+        {
+          "effect_id": "nine_cities_2025_champaign",
+          "outcome": "parking_spaces_per_development",
+          "value": -68.7,
+          "unit": "spaces",
+          "denominator": "Targeted district versus control; city-specific DiD",
+          "window": "City-specific pre/post reform sample",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Reported t statistic",
+            "t_statistic": -2.86
+          },
+          "source_locator": "Author manuscript Table 5, model 2, printed p. 20",
+          "parameter_role": "parking_after_reform",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://www.researchgate.net/publication/392779754_Parking_the_Minimum_Parking_Requirement_Evidence_from_Nine_US_Cities"
+        },
+        {
+          "effect_id": "nine_cities_2025_cincinnati",
+          "outcome": "parking_spaces_per_development",
+          "value": -83.1,
+          "unit": "spaces",
+          "denominator": "Targeted district versus control; city-specific DiD",
+          "window": "City-specific pre/post reform sample",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Reported t statistic",
+            "t_statistic": -2.14
+          },
+          "source_locator": "Table 5, model 2, printed p. 20",
+          "parameter_role": "parking_after_reform",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://www.researchgate.net/publication/392779754_Parking_the_Minimum_Parking_Requirement_Evidence_from_Nine_US_Cities"
+        },
+        {
+          "effect_id": "nine_cities_2025_honolulu",
+          "outcome": "parking_spaces_per_development",
+          "value": -46.4,
+          "unit": "spaces",
+          "denominator": "TOD versus control; city-specific DiD",
+          "window": "City-specific pre/post reform sample",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Reported t statistic",
+            "t_statistic": -2.24
+          },
+          "source_locator": "Table 6, model 2, printed p. 21",
+          "parameter_role": "parking_after_reform",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://www.researchgate.net/publication/392779754_Parking_the_Minimum_Parking_Requirement_Evidence_from_Nine_US_Cities"
+        },
+        {
+          "effect_id": "nine_cities_2025_nulls",
+          "outcome": "parking_spaces_per_development",
+          "value": null,
+          "unit": "spaces",
+          "denominator": "Grand Rapids, Washington DC and Somerville targeted comparisons",
+          "window": "City-specific study periods",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "No significant targeted effect in these comparisons; not evidence of zero everywhere."
+          },
+          "source_locator": "Tables 5–6 and Section 6",
+          "parameter_role": "parking_after_reform",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://www.researchgate.net/publication/392779754_Parking_the_Minimum_Parking_Requirement_Evidence_from_Nine_US_Cities"
+        }
+      ],
+      "publication_date_recorded": "2025-06-17",
+      "publication": {
+        "title": "Parking the Minimum Parking Requirement: Evidence from Nine U.S. Cities",
+        "authors": [
+          "Srirang Sohoni",
+          "Bumsoo Lee"
+        ],
+        "venue": "Journal of Planning Education and Research",
+        "publication_type": "journal_article",
+        "doi": "10.1177/0739456X251343047",
+        "doi_url": "https://doi.org/10.1177/0739456X251343047",
+        "crossref_online_date": "2025-06-17",
+        "crossref_issue_date": "2026-03",
+        "metadata_api_url": "https://api.crossref.org/works/10.1177%2F0739456X251343047",
+        "metadata_accessed_at": "2026-10-25T11:45:53.448239+00:00",
+        "status": "published"
+      },
+      "scenario_relevance": [
+        "parking"
+      ],
+      "reading_copy": null,
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "parking_preemption_2025",
+      "evidence_family": "california_ab2097_implementation",
+      "literature_role": "adjacent_planning",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Published Urban Affairs Review PDF available through web tool; issue 2026.",
+      "geography": "Six selected California cities",
+      "policy": "State preemption of parking mandates under AB 2097.",
+      "design": "Purposive comparative qualitative case study, 25 interviews and documentary evidence.",
+      "sample": "Six cities; not representative of all California jurisdictions.",
+      "summary": "Ambiguous law and local interests produce heterogeneous implementation. Formal eligibility need not mean effective removal of parking constraints.",
+      "limitations": [
+        "Explains mechanisms rather than estimating average treatment effects.",
+        "No numeric housing or parking-production effect.",
+        "Do not infer statewide compliance frequencies from purposive cases."
+      ],
+      "estimates": [],
+      "qualitative_parameter_role": "eligible_exposure",
+      "publication_date_recorded": "2025",
+      "publication": {
+        "title": "State Preemption in Theory and Practice: The Case of Parking Requirements",
+        "authors": [
+          "Amy Lee",
+          "Adam Millard-Ball",
+          "Michael Manville"
+        ],
+        "venue": "Urban Affairs Review",
+        "publication_type": "journal_article",
+        "doi": "10.1177/10780874251385240",
+        "doi_url": "https://doi.org/10.1177/10780874251385240",
+        "crossref_online_date": "2025-10-17",
+        "crossref_issue_date": "2026-07",
+        "metadata_api_url": "https://api.crossref.org/works/10.1177%2F10780874251385240",
+        "metadata_accessed_at": "2026-10-25T11:50:57.354157+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://journals.sagepub.com/doi/pdf/10.1177/10780874251385240?download=true",
+      "scenario_relevance": [
+        "parking"
+      ],
+      "reading_copy": null,
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "baum_snow_han_2024",
+      "evidence_family": "us_neighborhood_demand_shocks_2000_2010",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "September 5, 2023 accepted author manuscript, checked against 2024 published abstract.",
+      "geography": "US urban census tracts",
+      "policy": "Supply response to price changes, not a zoning-reform treatment.",
+      "design": "Instrument prices with labor-demand shocks at commuting destinations; heterogeneous supply estimation and prediction.",
+      "sample": "Estimation covers roughly half of urban tracts; predictions for 50410 tracts in 306 metro regions.",
+      "summary": "Supply responsiveness differs within cities. New construction, avoided teardowns and renovations all contribute.",
+      "limitations": [
+        "Demand-shock elasticity is not an effect of relaxing density limits.",
+        "Ten-year estimation period, not five-year forecast.",
+        "Predicted nationwide means differ from pooled estimation-sample coefficients."
+      ],
+      "estimates": [
+        {
+          "effect_id": "baum_han_2024_unit_elasticity",
+          "outcome": "housing_units_price_elasticity",
+          "value": 0.29,
+          "unit": "elasticity",
+          "denominator": "Predicted nationwide urban tract mean",
+          "window": "2000–2010 estimation",
+          "follow_up_years": 10,
+          "evidence_type": "iv_supply_response",
+          "uncertainty": {
+            "status": "Predicted mean; tract interquartile range 0.14–0.44 is heterogeneity, not a confidence interval."
+          },
+          "source_locator": "Author manuscript introduction, printed p. 2; published abstract rounds to 0.3",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://drive.google.com/uc?export=download&id=1L4iUwSdUjqy1VMsvalJ6SgAWeYDkVwU2"
+        },
+        {
+          "effect_id": "baum_han_2024_floor_elasticity",
+          "outcome": "floor_space_price_elasticity",
+          "value": 0.51,
+          "unit": "elasticity",
+          "denominator": "Predicted nationwide urban tract mean",
+          "window": "2000–2010 estimation",
+          "follow_up_years": 10,
+          "evidence_type": "iv_supply_response",
+          "uncertainty": {
+            "status": "Predicted mean; no aggregate confidence interval extracted."
+          },
+          "source_locator": "Author manuscript printed p. 2; published abstract rounds to 0.5",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://drive.google.com/uc?export=download&id=1L4iUwSdUjqy1VMsvalJ6SgAWeYDkVwU2"
+        }
+      ],
+      "publication_date_recorded": "2024-04-22",
+      "publication": {
+        "title": "The Microgeography of Housing Supply",
+        "authors": [
+          "Nathaniel Baum-Snow",
+          "Lu Han"
+        ],
+        "venue": "Journal of Political Economy",
+        "publication_type": "journal_article",
+        "doi": "10.1086/728110",
+        "doi_url": "https://doi.org/10.1086/728110",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2024-06-01",
+        "metadata_api_url": "https://api.crossref.org/works/10.1086%2F728110",
+        "metadata_accessed_at": "2026-10-25T11:46:52.548224+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://drive.google.com/uc?export=download&id=1L4iUwSdUjqy1VMsvalJ6SgAWeYDkVwU2",
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/baum_snow_han_2024.pdf",
+        "sha256": "d63c5228d2041c8bc30df06957a54128f7ee0a8651c635d6ec6113d37683980e",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "gyourko_krimmel_2021",
+      "evidence_family": "us_vacant_land_zoning_tax",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "July 2021 NBER working version of published JUE article.",
+      "geography": "24 large US metropolitan areas, including Philadelphia",
+      "policy": "Restrictive single-family residential land-use environments.",
+      "design": "Compare extensive and intensive land values to infer a regulatory price wedge.",
+      "sample": "Vacant land purchased for single-family development, 2013–2018.",
+      "summary": "Estimated zoning-related land-price wedges vary considerably across markets and correlate with regulatory stringency.",
+      "limitations": [
+        "Price decomposition depends on assumptions, not a reform experiment.",
+        "Philadelphia metro is not Pennsylvania statewide.",
+        "A dollar zoning wedge is not a dwelling-supply coefficient."
+      ],
+      "estimates": [
+        {
+          "effect_id": "gyourko_2021_philadelphia_wedge",
+          "outcome": "median_inferred_zoning_tax",
+          "value": 76672,
+          "unit": "USD_per_quarter_acre_source_dollars",
+          "denominator": "Philadelphia metropolitan vacant-land sample, 73 observations",
+          "window": "2013–2018 transactions",
+          "follow_up_years": null,
+          "evidence_type": "association",
+          "uncertainty": {
+            "status": "Median inferred wedge; no matching standard error or inflation adjustment extracted."
+          },
+          "source_locator": "Working-paper Table 1 continued, printed p. 44 (PDF p. 46)",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://www.nber.org/system/files/working_papers/w28993/w28993.pdf"
+        }
+      ],
+      "publication_date_recorded": "2021",
+      "publication": {
+        "title": "The impact of local residential land use restrictions on land values across and within single family housing markets",
+        "authors": [
+          "Joe Gyourko",
+          "Jacob Krimmel"
+        ],
+        "venue": "Journal of Urban Economics",
+        "publication_type": "journal_article",
+        "doi": "10.1016/j.jue.2021.103374",
+        "doi_url": "https://doi.org/10.1016/j.jue.2021.103374",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2021-11",
+        "metadata_api_url": "https://api.crossref.org/works/10.1016%2Fj.jue.2021.103374",
+        "metadata_accessed_at": "2026-10-25T11:48:03.977531+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://www.nber.org/system/files/working_papers/w28993/w28993.pdf",
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/gyourko_krimmel_2021.pdf",
+        "sha256": "0d4f1c764f035c485e82e4a94f78ce6381e2ffb71676a45bbaeedefdd39af8bd",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "asquith_2023",
+      "evidence_family": "us_large_apartment_completions",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "December 2019 working paper, Supply Shock Versus Demand Shock; published 2023 under a changed title.",
+      "geography": "Low-income neighborhoods in large US cities",
+      "policy": "Completion of large market-rate apartment buildings, not zoning changes.",
+      "design": "Near-far, near-near and triple-difference completion event studies.",
+      "sample": "New buildings linked to rental listings and migration data.",
+      "summary": "New apartment completions lower nearby asking rents in the reviewed version; local amenity demand does not dominate the supply response.",
+      "limitations": [
+        "Endogenous construction timing and site selection remain concerns.",
+        "Working-version coefficients require reconciliation with final tables.",
+        "A building-completion effect is not a reform-to-housing effect."
+      ],
+      "estimates": [
+        {
+          "effect_id": "asquith_2019_near_far",
+          "outcome": "nearby_listing_rent",
+          "value": -0.049,
+          "unit": "log_points",
+          "denominator": "Within 250 meters versus farther comparison listings",
+          "window": "Completion and up to three subsequent years",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Reported in working version",
+            "standard_error": 0.021,
+            "p_value": 0.023
+          },
+          "source_locator": "2019 manuscript Table 4 column 1; Section 3.1, printed pp. 15–16",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_final_version_and_transfer_review",
+          "source_url": "https://www.econstor.eu/bitstream/10419/228419/1/1686437021.pdf"
+        },
+        {
+          "effect_id": "asquith_2019_triple_difference",
+          "outcome": "nearby_listing_rent",
+          "value": -0.071,
+          "unit": "log_points",
+          "denominator": "Triple-difference comparison around completed buildings",
+          "window": "Postcompletion sample",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Reported in working version",
+            "standard_error": 0.033,
+            "p_value": 0.037
+          },
+          "source_locator": "2019 manuscript Table 4 column 3; Section 3.1",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_final_version_and_transfer_review",
+          "source_url": "https://www.econstor.eu/bitstream/10419/228419/1/1686437021.pdf"
+        }
+      ],
+      "publication_date_recorded": "2023-03-03",
+      "publication": {
+        "title": "Local Effects of Large New Apartment Buildings in Low-Income Areas",
+        "authors": [
+          "Brian J. Asquith",
+          "Evan Mast",
+          "Davin Reed"
+        ],
+        "venue": "The Review of Economics and Statistics",
+        "publication_type": "journal_article",
+        "doi": "10.1162/rest_a_01055",
+        "doi_url": "https://doi.org/10.1162/rest_a_01055",
+        "crossref_online_date": "2023-03-03",
+        "crossref_issue_date": "2023-03-03",
+        "metadata_api_url": "https://api.crossref.org/works/10.1162%2Frest_a_01055",
+        "metadata_accessed_at": "2026-10-25T11:45:53.904609+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://www.econstor.eu/bitstream/10419/228419/1/1686437021.pdf",
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/asquith_2023.pdf",
+        "sha256": "d4668e5b81b961e9169785b2c80001a3d5db744bd37998ffa3ff943d8724539d",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "li_2022",
+      "evidence_family": "nyc_highrise_completions",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Fannie Mae-hosted author working paper; published issue 2022.",
+      "geography": "New York City",
+      "policy": "Completion of residential high-rises.",
+      "design": "Property fixed effects and approved-but-not-yet-completed comparisons, exploiting completion timing.",
+      "sample": "Preferred working-paper rent specification: 126113 observations, 13512 properties.",
+      "summary": "Additional nearby high-rise units reduce existing-property rents on average. Low-end rental effects are less precise.",
+      "limitations": [
+        "Completion timing must be conditionally exogenous.",
+        "Property-level rents do not identify all tenant-level outcomes.",
+        "Local high-rise elasticity is not statewide reform take-up."
+      ],
+      "estimates": [
+        {
+          "effect_id": "li_2022_rent_elasticity",
+          "outcome": "existing_property_rent_response_to_nearby_stock",
+          "value": -0.0991,
+          "unit": "log_rent_per_proportional_stock_increase",
+          "denominator": "New units divided by existing housing within 500 feet",
+          "window": "Postcompletion years in working-paper panel",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Reported in working version",
+            "standard_error": 0.021,
+            "clustering": "property"
+          },
+          "source_locator": "Working-paper Table 2 column 5, printed p. 16 (PDF p. 17)",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_final_version_and_transfer_review",
+          "source_url": "https://www.fanniemae.com/media/35821/display"
+        }
+      ],
+      "publication_date_recorded": "2021-09-02",
+      "publication": {
+        "title": "Do new housing units in your backyard raise your rents?",
+        "authors": [
+          "Xiaodi Li"
+        ],
+        "venue": "Journal of Economic Geography",
+        "publication_type": "journal_article",
+        "doi": "10.1093/jeg/lbab034",
+        "doi_url": "https://doi.org/10.1093/jeg/lbab034",
+        "crossref_online_date": "2021-09-02",
+        "crossref_issue_date": "2022-11-24",
+        "metadata_api_url": "https://api.crossref.org/works/10.1093%2Fjeg%2Flbab034",
+        "metadata_accessed_at": "2026-10-25T11:46:15.326664+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://www.fanniemae.com/media/35821/display",
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/li_2022.pdf",
+        "sha256": "d65308af66ed2283a394e1a1ec05dbccd7df215c38961be0bb5caee87c84afcf",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "mast_2023",
+      "evidence_family": "us_moving_chains",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "2019 working paper; final published abstract checked for baseline 70-unit interpretation, issue 2023.",
+      "geography": "Large US cities",
+      "policy": "New market-rate multifamily housing and migration chains.",
+      "design": "Address-history tracing over six rounds with a simulation of counterfactual chain termination.",
+      "sample": "Published abstract describes approximately 52000 new-building residents.",
+      "summary": "New housing connects to lower-income submarkets through moves, with most simulated effects within five years.",
+      "limitations": [
+        "Simulated equivalent units are demand released, not additional physical housing.",
+        "Ranges are model-assumption sensitivity, not confidence intervals.",
+        "Working-version ranges require final-table verification."
+      ],
+      "estimates": [
+        {
+          "effect_id": "mast_2019_below_median",
+          "outcome": "equivalent_units_released_in_below_median_income_tracts",
+          "value": 70,
+          "range": [
+            45,
+            70
+          ],
+          "range_type": "simulation_assumption_sensitivity",
+          "unit": "equivalent_units_per_100_new_market_rate_units",
+          "denominator": "100 new market-rate housing units",
+          "window": "Almost all simulated effect within five years",
+          "follow_up_years": 5,
+          "evidence_type": "structural_counterfactual",
+          "uncertainty": {
+            "status": "Sensitivity to chain-termination assumptions, not sampling interval."
+          },
+          "source_locator": "2019 manuscript introduction and simulation section; published abstract",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://www.econstor.eu/bitstream/10419/202905/1/1670700992.pdf"
+        }
+      ],
+      "publication_date_recorded": "2023-01",
+      "publication": {
+        "title": "JUE Insight: The effect of new market-rate housing construction on the low-income housing market",
+        "authors": [
+          "Evan Mast"
+        ],
+        "venue": "Journal of Urban Economics",
+        "publication_type": "journal_article",
+        "doi": "10.1016/j.jue.2021.103383",
+        "doi_url": "https://doi.org/10.1016/j.jue.2021.103383",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2023-01",
+        "metadata_api_url": "https://api.crossref.org/works/10.1016%2Fj.jue.2021.103383",
+        "metadata_accessed_at": "2026-10-25T11:46:16.975586+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://www.econstor.eu/bitstream/10419/202905/1/1670700992.pdf",
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/mast_2023.pdf",
+        "sha256": "27e944feccc7faee0cbafc0e78b346c9ca82f648a2fcfae52310d3792dc8bf99",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "bratu_2023",
+      "evidence_family": "helsinki_moving_chains",
+      "literature_role": "core_economics",
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "2021 VATT working paper; final publisher abstract checked, issue 2023.",
+      "geography": "Helsinki metropolitan area, Finland",
+      "policy": "New centrally located market-rate housing.",
+      "design": "Population-register tracing of vacancy chains, not a randomized or reform DiD design.",
+      "sample": "Geocoded population-wide registers; adjacent-year moves.",
+      "summary": "Moving chains rapidly reach lower-income households and locations.",
+      "limitations": [
+        "Observed chains do not establish the no-construction counterfactual.",
+        "Vacancies created by moves are not net new physical dwellings.",
+        "Neighborhood-income rank and household income are distinct."
+      ],
+      "estimates": [
+        {
+          "effect_id": "bratu_2021_bottom_half",
+          "outcome": "vacancies_reached_in_bottom_half_income_zip_codes",
+          "value": 60,
+          "unit": "units_per_100_new_units_approximately",
+          "denominator": "100 new centrally located market-rate dwellings",
+          "window": "Adjacent-year moving chains",
+          "follow_up_years": null,
+          "evidence_type": "descriptive",
+          "uncertainty": {
+            "status": "Descriptive chain reach, not a causal stock estimate or confidence interval."
+          },
+          "source_locator": "Working-paper Section 4.3 and Table A1; printed p. 14",
+          "parameter_role": "market_response_context",
+          "selected_for_model": false,
+          "calibration_status": "supporting_context_only",
+          "source_url": "https://www.doria.fi/bitstream/handle/10024/181666/vatt-working-papers-146-city-wide-effects-of-new-housing-supply--evidence-from-moving-chains.pdf"
+        }
+      ],
+      "publication_date_recorded": "2023-01",
+      "publication": {
+        "title": "JUE Insight: City-wide effects of new housing supply: Evidence from moving chains",
+        "authors": [
+          "Cristina Bratu",
+          "Oskari Harjunen",
+          "Tuukka Saarimaa"
+        ],
+        "venue": "Journal of Urban Economics",
+        "publication_type": "journal_article",
+        "doi": "10.1016/j.jue.2022.103528",
+        "doi_url": "https://doi.org/10.1016/j.jue.2022.103528",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2023-01",
+        "metadata_api_url": "https://api.crossref.org/works/10.1016%2Fj.jue.2022.103528",
+        "metadata_accessed_at": "2026-10-25T11:46:33.228832+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://www.doria.fi/bitstream/handle/10024/181666/vatt-working-papers-146-city-wide-effects-of-new-housing-supply--evidence-from-moving-chains.pdf",
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/bratu_2023.pdf",
+        "sha256": "f88fe27864b5b0c16e7155927d3a087c87dfd60bd415c20a8e31d7eb2d825eba",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "glaeser_gyourko_2018",
+      "evidence_family": "housing_supply_review_2018",
+      "literature_role": "core_economics_review",
+      "review_depth": "review_sections",
+      "reviewed_version": "January 2017 author draft of 2018 JEP article; publication metadata verified.",
+      "geography": "United States",
+      "policy": "Housing supply constraints, durability and spatial allocation.",
+      "design": "Economic synthesis, descriptive facts and conceptual framework.",
+      "sample": "Multiple cited datasets and studies, not a single treatment sample.",
+      "summary": "Geography, regulation and durability create heterogeneous supply responses. Weak-demand places can have prices below replacement cost.",
+      "limitations": [
+        "No new reform-specific causal coefficient extracted.",
+        "Review findings should not be counted independently of underlying studies."
+      ],
+      "estimates": [],
+      "qualitative_parameter_role": "market_response_context",
+      "publication_date_recorded": "2018",
+      "publication": {
+        "title": "The Economic Implications of Housing Supply",
+        "authors": [
+          "Edward Glaeser",
+          "Joseph Gyourko"
+        ],
+        "venue": "Journal of Economic Perspectives",
+        "publication_type": "journal_article",
+        "doi": "10.1257/jep.32.1.3",
+        "doi_url": "https://doi.org/10.1257/jep.32.1.3",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2018-02-01",
+        "metadata_api_url": "https://api.crossref.org/works/10.1257%2Fjep.32.1.3",
+        "metadata_accessed_at": "2026-10-25T11:47:51.515797+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://realestate.wharton.upenn.edu/wp-content/uploads/2017/03/802.pdf",
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/glaeser_gyourko_2018.pdf",
+        "sha256": "028f99818f6f2cfa0c30ea689efd2aafc18cf1d01ffe306880fc32209c33ff08",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "baum_snow_duranton_2025",
+      "evidence_family": "housing_supply_handbook_2025",
+      "literature_role": "core_economics_review",
+      "review_depth": "review_sections",
+      "reviewed_version": "Published Handbook of Regional and Urban Economics chapter, pp. 353 onward.",
+      "geography": "United States and international evidence",
+      "policy": "Housing supply, development constraints and affordability.",
+      "design": "Review of supply models and empirical identification, especially Sections 5.1–5.5 and 7.",
+      "sample": "Multiple reviewed empirical studies.",
+      "summary": "Dynamic development, neighborhood heterogeneity, regulation and migration all matter for interpreting supply-policy estimates.",
+      "limitations": [
+        "Synthesis does not provide a separate experiment.",
+        "Parameter validity depends on model, outcome and time horizon."
+      ],
+      "estimates": [],
+      "qualitative_parameter_role": "market_response_context",
+      "publication_date_recorded": "2025",
+      "publication": {
+        "title": "Housing supply and housing affordability",
+        "authors": [
+          ""
+        ],
+        "venue": "Handbook of Regional and Urban Economics",
+        "publication_type": "book_chapter",
+        "doi": "10.1016/bs.hesreg.2025.05.003",
+        "doi_url": "https://doi.org/10.1016/bs.hesreg.2025.05.003",
+        "crossref_online_date": null,
+        "crossref_issue_date": "2025",
+        "metadata_api_url": "https://api.crossref.org/works/10.1016%2Fbs.hesreg.2025.05.003",
+        "metadata_accessed_at": "2026-10-25T12:01:16.209348+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://realestate.wharton.upenn.edu/wp-content/uploads/2025/12/BaumSnow_Duranton_bc_2025-003.pdf",
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/baum_snow_duranton_2025.pdf",
+        "sha256": "116fe654434e1da1dd9e2e66b9f6e60280f3311527949221268d737b57b34953",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "freemark_review_2023",
+      "evidence_family": "zoning_change_review_2023",
+      "literature_role": "adjacent_planning_review",
+      "review_depth": "review_sections",
+      "reviewed_version": "Urban Institute-hosted pre-proof version of published review.",
+      "geography": "International zoning-change studies",
+      "policy": "Upzonings and downzonings.",
+      "design": "Structured literature synthesis distinguishing supply, property values and demographics.",
+      "sample": "Peer-reviewed empirical English-language research identified by spring 2023.",
+      "summary": "Local upzoning outcomes vary with demand, policy intensity and timing; regional evidence is more limited. Downzoning restricts development.",
+      "limitations": [
+        "No pooled treatment effect.",
+        "Primary papers, not review-table summaries, should supply parameter numbers.",
+        "Project-excluded Stacy paper is not extracted even where cited by a review."
+      ],
+      "estimates": [],
+      "qualitative_parameter_role": "delivery_lag",
+      "publication_date_recorded": "2023-04-04",
+      "publication": {
+        "title": "Zoning Change: Upzonings, Downzonings, and Their Impacts on Residential Construction, Housing Costs, and Neighborhood Demographics",
+        "authors": [
+          "Yonah Freemark"
+        ],
+        "venue": "Journal of Planning Literature",
+        "publication_type": "journal_article",
+        "doi": "10.1177/08854122231166961",
+        "doi_url": "https://doi.org/10.1177/08854122231166961",
+        "crossref_online_date": "2023-04-04",
+        "crossref_issue_date": "2023-11",
+        "metadata_api_url": "https://api.crossref.org/works/10.1177%2F08854122231166961",
+        "metadata_accessed_at": "2026-10-25T11:50:44.890507+00:00",
+        "status": "published"
+      },
+      "reviewed_url": "https://www.urban.org/sites/default/files/2023-04/Zoning%20Change%20pre%20print%20version.pdf",
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/freemark_review_2023.pdf",
+        "sha256": "1794bb9b5d1250e28d0497d820593d099028e01e3ddfcbe8d4f545d319ee9422",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "been_review_2024",
+      "evidence_family": "supply_skepticism_review_2024",
+      "literature_role": "adjacent_housing_policy_review",
+      "review_depth": "partial_text",
+      "reviewed_version": "Indexed published abstract and introductory/review passages; full download unavailable, issue 2025.",
+      "reviewed_url": "https://www.tandfonline.com/doi/full/10.1080/10511482.2024.2418044",
+      "geography": "United States and related international evidence",
+      "policy": "New supply, rents, displacement and moving chains.",
+      "design": "Review of recent empirical evidence.",
+      "sample": "Multiple studies; not an independent causal sample.",
+      "summary": "The review finds that additional supply generally moderates regional rents, with local effects and migration chains varying by context.",
+      "limitations": [
+        "Partial-text review only; no new numerical estimate extracted.",
+        "Housing-production mechanisms and affordability mechanisms remain separate.",
+        "Very-low-income affordability needs are not resolved by market-rate supply alone."
+      ],
+      "estimates": [],
+      "qualitative_parameter_role": "market_response_context",
+      "publication_date_recorded": "2024-11-11",
+      "publication": {
+        "title": "Supply Skepticism Revisited",
+        "authors": [
+          "Vicki Been",
+          "Ingrid Gould Ellen",
+          "Katherine O’Regan"
+        ],
+        "venue": "Housing Policy Debate",
+        "publication_type": "journal_article",
+        "doi": "10.1080/10511482.2024.2418044",
+        "doi_url": "https://doi.org/10.1080/10511482.2024.2418044",
+        "crossref_online_date": "2024-11-11",
+        "crossref_issue_date": "2025-01-02",
+        "metadata_api_url": "https://api.crossref.org/works/10.1080%2F10511482.2024.2418044",
+        "metadata_accessed_at": "2026-10-25T11:53:08.287934+00:00",
+        "status": "published"
+      },
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": null,
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "urban_nyc_philadelphia_2026",
+      "evidence_family": "nyc_neighborhood_and_philadelphia_reforms",
+      "literature_role": "supplementary_research_report",
+      "publication": {
+        "title": "How Big Upzonings Affect Housing Supply: An Examination of Recent Regulatory Reforms on Construction and Permitting in New York City and Philadelphia",
+        "authors": [
+          "Yipeng Su",
+          "Will Curran-Groome",
+          "Yonah Freemark"
+        ],
+        "venue": "Urban Institute",
+        "publication_type": "research_report",
+        "doi": null
+      },
+      "review_depth": "methods_results_limitations",
+      "reviewed_version": "Published Urban Institute report, not a peer-reviewed journal article.",
+      "geography": "New York City and Philadelphia, Pennsylvania",
+      "policy": "Seven NYC neighborhood upzonings and Philadelphia's 2012 code rewrite with later remapping.",
+      "design": "Matched parcel comparisons in NYC; controlled block-face permitting comparisons in Philadelphia.",
+      "sample": "NYC parcel panel 2010–2023; Philadelphia permits 2006–2023.",
+      "summary": "Housing gains depend on reform scale and market conditions. Philadelphia's larger response appeared years later and interacted with tax incentives.",
+      "limitations": [
+        "Separate cities and outcome definitions.",
+        "Staggered remapping and tax-abatement timing complicate interpretation.",
+        "Report retained for local relevance, separately from published journal core."
+      ],
+      "estimates": [
+        {
+          "effect_id": "urban_2026_nyc_units",
+          "outcome": "additional_housing_units_on_upzoned_parcels",
+          "value": 4000,
+          "unit": "housing_units_more_than",
+          "denominator": "Seven neighborhood upzonings relative to matched parcels",
+          "window": "Within four years",
+          "follow_up_years": 4,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Rounded aggregate lower-bound headline; figure-level intervals not extracted."
+          },
+          "source_locator": "Executive findings, printed p. 1; NYC results and Appendix B",
+          "parameter_role": "regional_additionality",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://www.urban.org/sites/default/files/2026-04/How%20Big%20Upzonings%20Affect%20Housing%20Supply.pdf"
+        },
+        {
+          "effect_id": "urban_2026_philadelphia_permits",
+          "outcome": "additional_housing_unit_permit_applications",
+          "value": 4000,
+          "unit": "units_per_year_at_peak_approximately",
+          "denominator": "Citywide extrapolation from upzoned versus non-upzoned block faces",
+          "window": "Peak response, especially 2019–2021, after 2012 reform",
+          "follow_up_years": null,
+          "evidence_type": "quasi_experimental",
+          "uncertainty": {
+            "status": "Maximum annual response, not average annual effect; confidence endpoints not extracted."
+          },
+          "source_locator": "Executive findings, printed pp. 1–2; Philadelphia results and Appendix B",
+          "parameter_role": "delivery_lag",
+          "selected_for_model": false,
+          "calibration_status": "candidate_requires_transfer_review",
+          "source_url": "https://www.urban.org/sites/default/files/2026-04/How%20Big%20Upzonings%20Affect%20Housing%20Supply.pdf"
+        }
+      ],
+      "publication_date_recorded": "2026-04-15",
+      "reviewed_url": "https://www.urban.org/sites/default/files/2026-04/How%20Big%20Upzonings%20Affect%20Housing%20Supply.pdf",
+      "scenario_relevance": [
+        "cross_cutting"
+      ],
+      "reading_copy": {
+        "path": "data/literature/reading_copies/urban_nyc_philadelphia_2026.pdf",
+        "sha256": "44e250b96b50e3bb0b97e055420b184ccd361a9c1e049a230f690e7bcbf1f1a4",
+        "git_status": "ignored_local_research_copy"
+      },
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    },
+    {
+      "study_id": "gray_millsap_2020",
+      "evidence_family": "houston_lot_size_1998",
+      "literature_role": "adjacent_planning",
+      "review_depth": "abstract_only",
+      "reviewed_version": "Published abstract via Crossref; full article and Mercatus copy inaccessible in this review.",
+      "reviewed_url": "https://doi.org/10.1177/0739456X20935156",
+      "geography": "Houston, Texas",
+      "policy": "1998 subdivision reform allowing lots smaller than 5,000 square feet inside Loop 610; extended citywide in 2013.",
+      "design": "Descriptive analysis of parcel development before and after reform, per published abstract.",
+      "sample": "Houston residential parcels; detailed N not extracted.",
+      "summary": "After large-lot requirements were relaxed, new development concentrated in middle-income, less dense, underbuilt neighborhoods.",
+      "limitations": [
+        "Abstract-only screening, not table-level extraction.",
+        "Descriptive design; no counterfactual housing estimate extracted.",
+        "Houston has no conventional zoning, so the transfer of lot-size effects to zoned states is uncertain."
+      ],
+      "estimates": [
+        {
+          "effect_id": "gray_millsap_2020_development",
+          "outcome": "small_lot_residential_development",
+          "value": null,
+          "unit": "not_extracted",
+          "denominator": "Not extracted",
+          "window": "Before and after 1998 reform",
+          "follow_up_years": null,
+          "evidence_type": "descriptive",
+          "uncertainty": {
+            "status": "Abstract reports the location of post-reform development; no numerical estimate extracted."
+          },
+          "source_locator": "Published abstract only",
+          "parameter_role": "eligible_exposure",
+          "selected_for_model": false,
+          "calibration_status": "blocked_incomplete_text_review",
+          "source_url": "https://doi.org/10.1177/0739456X20935156"
+        }
+      ],
+      "publication_date_recorded": "2020-07-15",
+      "publication": {
+        "title": "Subdividing the Unzoned City: An Analysis of the Causes and Effects of Houston's 1998 Subdivision Reform",
+        "authors": [
+          "M. Nolan Gray",
+          "Adam A. Millsap"
+        ],
+        "venue": "Journal of Planning Education and Research",
+        "publication_type": "journal_article",
+        "doi": "10.1177/0739456X20935156",
+        "doi_url": "https://doi.org/10.1177/0739456X20935156",
+        "crossref_online_date": "2020-07-15",
+        "crossref_issue_date": null,
+        "metadata_api_url": "https://api.crossref.org/works/10.1177%2F0739456X20935156",
+        "metadata_accessed_at": "2026-11-07T12:34:11+00:00",
+        "status": "published"
+      },
+      "scenario_relevance": [
+        "missing_middle"
+      ],
+      "reading_copy": null,
+      "transferability": "Candidate evidence only. Match Pennsylvania exposure, bindingness, market demand, policy intensity, baseline and delivery horizon. Study-specific barriers are recorded in limitations."
+    }
+  ],
+  "screening_decisions": [
+    {
+      "title": "Land-Use Reforms and Housing Costs",
+      "decision": "excluded",
+      "reason": "Project specification explicitly excludes Tina's paper; no estimate extracted."
+    },
+    {
+      "title": "Parking requirements and housing development, Hagersten model example",
+      "source_url": "https://doi.org/10.1016/j.tranpol.2016.05.005",
+      "decision": "excluded_from_ten_year_core",
+      "reason": "2016 publication predates October 25, 2016. Existing project reference is modeled rather than causal."
+    },
+    {
+      "title": "Lower Hutt reform evaluation",
+      "source_url": "https://www.auckland.ac.nz/assets/business/about/our-research/documents/WP-018.pdf",
+      "decision": "working_paper_watchlist",
+      "reason": "Existing inventory working-paper citation; journal publication not established in this search. No new numerical extraction."
+    },
+    {
+      "title": "Upzoning and Neighborhood Change: Evidence from Los Angeles",
+      "source_url": "https://doi.org/10.2139/ssrn.5010930",
+      "decision": "working_paper_watchlist",
+      "reason": "Tanrisever working paper, publication not established; TOC bundles density, parking and affordability conditions."
+    },
+    {
+      "title": "Effects of Transit-Oriented Incentive Programs: Evidence from Los Angeles",
+      "source_url": "https://www.jchs.harvard.edu/research-areas/working-papers/effects-transit-oriented-incentive-programs-evidence-los-angeles",
+      "decision": "working_paper_watchlist",
+      "reason": "Kestelman working paper; retain reported supply-null issue for future reconciliation, not a journal calibration input."
+    },
+    {
+      "title": "The Effect of Upzoning on Single-Family Building Permits: An Intermediate Term Analysis of the Minneapolis 2040 Plan",
+      "source_url": "https://repository.upenn.edu/bitstreams/14a1946d-aaae-49f0-a632-214d631d8b5e/download",
+      "decision": "excluded_from_journal_core",
+      "reason": "Undergraduate research, not verified as a published peer-reviewed economics article."
+    },
+    {
+      "title": "Regulation and Housing Supply",
+      "decision": "excluded_from_ten_year_core",
+      "reason": "Gyourko and Molloy 2015 review is outside date window; used only as a bibliographic lead in recent reviews."
+    }
+  ],
+  "open_calibration_decisions": [
+    "Obtain final article tables for working-version extractions before numerical calibration.",
+    "Resolve full-text access for San Jose and Minneapolis; Seattle parking original tables remain unread.",
+    "No complete Pennsylvania exposure, unit-yield, demolition, delivery-lag or take-up parameters are supplied by this literature alone.",
+    "No numerical averaging or low/central/high parameter selection was performed.",
+    "Independent extraction review and replication-code audits remain pending."
+  ]
+}

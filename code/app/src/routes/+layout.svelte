@@ -4,6 +4,7 @@
   import '../style.css';
   let { children } = $props();
   let palette = $state('purple');
+  let palette_ready = $state(false);
   function apply_palette(value: string) {
     palette = value;
     document.documentElement.dataset.palette = value;
@@ -16,6 +17,7 @@
         apply_palette(saved);
       }
     } catch { /* Keep the default when storage is unavailable. */ }
+    palette_ready = true;
   });
 </script>
 
@@ -26,18 +28,19 @@
     STATE HOUSING <span class="brand_light">SUPPLY</span>
   </a>
   <nav aria-label="Main navigation">
-    <a href={`${base}/`}>The housing story</a>
-    <a href={`${base}/dashboard/`}>Dashboard</a>
+    <a href={`${base}/`}>The story</a>
+    <a href={`${base}/dashboard/`}>Your state</a>
     <a href={`${base}/methods/`}>Methods</a>
-    <a href={`${base}/evidence/`}>Evidence & data</a>
+    <a href={`${base}/evidence/`}>Evidence</a>
   </nav>
 </header>
 <details class="palette_preview">
   <summary>Try colors</summary>
   <div role="group" aria-label="Preview color combinations">
-    {#each [['purple', 'Purple + baby blue'], ['teal', 'Navy + teal'],
+    {#each [['purple', 'Purple + pink + baby blue'], ['teal', 'Navy + teal'],
       ['plum', 'Plum + sage']] as [value, label]}
       <button aria-pressed={palette === value}
+        disabled={!palette_ready}
         onclick={() => apply_palette(value)}>{label}</button>
     {/each}
   </div>

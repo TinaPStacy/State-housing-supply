@@ -1,0 +1,2 @@
+"source_url","retrieved_utc","csv_md5","rights"
+"https://api.census.gov/data/2021/acs/acs1?get=NAME,B25004_001E,B25004_002E,B25004_003E,B25004_004E,B25004_005E,B25004_006E,B25004_007E,B25004_008E&for=state:*","2026-10-07 10:21:11 UTC","477a9dd4e0fc00c976273ff3b99d979d","Public US Census federal government data"

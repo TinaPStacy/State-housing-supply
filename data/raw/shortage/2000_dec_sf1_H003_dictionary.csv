@@ -1,0 +1,4 @@
+"variable","label","source_url"
+"H003001","Total","https://api.census.gov/data/2000/dec/sf1/groups/H003.json"
+"H003002","Total!!Occupied","https://api.census.gov/data/2000/dec/sf1/groups/H003.json"
+"H003003","Total!!Vacant","https://api.census.gov/data/2000/dec/sf1/groups/H003.json"

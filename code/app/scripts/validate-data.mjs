@@ -1,4 +1,8 @@
+import { validate_shortages } from './validate-shortages.mjs';
 import { validate_reference } from './validate-reference.mjs';
+import { validate_peers } from './validate-peers.mjs';
+import { validate_exploratory } from './validate-exploratory.mjs';
+import { validate_satellite } from './validate-satellite.mjs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
@@ -103,8 +107,19 @@ if (process.argv[1] && resolve(process.argv[1]) ===
     'release'].map(name => [name, csvParse(readFileSync(
       new URL(`${name}.csv`, directory), 'utf8'))]));
   const errors = validate_tables(tables, process.argv.includes('--release'));
+  errors.push(...validate_exploratory(...['sandbox_baseline',
+    'sandbox_responses', 'housing_pressure'].map(name => csvParse(readFileSync(
+      new URL(`${name}.csv`, directory), 'utf8'))), tables.history));
+  errors.push(...validate_peers(csvParse(readFileSync(
+    new URL('peer_states.csv', directory), 'utf8')), tables.history));
   errors.push(...validate_reference(csvParse(readFileSync(
     new URL('population_reference.csv', directory), 'utf8')), tables.history));
+  errors.push(...validate_shortages(csvParse(readFileSync(
+    new URL('state_shortages.csv', directory), 'utf8'))));
+  errors.push(...validate_satellite(...['satellite_sites', 'satellite_story']
+    .map(name => csvParse(readFileSync(new URL(`${name}.csv`, directory),
+      'utf8'))), readdirSync(new URL('../static/images/satellite/',
+    import.meta.url))));
   for (const file of readdirSync(directory)) {
     if (/fixture|secret|restricted|\.env/i.test(file)) {
       errors.push(`Disallowed publication file: ${file}`);

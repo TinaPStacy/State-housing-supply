@@ -1,0 +1,31 @@
+search_date,search_pass,query,purpose
+2026-10-25,project_inventory,data/evidence_inventory.csv; data/effect_extraction.csv; output/project_specification.md; output/submission_plan.md,Define scenarios and seed citations
+2026-10-25,upzoning,housing supply upzoning Auckland published economics Economic Policy 2023 2024 Greenaway McGrevy Phillips,Find published reform evaluations
+2026-10-25,parking,parking minimum reform housing construction published economics journal Auckland Seattle,Identify parking mechanisms and housing outcomes
+2026-10-25,transit,zoning reform housing supply transit density published economics papers Freemark 2019,Include null transit findings
+2026-10-25,auckland,Greenaway McGrevy Phillips 2023 impact upzoning housing construction Auckland pdf 21808,Locate primary full text
+2026-10-25,sao_paulo,Anagol Ferreira Rexer 2026 zoning reform Sao Paulo 1.6 housing pdf,Verify final publication and versions
+2026-10-25,zurich,Buechler Lutz 2024 2025 upzoning housing construction Zurich published pdf,Locate final full text
+2026-10-25,recent_coverage,housing supply regulation published economics 2024 2025 2026 upzoning parking minimums journal,Check newer publications
+2026-10-25,economics,site.aeaweb.org housing supply zoning reform 2017 2026 regulation construction,Find economics journal evidence
+2026-10-25,elasticities,The Microgeography of Housing Supply pdf Baum Snow,Find supply elasticity and accounting evidence
+2026-10-25,zoning_interactions,Under the (Neighbor)Hood pdf Kulka Sood,Check multifamily and transit parameter mechanisms
+2026-10-25,portland,Exploring the Impacts of Zoning and Upzoning Dong pdf,Read matched parcel uptake and timing evidence
+2026-10-25,chicago,Upzoning Chicago Freemark pdf 2020 2019,Read transit reform null and capitalization results
+2026-10-25,buffalo,Minus Minimums pdf Hess Rehler,Read parking provision evidence
+2026-10-25,parking_multi_city,Parking the Minimum Parking Requirement Sohoni pdf,Check heterogeneous and null parking results
+2026-10-25,seattle_parking,Gabbe parking 2020 Seattle minimum requirements,Check original and author adaptation
+2026-10-25,seattle_lowrise,Low-rise multifamily Seattle authors 2025,Read direct missing-middle case study
+2026-10-25,construction_externalities,Supply Shock versus Demand Shock Asquith Mast Reed pdf author,Separate construction effects from reform effects
+2026-10-25,nyc_rents,Do new housing units in your backyard raise your rents pdf,Read local rent elasticity evidence
+2026-10-25,moving_chains,City-wide effects of new housing supply pdf,Read chain accounting and avoid double counting
+2026-10-25,moving_chains,The effect of new market-rate housing construction Mast 2023 pdf,Read simulation assumptions and horizons
+2026-10-25,null_evidence,San Jose urban villages Gabbe 2021 housing supply,Retain policy implementation and null evidence
+2026-10-25,contrasting_evidence,We zoned for density Limb Murray,Distinguish capacity utilization and causal effects
+2026-10-25,capitalization,Kuhlmann 2021 Upzoning Minneapolis,Separate home-price capitalization from supply
+2026-10-25,supply_review,Housing Supply and Housing Affordability Baum Snow Duranton 2025 handbook,Backward citation and conceptual checks
+2026-10-25,reform_review,Zoning change Freemark 2023 10.1177,Check review coverage against primary papers
+2026-10-25,recent_coverage,State Preemption in Theory and Practice pdf,Check state parking implementation evidence
+2026-10-25,recent_coverage,missing middle housing Journal 2026 causal,Check current direct-scope research
+2026-10-25,recent_coverage,accessory dwelling economics 2025 causal journal,Check adjacent small-unit evidence
+2026-10-25,review_update,Supply Skepticism Revisited pdf Been Ellen Regan,Check recent affordability synthesis

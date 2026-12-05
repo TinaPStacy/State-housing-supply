@@ -4,8 +4,19 @@
 
 Pennsylvania pilot with a national selector. Model housing stock relative
 to no additional reform for missing middle, transit-oriented density, and
-parking minimum removal. Three and five years are the primary horizons.
-Do not add policy effects together. Ten years requires justified extrapolation.
+parking minimum removal. Five years is the required comparison horizon.
+Do not add policy effects together. Freeze ten-year extensions for submission.
+
+October 25 revision: see submission_plan.md and the saved Official Rules
+and Participant Handbook in the repository root. A transparent accounting
+model with justified sensitivity ranges is an acceptable approach. Original
+causal estimation and parcel-level mapping are not required by the challenge.
+
+Missing middle must represent 2-6 units, up to three stories, on parcels
+currently restricted to single-family use. The handbook permits nonbinding
+setback and lot-coverage assumptions. Transit density requires a justified
+major-stop definition, proximity threshold, and explicit density change.
+Parking reform must specify developer-provided parking without mandates.
 
 ## Revised user journey
 
@@ -45,6 +56,8 @@ outputs until local exposure and transportable effects are validated.
 
 ## Release
 
-Development remains private and local. Original causal estimates, geography
-mapping, uncertainty calibration, final deck and demo video remain required
-before submission. User authorization is required before public publication.
+Development remains local pending release review. Justified exposure inputs,
+baseline treatment of existing policies, sensitivity analysis, reproducible
+operation, and final submission materials remain required work. Original
+causal estimates and statistical confidence intervals are optional.
+User authorization is required before public publication.
