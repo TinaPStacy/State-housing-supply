@@ -1087,3 +1087,11 @@ build and four-route check passed under /State-housing-supply/, with no
 local failed responses or browser errors. Public visibility and Pages
 activation require owner sign-in; they have not yet been changed.
 
+### 2026-12-05: Uploaded the tested preview setup
+
+Pushed commit 059feb0 to origin/main without replacing remote history.
+The commit includes the palette fixes, methods and credits, shortage research
+functions and the manual Pages workflow. The focused base-R headship checks
+also passed, with locale startup warnings. Owner sign-in remains necessary
+for public visibility and Pages activation. No hosted site is live yet.
+
