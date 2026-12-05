@@ -9,7 +9,8 @@ test('palette updates reform fills and survives reload', async ({ page }) => {
   await expect(page.getByRole('button', { name: 'Navy + teal', exact: true }))
     .toHaveAttribute('aria-pressed', 'true');
   await expect.poll(color).toBe('rgb(39, 76, 119)');
-  await expect(page.locator('.palette_status')).toContainText('Navy + teal');
+  await expect(page.locator('.palette_status').first())
+    .toContainText('Navy + teal');
   await expect(page.locator('.brand_icon'))
     .toHaveCSS('color', 'rgb(23, 56, 88)');
   await expect(page.locator('#reference_chart path[stroke="var(--reform-transit)"]')

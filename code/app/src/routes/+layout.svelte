@@ -4,6 +4,8 @@
   import '../style.css';
   let { children } = $props();
   let palette = $state('purple');
+  let background = $state('cream');
+  let font = $state('friendly');
   let palette_ready = $state(false);
   const palettes = [
     { value: 'purple', label: 'Purple + pink + baby blue',
@@ -13,6 +15,35 @@
     { value: 'plum', label: 'Plum + sage',
       colors: ['#8c4f75', '#b9cfb2', '#f4b8d0'] }
   ];
+  const backgrounds = [
+    { value: 'cream', label: 'Warm white', color: '#fffdf8' },
+    { value: 'white', label: 'White', color: '#ffffff' },
+    { value: 'lavender', label: 'Soft lavender', color: '#f3eef9' },
+    { value: 'pink', label: 'Light pink', color: '#fff0f4' },
+    { value: 'blue', label: 'Baby blue', color: '#edf6fc' }
+  ];
+  const fonts = [
+    { value: 'friendly', label: 'Current style',
+      family: "'Trebuchet MS', 'Segoe UI', sans-serif" },
+    { value: 'simple', label: 'Simple sans serif',
+      family: "Arial, Helvetica, sans-serif" },
+    { value: 'georgia', label: 'Georgia',
+      family: "Georgia, 'Times New Roman', serif" },
+    { value: 'comic', label: 'Comic Sans',
+      family: "'Comic Sans MS', 'Comic Sans', cursive" }
+  ];
+  function apply_font(value: string) {
+    font = value;
+    document.documentElement.dataset.font = value;
+    try { localStorage.setItem('housing_font', value); } catch { /* Optional. */ }
+  }
+  function apply_background(value: string) {
+    background = value;
+    document.documentElement.dataset.background = value;
+    try {
+      localStorage.setItem('housing_background', value);
+    } catch { /* Optional. */ }
+  }
   function apply_palette(value: string) {
     palette = value;
     document.documentElement.dataset.palette = value;
@@ -23,6 +54,14 @@
       const saved = localStorage.getItem('housing_palette');
       if (saved && ['purple', 'teal', 'plum'].includes(saved)) {
         apply_palette(saved);
+      }
+      const saved_background = localStorage.getItem('housing_background');
+      if (backgrounds.some(option => option.value === saved_background)) {
+        apply_background(saved_background!);
+      }
+      const saved_font = localStorage.getItem('housing_font');
+      if (fonts.some(option => option.value === saved_font)) {
+        apply_font(saved_font!);
       }
     } catch { /* Keep the default when storage is unavailable. */ }
     palette_ready = true;
@@ -43,7 +82,8 @@
   </nav>
 </header>
 <details class="palette_preview">
-  <summary>Try colors</summary>
+  <summary>Try colors and fonts</summary>
+  <p class="palette_label">Graph and accent colors</p>
   <div role="group" aria-label="Preview color combinations">
     {#each palettes as option}
       <button aria-pressed={palette === option.value}
@@ -61,6 +101,35 @@
   <p class="palette_status" role="status">
     {palettes.find(option => option.value === palette)?.label} selected.
     Applies to graphs, illustrations, and page accents.
+  </p>
+  <p class="palette_label">Page background</p>
+  <div role="group" aria-label="Preview page backgrounds">
+    {#each backgrounds as option}
+      <button aria-pressed={background === option.value}
+        disabled={!palette_ready}
+        onclick={() => apply_background(option.value)}>
+        <span class="palette_chips background_chip" aria-hidden="true">
+          <span style:background={option.color}></span>
+        </span>
+        {option.label}
+      </button>
+    {/each}
+  </div>
+  <p class="palette_status" role="status">
+    {backgrounds.find(option => option.value === background)?.label}
+    background selected.
+  </p>
+  <p class="palette_label">Font</p>
+  <div role="group" aria-label="Preview fonts">
+    {#each fonts as option}
+      <button aria-pressed={font === option.value}
+        style:font-family={option.family} disabled={!palette_ready}
+        onclick={() => apply_font(option.value)}>{option.label}</button>
+    {/each}
+  </div>
+  <p class="palette_status" role="status">
+    {fonts.find(option => option.value === font)?.label} selected.
+    Font availability depends on your device.
   </p>
 </details>
 {@render children()}

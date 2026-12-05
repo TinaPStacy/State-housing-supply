@@ -1,4 +1,4 @@
-:root { font-family: 'Segoe UI', Arial, sans-serif; color: #303750;
+:root { font-family: var(--body-font); color: #303750;
   background: var(--page-bg); font-synthesis: none; }
 * { box-sizing: border-box; }
 body { margin: 0; }
@@ -12,7 +12,7 @@ button:disabled, select:disabled { cursor: default; opacity: .65; }
 .skip { position: absolute; top: -60px; background: white; padding: 12px; }
 .skip:focus { top: 0; z-index: 10; }
 .site_header { display: flex; justify-content: space-between;
-  align-items: center; padding: 22px 4%; background: #fff;
+  align-items: center; padding: 22px 4%; background: var(--page-bg);
   border-bottom: 1px solid #ded9eb; gap: 20px; }
 .brand { text-decoration: none; font-size: 15px; font-weight: 750;
   letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
@@ -359,9 +359,11 @@ details a { margin-right: 18px; }
   .map_picker { order: 3; flex-basis: 100%; }
 }
 
-/* Local design options share a warm-white canvas. */
+/* Background and chart palettes can be selected independently. */
 :root {
   --page-bg: #fffdf8;
+  --body-font: 'Segoe UI', Arial, sans-serif;
+  --heading-font: 'Trebuchet MS', 'Avenir Next', 'Segoe UI', sans-serif;
   --accent: #8751c5;
   --reform-missing-middle: #9470c4;
   --reform-transit: #f4b8d0;
@@ -394,6 +396,22 @@ details a { margin-right: 18px; }
   --secondary-soft: #f0f5ec;
   --secondary-dark: #526f46;
 }
+:root[data-background='white'] { --page-bg: #ffffff; }
+:root[data-background='lavender'] { --page-bg: #f3eef9; }
+:root[data-background='pink'] { --page-bg: #fff0f4; }
+:root[data-background='blue'] { --page-bg: #edf6fc; }
+:root[data-font='simple'] {
+  --body-font: Arial, Helvetica, sans-serif;
+  --heading-font: Arial, Helvetica, sans-serif;
+}
+:root[data-font='georgia'] {
+  --body-font: Georgia, 'Times New Roman', serif;
+  --heading-font: Georgia, 'Times New Roman', serif;
+}
+:root[data-font='comic'] {
+  --body-font: 'Comic Sans MS', 'Comic Sans', cursive;
+  --heading-font: 'Comic Sans MS', 'Comic Sans', cursive;
+}
 .palette_preview { margin: 12px 4% 0; text-align: right; }
 .palette_preview summary { cursor: pointer; font-size: 13px;
   color: var(--accent-dark); }
@@ -405,11 +423,14 @@ details a { margin-right: 18px; }
 .palette_chips span { width: 12px; height: 12px; border-radius: 50%;
   border: 1px solid #0002; }
 .palette_status { font-size: 12px; color: var(--accent-dark); }
+.palette_label { font-size: 13px; font-weight: 600; margin: 16px 0 0; }
+.background_chip span { width: 18px; height: 18px; vertical-align: middle;
+  border-color: #9292a5; }
 @media print { .palette_preview { display: none; } }
 
 /* Friendly headings, with restrained typography for analytical text. */
 h1, h2, h3, .brand {
-  font-family: 'Trebuchet MS', 'Avenir Next', 'Segoe UI', sans-serif;
+  font-family: var(--heading-font);
 }
 .scene_copy h1, .scene_copy h2, .closing_story h1 {
   font-weight: 700;
@@ -447,7 +468,7 @@ h1, h2, h3, .brand {
 }
 
 .housing_gap_visual { text-align: center; padding: 45px 20px; }
-.large_stat { display: block; font-family: 'Trebuchet MS', sans-serif;
+.large_stat { display: block; font-family: var(--heading-font);
   font-size: clamp(48px, 7vw, 88px); color: var(--accent-dark); }
 .housing_gap_visual p { font-size: 25px; }
 .simulation_graphic { min-width: 0; }

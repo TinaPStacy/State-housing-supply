@@ -1109,3 +1109,20 @@ state charts, saved palette selection and chart color passed, with no
 browser errors. The website continues to label provisional shortfalls and
 exploratory reform illustrations; the replacement 2000 estimate is pending.
 
+### 2026-12-05: Background and font previews
+
+Expanded the appearance menu with independent background choices (warm white,
+white, soft lavender, light pink and baby blue) and font choices (current
+style, Arial/Helvetica, Georgia and Comic Sans). Choices persist locally
+across visits and work with each graph palette. The header follows the page
+background. Fonts use system families with fallbacks and require no external
+font service; availability varies by device.
+
+Validation: Svelte check passed with zero errors or warnings, and the static
+build passed under the GitHub Pages subpath. Verified all four font choices
+in the browser and visually reviewed Comic Sans on light pink and the soft
+lavender background. Updated an existing palette-test locator to account for
+the additional selection-status messages.
+The production route and saved-palette browser check also passed after
+restarting the local production preview for the new build.
+
