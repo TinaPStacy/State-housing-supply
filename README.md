@@ -35,7 +35,7 @@ The local website shows Census housing history for all 50 states and DC,
 plus evidence for missing middle, transit density, and parking reforms.
 The scrolling introduction leads to state history, provisional historical
 shortfall benchmarks, reform evidence, and exploratory simulations.
-Repository visibility was previously documented as private, not reverified.
+Repository visibility was verified as public on December 5, 2026.
 
 A [literature review](data/literature/README.md) now contains 28 studies and
 41 evidence records for the Pennsylvania scenarios. The structured JSON
@@ -277,16 +277,18 @@ accounting depletion, scenario contracts, and browser navigation.
 
 Repository: https://github.com/TinaPStacy/State-housing-supply
 
-On December 5, 2026, repository visibility was verified as private. Tina
-authorized making it public and publishing a GitHub Pages research preview.
+On December 5, 2026, Tina made the repository public, verified through the
+connected GitHub account, and authorized a GitHub Pages research preview.
 Local and remote main both resolve to f6ee1223 before the website update.
 Command-line Git access now works, with push permission but no administration
-permission. Owner sign-in is required to change visibility and enable Pages.
+permission. Tina enabled Pages with GitHub Actions as the publishing source.
 
 Code uses MIT, permitted by the challenge rules checked October 4, 2026.
 Source datasets and dependencies retain their own terms. Public repository
 conversion and a research-preview deployment were authorized December 5.
 The preview retains provisional estimates and is not an empirical release.
+The hosted preview is live at
+https://tinapstacy.github.io/State-housing-supply/.
 
 ### GitHub Pages preview
 
@@ -297,7 +299,7 @@ publish on every push. It uses GitHub's
 In repository Settings, Pages, select GitHub Actions as the source. Run
 "Website preview on GitHub Pages" from Actions when ready to publish.
 The expected default address is
-https://tinapstacy.github.io/State-housing-supply/ (not yet published).
+https://tinapstacy.github.io/State-housing-supply/.
 
 To reproduce the hosted build in PowerShell from `code/app`:
 
@@ -1094,4 +1096,16 @@ The commit includes the palette fixes, methods and credits, shortage research
 functions and the manual Pages workflow. The focused base-R headship checks
 also passed, with locale startup warnings. Owner sign-in remains necessary
 for public visibility and Pages activation. No hosted site is live yet.
+
+### 2026-12-05: Published and checked GitHub Pages
+
+Tina made the repository public and enabled GitHub Actions for Pages.
+Dispatched the manual workflow on commit 00702d7. Both build and deployment
+passed in [run 47534422252](https://github.com/TinaPStacy/State-housing-supply/actions/runs/47534422252).
+The [hosted research preview](https://tinapstacy.github.io/State-housing-supply/)
+is live. Ran the production browser check against the live URL in Edge:
+all four routes, internal navigation, local asset and data responses,
+state charts, saved palette selection and chart color passed, with no
+browser errors. The website continues to label provisional shortfalls and
+exploratory reform illustrations; the replacement 2000 estimate is pending.
 
