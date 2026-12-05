@@ -10,7 +10,7 @@ still use the historical benchmark and have not been replaced.
 ## Overview
 
 The website makes one argument in five steps: the US is short of homes;
-the shortage raises costs; proven reforms add homes (shown with research
+the shortage raises costs; selected reforms can allow more homes (illustrated with research
 results and aerial images of six neighborhoods, grouped by reform); those
 results can be scaled to each state; and combining reforms shows how much
 of a state's shortfall they could close. See
@@ -1155,3 +1155,57 @@ Validation: Svelte check passed with zero errors or warnings. In the local
 browser, verified Georgia and the computed colors for all three added
 backgrounds, then restored soft lavender for the user's preview.
 
+### 2026-12-05: Affordability story and website improvements
+
+The homepage and Research page now explain moving chains, citing Mast
+and Bratu, Harjunen, and Saarimaa. Research starts with this story and
+then explains why land-use reforms alone are insufficient. A new
+Affordability for all page covers public and assisted housing for
+households with extremely low incomes (including incomes below 30
+percent of AMI), construction and operating costs, insurance,
+property-management training, household financial stability, income
+inequality and inclusion, financing gaps, ADUs, and providers of
+different sizes. New prose uses person-centered language.
+
+The website uses plum and sage, cool stone, and Georgia by default.
+Prior preview color/background preferences are superseded once; future
+choices persist. All 50 states and DC have labeled hexagon buttons with
+keyboard selection. A static train icon replaces the transit line and
+dot. Before/after controls remain visible with the aerial images.
+Street photographs illustrate completed housing in Auckland, Seattle,
+and Buffalo. They do not identify a reform's causal effect. Seattle and
+Buffalo photos are outside the featured aerial neighborhoods, and
+Auckland's public housing project also reflects public investment.
+
+Data Availability: data/neighborhood_photos.csv records source URLs,
+credits, dates, captions and reuse links. Retrieved metadata and checksums
+are in data/raw/neighborhood_photos/metadata.csv. Source images are the
+Kāinga Ora Nash Street image (credited reproduction under agency terms),
+Joe Mabel's Seattle - Lakeview Blvd E - townhouses 01.jpg (CC BY-SA 3.0),
+and Andre Carrotflower's The Grid Apartments, Buffalo, New York -
+20201211.jpg (CC BY-SA 4.0). Access year is 2026. These reuse terms support
+the attributed copies here. LICENSE excludes these images from MIT.
+Public web copies are in code/app/static/images/neighborhoods/.
+
+Reproduction: Rscript code/build_neighborhood_photos.R retrieves Commons
+metadata through its API and the Auckland image from the agency media
+endpoint. This optional builder is outside targets. With a built preview
+running, pass its full URL to scripts/check-pages-preview.mjs and
+scripts/check-mobile-preview.mjs from code/app. Set BROWSER_CHANNEL to
+msedge to use installed Edge. The latter writes screenshots and
+output/previews/mobile-check.csv. Browser, R and app dependencies are
+otherwise unchanged. Raw photos add about 1 MB; public copies add about
+1 MB. Raw photos can be recreated and need not be committed.
+
+Research labels now distinguish observed effects, structural models,
+and illustrative photos. Simulation CSVs record start year, selected
+horizon and the input model version. These changes do not calibrate new
+policy effects or replace the existing shortage method.
+
+Validation: publication data validation, Svelte check (zero errors and
+warnings), all 14 app tests, and the Pages-subpath build passed.
+Production navigation, assets/data, appearance defaults and persistence,
+and all five routes passed. At 360- and 390-pixel widths, all five routes
+fit without page overflow; state selection, before/after switching and
+all three decoded photos passed. The Research page starts with the
+moving-chain heading. Physical iOS/Android testing remains open.

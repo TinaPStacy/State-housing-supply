@@ -3,8 +3,8 @@
   import { base } from '$app/paths';
   import '../style.css';
   let { children } = $props();
-  let palette = $state('purple');
-  let background = $state('lavender');
+  let palette = $state('plum');
+  let background = $state('stone');
   let font = $state('georgia');
   let palette_ready = $state(false);
   const palettes = [
@@ -46,21 +46,21 @@
     background = value;
     document.documentElement.dataset.background = value;
     try {
-      localStorage.setItem('housing_background', value);
+      localStorage.setItem('housing_background_v2', value);
     } catch { /* Optional. */ }
   }
   function apply_palette(value: string) {
     palette = value;
     document.documentElement.dataset.palette = value;
-    try { localStorage.setItem('housing_palette', value); } catch { /* Optional. */ }
+    try { localStorage.setItem('housing_palette_v2', value); } catch { /* Optional. */ }
   }
   onMount(() => {
     try {
-      const saved = localStorage.getItem('housing_palette');
+      const saved = localStorage.getItem('housing_palette_v2');
       if (saved && ['purple', 'teal', 'plum'].includes(saved)) {
         apply_palette(saved);
       }
-      const saved_background = localStorage.getItem('housing_background');
+      const saved_background = localStorage.getItem('housing_background_v2');
       if (backgrounds.some(option => option.value === saved_background)) {
         apply_background(saved_background!);
       }
@@ -84,6 +84,7 @@
     <a href={`${base}/dashboard/`}>Your state</a>
     <a href={`${base}/methods/`}>Methods</a>
     <a href={`${base}/evidence/`}>Research</a>
+    <a href={`${base}/affordability/`}>Affordability for all</a>
   </nav>
 </header>
 <details class="palette_preview">

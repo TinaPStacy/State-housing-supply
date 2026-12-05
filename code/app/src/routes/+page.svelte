@@ -4,6 +4,8 @@
   import { states } from '$lib/model';
   import Neighborhood from '$lib/Neighborhood.svelte';
   import SatelliteScroller from '$lib/SatelliteScroller.svelte';
+  import NeighborhoodPhotos from '$lib/NeighborhoodPhotos.svelte';
+  import MovingChains from '$lib/MovingChains.svelte';
   let { data } = $props();
   let national_pressure = $derived(data.housing_pressure.find((row: any) =>
     row.state_fips === '00')!);
@@ -46,7 +48,9 @@
         <a href="https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied">3.7 million</a>.</p>
       <p>State rules decide much of what can be built. Changing them is
         one of the most direct ways to get more homes.</p>
-      <a href="#housing_gap">See what works ↓</a>
+      <a href="#moving_chain_heading">Why would more homes help? ↓</a>
+      <p class="small"><a href={`${base}/affordability/`}>What else is
+        needed to make housing affordable to everyone?</a></p>
     </div>
   </section>
   <section id="housing_gap" class="story_scene">
@@ -64,13 +68,14 @@
         rent data</a>.</p>
     </div>
   </section>
+  <MovingChains />
   <section id="permission" class="lot_story"
-    aria-label="Three reforms that add homes">
+    aria-label="Three reforms that allow more homes">
     <div class="lot_visual"><Neighborhood {stage} /></div>
     <div class="lot_steps">
       <div data-stage="0" class="scene_copy">
-        <p class="eyebrow">03 · WHAT WORKS</p>
-        <h2>Three reforms that add homes.</h2>
+        <p class="eyebrow">03 · CHANGING WHAT CAN BE BUILT</p>
+        <h2>Three reforms that allow more homes.</h2>
         <p>Start with nine lots: eight houses and a parking lot near
           transit. Each reform below changes what can be built.</p>
       </div>
@@ -90,8 +95,9 @@
         <h2>Apartments near stations.</h2>
         <p>Allow apartment buildings near transit stops. Here, eight homes
           replace one.</p>
-        <p class="research_example">São Paulo, Brazil: <strong>1.6% more
-          housing citywide</strong> after rezoning transit corridors.
+        <p class="research_example">São Paulo, Brazil: a structural model
+          estimates <strong>1.6% more housing citywide</strong> from
+          rezoning. This is a modeled estimate, not an observed increase.
           <a href="https://doi.org/10.1257/pol.20230542">
             Anagol, Ferreira &amp; Rexer (2026)</a>.</p>
       </div>
@@ -100,7 +106,8 @@
         <h2>Homes instead of required parking.</h2>
         <p>Let builders decide how much parking to provide. Here, a parking
           lot becomes four homes.</p>
-        <p class="research_example">Los Angeles: dropping parking rules
+        <p class="research_example">Historical context, Los Angeles:
+          dropping parking rules
           helped turn old downtown buildings into <strong>thousands of
           homes</strong>.
           <a href="https://doi.org/10.1080/01944363.2013.785346">
@@ -109,12 +116,14 @@
     </div>
   </section>
   <section id="on_the_ground" class="satellite_section">
-    <p class="eyebrow">04 · PROOF ON THE GROUND</p>
+    <p class="eyebrow">04 · CHANGE ON THE GROUND</p>
     <h2>See the change from above.</h2>
     <p>Aerial photos of six neighborhoods, grouped by reform. Scroll to move
-      through the years, or jump to a reform or place.</p>
+      through the years, or jump to a reform or place. These views
+      illustrate development, rather than isolate a reform’s causal effect.</p>
     <SatelliteScroller sites={data.satellite_sites}
       story={data.satellite_story} />
+    <NeighborhoodPhotos photos={data.neighborhood_photos} />
   </section>
   <section class="story_scene">
     <div class="housing_gap_visual">
@@ -136,4 +145,18 @@
         stated assumptions. They are not forecasts.</p>
     </div>
   </section>
+  <section class="affordability_next">
+    <p class="eyebrow">06 · BEYOND SUPPLY</p>
+    <h2>How do we make housing affordable to all households?</h2>
+    <p>More homes are part of the answer. Public and assisted housing,
+      lower construction and operating costs, stronger household incomes,
+      and better financing matter too.</p>
+    <a class="primary" href={`${base}/affordability/`}>What else do we need? →</a>
+  </section>
 </main>
+<style>
+  .affordability_next { max-width: 850px; margin: 40px auto;
+    padding: 36px 0; }
+  .affordability_next h2 { font-size: clamp(28px, 3.5vw, 40px); }
+  .affordability_next p { margin-bottom: 28px; }
+</style>

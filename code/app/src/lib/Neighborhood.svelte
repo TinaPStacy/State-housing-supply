@@ -12,10 +12,20 @@
     aria-label={`${labels[stage]}: nine lots, separate illustrative example`}>
     <title>{labels[stage]}</title>
     <desc>Each reform starts from the same neighborhood. Only the outlined
-      site changes. Examples are not added together.</desc>
-    <path d="M12 28 H468" stroke="var(--secondary-dark)" stroke-width="5" />
-    <circle cx="390" cy="28" r="9" fill="var(--accent-dark)" />
-    <text x="235" y="17">Transit stop</text>
+      site changes. Examples are not added together. A train icon marks
+      the transit stop.</desc>
+    <g aria-hidden="true" transform="translate(18, 3)">
+      <rect x="3" y="1" width="28" height="29" rx="7"
+        fill="var(--accent-dark)" />
+      <rect x="7" y="6" width="20" height="11" rx="2"
+        fill="var(--secondary-soft)" />
+      <path d="M17 6 V17" stroke="var(--accent-dark)" stroke-width="2" />
+      <circle cx="10" cy="24" r="2" fill="var(--secondary-soft)" />
+      <circle cx="24" cy="24" r="2" fill="var(--secondary-soft)" />
+      <path d="M10 29 L5 36 M24 29 L29 36 M8 33 H26"
+        fill="none" stroke="var(--accent-dark)" stroke-width="2" />
+    </g>
+    <text x="62" y="27">Transit stop</text>
     {#each Array(9) as _, index}
       {@const selected = index === sites[stage]}
       {@const homes = selected ? after[stage] : index === 7 ? 0 : 1}

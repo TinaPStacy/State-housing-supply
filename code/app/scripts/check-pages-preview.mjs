@@ -16,9 +16,20 @@ try {
       errors.push(`${response.status()}: ${response.url()}`);
     }
   });
-  for (const path of ['', 'dashboard/?state=42', 'methods/', 'evidence/']) {
+  for (const path of ['', 'dashboard/?state=42', 'methods/', 'evidence/',
+      'affordability/']) {
     const response = await page.goto(new URL(path, preview_url).href);
     assert.equal(response.status(), 200, path);
+    if (!path) {
+      await page.locator('.palette_preview button').first()
+        .waitFor({ state: 'attached' });
+      assert.equal(await page.locator('html').getAttribute('data-palette'),
+        'plum');
+      assert.equal(await page.locator('html').getAttribute('data-background'),
+        'stone');
+      await page.getByRole('heading', {
+        name: 'Why would new housing make housing more affordable?' }).waitFor();
+    }
     await page.locator('.palette_preview summary').click();
     await page.getByRole('button', { name: 'Navy + teal', exact: true })
       .click();

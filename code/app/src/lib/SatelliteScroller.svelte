@@ -29,9 +29,21 @@
   let frames = $derived(steps.filter(step => step.kind === 'card'));
   let index = $state(0);
   let current = $derived(steps[Math.min(index, steps.length - 1)]);
+  let override_year = $state('');
+  let site_frames = $derived(frames.filter(frame =>
+    frame.site.site_id === current?.site.site_id)
+    .sort((first, second) => +first.year - +second.year));
+  let displayed = $derived(site_frames.find(frame =>
+    frame.year === override_year) ?? current);
+  let earliest = $derived(site_frames[0]);
+  let latest = $derived(site_frames.at(-1));
   let steps_element: HTMLElement | undefined = $state();
 
   const frame_key = (step: Step) => `${step.site.site_id}_${step.year}`;
+  // A new story step resumes the automatic image sequence.
+  $effect(() => {
+    if (index >= 0) override_year = '';
+  });
   function phase(step: Step) {
     const gap = +step.year - +step.site.reform_year;
     if (gap < 0) return 'Before the reform';
@@ -87,19 +99,35 @@
   </nav>
   <div class="satellite_layout">
     <figure class="satellite_visual">
+      {#if earliest && latest}
+        <div class="image_comparison" role="group"
+          aria-label={`Compare before and after views of ${current.site.place}`}>
+          <button type="button" aria-pressed={displayed.year === earliest.year}
+            onclick={() => override_year = earliest.year}>
+            Before ({earliest.year})</button>
+          <button type="button" aria-pressed={displayed.year === latest.year}
+            onclick={() => override_year = latest!.year}>
+            After ({latest.year})</button>
+        </div>
+        <p class="comparison_note">Earliest and latest available imagery.
+          {#if +earliest.year > +current.site.reform_year}
+            Both views are after the {current.site.reform_year} reform.
+          {/if}
+        </p>
+      {/if}
       <div class="satellite_frame"
         style={`--ratio: ${+current.site.width_m / +current.site.height_m}`}>
         {#each frames as frame, position}
           <img src={`${base}/images/satellite/${frame_key(frame)}.webp`}
             alt={frame.card?.alt_text}
-            class:visible={frame_key(frame) === frame_key(current)}
-            aria-hidden={frame_key(frame) !== frame_key(current)}
+            class:visible={frame_key(frame) === frame_key(displayed)}
+            aria-hidden={frame_key(frame) !== frame_key(displayed)}
             loading={position < 2 ? 'eager' : 'lazy'} decoding="async" />
         {/each}
         <div class="satellite_label" aria-live="polite">
           <span class="satellite_place">{current.site.place}</span>
-          <span class="satellite_year">{current.year}</span>
-          <span>{phase(current)}</span>
+          <span class="satellite_year">{displayed.year}</span>
+          <span>{phase(displayed)}</span>
         </div>
         <div class="satellite_scale" aria-hidden="true"
           style={`width: ${scale_m(current.site) / +current.site.width_m * 100}%`}>
@@ -159,6 +187,13 @@
     gap: clamp(24px, 5vw, 70px); }
   .satellite_visual { position: sticky; top: 150px; align-self: start;
     margin: 0; }
+  .image_comparison { display: flex; gap: 8px; }
+  .image_comparison button { min-height: 44px; font-size: 14px; }
+  .image_comparison [aria-pressed='true'] {
+    background: var(--accent-dark); color: white;
+    border-color: var(--accent-dark); }
+  .comparison_note { font-size: 12px; line-height: 1.4;
+    margin: 8px 0 12px; }
   /* Cap width, not height, so the image is never cropped off scale. */
   .satellite_frame { position: relative; width: 100%;
     aspect-ratio: var(--ratio); max-width: calc(62svh * var(--ratio));
@@ -197,7 +232,7 @@
     .satellite_layout { display: block; }
     .satellite_visual { top: 108px; z-index: 1; padding: 8px 0;
       background: var(--page-bg); }
-    .satellite_frame { max-width: calc(36svh * var(--ratio));
+    .satellite_frame { max-width: calc(28svh * var(--ratio));
       margin: 0 auto; }
     .satellite_steps > div { min-height: 70svh; justify-content: flex-end;
       padding-bottom: 35px; }

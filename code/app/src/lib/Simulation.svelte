@@ -96,13 +96,14 @@
       'additional_net_homes', ...all_ids.map(id => `from_${id}`),
       'percent_above_baseline', 'percent_of_shortfall', 'comparable_share',
       'multiplier', 'delay', 'completion', 'demolition', 'displacement',
-      'overlap', 'status', 'model_version'];
+      'overlap', 'start', 'selected_horizon', 'status', 'model_version'];
     const csv = [header.join(','), ...rows.map(row => [state_fips,
       chosen.join(' + '), row.year, row.baseline, row.additional,
       ...all_ids.map(id => row.parts[id] ?? 0), row.percent,
       shortfall > 0 ? row.additional / shortfall * 100 : '',
       share, multiplier, delay, completion, demolition, displacement,
-      overlap, 'assumption_driven_not_state_forecast', 'sandbox_0.2'
+      overlap, start, horizon, 'assumption_driven_not_state_forecast',
+      responses[0]?.model_version ?? ''
     ].join(','))].join('\n');
     const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
     const link = document.createElement('a');
@@ -202,8 +203,9 @@
 <div class="scene_copy">
   <p class="eyebrow">{state_name.toUpperCase()}</p>
   <h2 id="heading-1" tabindex="-1">What could reforms add?</h2>
-  <p>Pick the reforms to combine. Each one uses results from a place
-    that tried it, scaled to {state_name}.</p>
+  <p>Pick reforms to explore separately or combine. The illustrations
+    scale selected research estimates to {state_name}. Some references
+    estimate observed policy effects; others use structural models.</p>
   <fieldset class="policy_picker">
     <legend>Reforms</legend>
     {#each scenarios as scenario}

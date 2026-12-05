@@ -1,0 +1,11 @@
+width,path,page_width,status
+360,/,360,passed
+360,dashboard/?state=42,360,passed
+360,methods/,360,passed
+360,evidence/,360,passed
+360,affordability/,360,passed
+390,/,390,passed
+390,dashboard/?state=42,390,passed
+390,methods/,390,passed
+390,evidence/,390,passed
+390,affordability/,390,passed

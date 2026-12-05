@@ -18,7 +18,7 @@ button:disabled, select:disabled { cursor: default; opacity: .65; }
   letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
 .brand_icon { font-size: 28px; color: var(--accent-dark); }
 .brand_light { font-weight: 400; }
-nav { display: flex; gap: 28px; font-size: 14px; }
+nav { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; }
 nav a { text-decoration: none; }
 main { max-width: 1460px; margin: auto; padding: 38px 4% 60px; }
 .intro { display: flex; justify-content: space-between;
@@ -361,7 +361,7 @@ details a { margin-right: 18px; }
 
 /* Background and chart palettes can be selected independently. */
 :root {
-  --page-bg: #f3eef9;
+  --page-bg: #f1f2f4;
   --body-font: Georgia, 'Times New Roman', serif;
   --heading-font: Georgia, 'Times New Roman', serif;
   --accent: #8751c5;

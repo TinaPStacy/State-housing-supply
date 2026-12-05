@@ -1,6 +1,7 @@
 <script lang="ts">
   import { base } from '$app/paths';import { onMount } from 'svelte';
   import { scenarios } from '$lib/model';
+  import MovingChains from '$lib/MovingChains.svelte';
   let { data } = $props();
   let reform = $state('all');
   onMount(() => {
@@ -12,7 +13,22 @@
 <svelte:head><title>Research & data | State Housing Supply</title></svelte:head>
 <main id="main" class="prose">
   <p class="eyebrow">RESEARCH & DATA</p>
-  <h1>The research behind the estimates.</h1>
+  <MovingChains heading_level="h1" />
+  <section class="notice" aria-labelledby="beyond_supply_heading">
+    <h2 id="beyond_supply_heading">Why aren’t these reforms enough?</h2>
+    <p>Households with extremely low incomes, including households with
+      incomes below 30 percent of area median income (AMI), need deeply
+      affordable homes. Public and assisted housing and rental assistance
+      can reach people whom market-rate construction alone is unlikely
+      to serve at rents they can afford.</p>
+    <p>We also need less costly construction and operations, a skilled
+      workforce, stronger household incomes, less income inequality,
+      and financing and practical support for more types of housing
+      providers, including homeowners adding ADUs.</p>
+    <a href={`${base}/affordability/`}>What else needs to happen to make
+      housing affordable to everyone? →</a>
+  </section>
+  <h2>The research behind the reform estimates</h2>
   <p class="lead">Find the studies behind the reform illustrations,
     what they measured, and the limits of applying them to your state.
     The inventory also includes studies reporting no effect.</p>
