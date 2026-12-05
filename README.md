@@ -1137,4 +1137,8 @@ by device.
 Validation: Svelte check passed with zero errors or warnings. Applied the
 combination in the local browser and confirmed purple palette, lavender
 background (rgb 243, 238, 249) and Comic Sans selection.
+Published the selected defaults in commit ef8c52d through successful Pages
+run 47536389117. The production browser check then passed against the live
+site, covering all four routes, assets/data, state charts and saved palette
+selection, with no browser errors.
 
