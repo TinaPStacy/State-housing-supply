@@ -5,7 +5,7 @@
   let { children } = $props();
   let palette = $state('purple');
   let background = $state('lavender');
-  let font = $state('comic');
+  let font = $state('georgia');
   let palette_ready = $state(false);
   const palettes = [
     { value: 'purple', label: 'Purple + pink + baby blue',
@@ -16,6 +16,9 @@
       colors: ['#8c4f75', '#b9cfb2', '#f4b8d0'] }
   ];
   const backgrounds = [
+    { value: 'parchment', label: 'Parchment', color: '#f7f2e9' },
+    { value: 'sage', label: 'Sage mist', color: '#eef4ef' },
+    { value: 'stone', label: 'Cool stone', color: '#f1f2f4' },
     { value: 'cream', label: 'Warm white', color: '#fffdf8' },
     { value: 'white', label: 'White', color: '#ffffff' },
     { value: 'lavender', label: 'Soft lavender', color: '#f3eef9' },
@@ -35,7 +38,9 @@
   function apply_font(value: string) {
     font = value;
     document.documentElement.dataset.font = value;
-    try { localStorage.setItem('housing_font', value); } catch { /* Optional. */ }
+    try {
+      localStorage.setItem('housing_font_v2', value);
+    } catch { /* Optional. */ }
   }
   function apply_background(value: string) {
     background = value;
@@ -59,10 +64,10 @@
       if (backgrounds.some(option => option.value === saved_background)) {
         apply_background(saved_background!);
       }
-      const saved_font = localStorage.getItem('housing_font');
-      if (fonts.some(option => option.value === saved_font)) {
-        apply_font(saved_font!);
-      }
+      // Start with the newly selected default, then retain future choices.
+      const saved_font = localStorage.getItem('housing_font_v2');
+      apply_font(fonts.some(option => option.value === saved_font)
+        ? saved_font! : 'georgia');
     } catch { /* Keep the default when storage is unavailable. */ }
     palette_ready = true;
   });

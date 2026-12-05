@@ -1142,3 +1142,16 @@ run 47536389117. The production browser check then passed against the live
 site, covering all four routes, assets/data, state charts and saved palette
 selection, with no browser errors.
 
+### 2026-12-05: Georgia base font and quieter background options
+
+Changed the default body and heading font to Georgia. Started a new local
+font-preference version so an earlier Comic Sans selection does not override
+the requested default; subsequent font choices still persist. Added
+Parchment (#f7f2e9), Sage mist (#eef4ef) and Cool stone (#f1f2f4) to the
+background preview menu. Retained lavender as the default background while
+these alternatives are being considered.
+
+Validation: Svelte check passed with zero errors or warnings. In the local
+browser, verified Georgia and the computed colors for all three added
+backgrounds, then restored soft lavender for the user's preview.
+

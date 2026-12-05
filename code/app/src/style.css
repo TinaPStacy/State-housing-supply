@@ -362,8 +362,8 @@ details a { margin-right: 18px; }
 /* Background and chart palettes can be selected independently. */
 :root {
   --page-bg: #f3eef9;
-  --body-font: 'Comic Sans MS', 'Comic Sans', cursive;
-  --heading-font: 'Comic Sans MS', 'Comic Sans', cursive;
+  --body-font: Georgia, 'Times New Roman', serif;
+  --heading-font: Georgia, 'Times New Roman', serif;
   --accent: #8751c5;
   --reform-missing-middle: #9470c4;
   --reform-transit: #f4b8d0;
@@ -397,6 +397,9 @@ details a { margin-right: 18px; }
   --secondary-dark: #526f46;
 }
 :root[data-background='cream'] { --page-bg: #fffdf8; }
+:root[data-background='parchment'] { --page-bg: #f7f2e9; }
+:root[data-background='sage'] { --page-bg: #eef4ef; }
+:root[data-background='stone'] { --page-bg: #f1f2f4; }
 :root[data-background='white'] { --page-bg: #ffffff; }
 :root[data-background='lavender'] { --page-bg: #f3eef9; }
 :root[data-background='pink'] { --page-bg: #fff0f4; }
