@@ -4,8 +4,8 @@
   import '../style.css';
   let { children } = $props();
   let palette = $state('purple');
-  let background = $state('cream');
-  let font = $state('friendly');
+  let background = $state('lavender');
+  let font = $state('comic');
   let palette_ready = $state(false);
   const palettes = [
     { value: 'purple', label: 'Purple + pink + baby blue',
@@ -23,7 +23,7 @@
     { value: 'blue', label: 'Baby blue', color: '#edf6fc' }
   ];
   const fonts = [
-    { value: 'friendly', label: 'Current style',
+    { value: 'friendly', label: 'Original style',
       family: "'Trebuchet MS', 'Segoe UI', sans-serif" },
     { value: 'simple', label: 'Simple sans serif',
       family: "Arial, Helvetica, sans-serif" },

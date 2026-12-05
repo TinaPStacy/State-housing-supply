@@ -361,9 +361,9 @@ details a { margin-right: 18px; }
 
 /* Background and chart palettes can be selected independently. */
 :root {
-  --page-bg: #fffdf8;
-  --body-font: 'Segoe UI', Arial, sans-serif;
-  --heading-font: 'Trebuchet MS', 'Avenir Next', 'Segoe UI', sans-serif;
+  --page-bg: #f3eef9;
+  --body-font: 'Comic Sans MS', 'Comic Sans', cursive;
+  --heading-font: 'Comic Sans MS', 'Comic Sans', cursive;
   --accent: #8751c5;
   --reform-missing-middle: #9470c4;
   --reform-transit: #f4b8d0;
@@ -396,10 +396,15 @@ details a { margin-right: 18px; }
   --secondary-soft: #f0f5ec;
   --secondary-dark: #526f46;
 }
+:root[data-background='cream'] { --page-bg: #fffdf8; }
 :root[data-background='white'] { --page-bg: #ffffff; }
 :root[data-background='lavender'] { --page-bg: #f3eef9; }
 :root[data-background='pink'] { --page-bg: #fff0f4; }
 :root[data-background='blue'] { --page-bg: #edf6fc; }
+:root[data-font='friendly'] {
+  --body-font: 'Segoe UI', Arial, sans-serif;
+  --heading-font: 'Trebuchet MS', 'Avenir Next', 'Segoe UI', sans-serif;
+}
 :root[data-font='simple'] {
   --body-font: Arial, Helvetica, sans-serif;
   --heading-font: Arial, Helvetica, sans-serif;

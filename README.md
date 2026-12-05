@@ -1126,3 +1126,15 @@ the additional selection-status messages.
 The production route and saved-palette browser check also passed after
 restarting the local production preview for the new build.
 
+### 2026-12-05: Selected the default visual style
+
+Selected soft lavender with Comic Sans as requested. Retained the purple,
+light pink and baby blue graph palette, with deep purple for page accents
+and dark text for readability. Other appearance choices remain available;
+saved visitor preferences can override these defaults. The shortage chart
+labels now follow the selected font. System-font availability still varies
+by device.
+Validation: Svelte check passed with zero errors or warnings. Applied the
+combination in the local browser and confirmed purple palette, lavender
+background (rgb 243, 238, 249) and Comic Sans selection.
+

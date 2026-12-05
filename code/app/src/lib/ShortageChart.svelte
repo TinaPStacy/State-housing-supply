@@ -73,5 +73,5 @@
 </svg>
 <style>
   svg { width: 100%; height: auto; display: block; }
-  text { fill: var(--ink, #293b51); font-family: sans-serif; }
+  text { fill: var(--ink, #293b51); font-family: var(--body-font); }
 </style>
