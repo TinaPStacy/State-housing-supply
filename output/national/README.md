@@ -7,12 +7,18 @@ years. The annual historical series uses a separate reference method.
 To reproduce the state comparisons, install the locked R dependencies
 with `code/bootstrap.R`. Run `code/download_national_headship.R`,
 `code/prepare_national_pums.R`, `code/build_national_headship_inputs.R`,
-`code/build_national_headship_models.R`, `code/build_national_shortfalls.R`,
+`code/build_national_headship_models.R`, `code/download_national_local_stock.R`,
+`code/build_national_shortfalls.R`,
 and `code/build_national_peer_shortfalls.R` in that order. The Census API
 requires a local `CENSUS_API_KEY`. Never commit it. The revised 2000 Census
 samples are public federal files and are downloaded directly from Census.
 The downloader records source URLs and checksums. Allow several gigabytes
 for the original files and parsed caches.
+
+`state_shortfalls.csv` reports the sum of positive Census PUMA gaps in
+`shortfall` and the earlier net method in `statewide_net_shortfall`.
+`local_shortfalls.csv` records the central components by PUMA and year.
+The cheaper-peer comparison retains the statewide aggregation method.
 
 Run `code/download_national_permits.R` and
 `code/download_national_exposure.R` for permit and rail exposure inputs.

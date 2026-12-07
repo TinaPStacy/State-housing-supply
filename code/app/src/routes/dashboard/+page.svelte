@@ -168,10 +168,39 @@
   <div class="dashboard_content">
   <section id="question-0" data-question="0" class="dashboard_question"
     aria-labelledby="heading-0">
+    <div class="dashboard_scene">
+      <div class="dashboard_visual">
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard scrolling.) -->
+        <div class="stock_scroll" tabindex="0" role="region"
+          aria-label="Scrollable housing shortfall chart">
+          <ShortageChart rows={shortages} {state_name} />
+        </div>
+      </div>
+      <div class="scene_copy">
+        <p class="eyebrow">{state_name.toUpperCase()}</p>
+        <h2 id="heading-0" tabindex="-1">How short is the state?</h2>
+        <p><strong>{rounded_homes(String(axis_shortfall))} homes</strong>
+          in estimated 2024 shortages across local areas.</p>
+        <p><strong>Historical comparison:</strong>
+          {rounded_homes(latest_shortage.shortage)} homes short in
+          {latest_shortage.period} using observed 2000 household formation.</p>
+        <p class="small">That is how many more homes {state_name} would need
+          for people to form households at the rates of 2000, given today's
+          population. Range: {rounded_homes(latest_shortage.lower)} to
+          {rounded_homes(latest_shortage.upper)}, depending on the vacancy
+          rate assumed.</p>
+        <p class="small">{(+pressure.rent_burden_percent).toFixed(0)}% of
+          renters spend 30% or more of their income on rent and utilities
+          (2024).</p>
+        <p class="small">Housing grew {state_rate.toFixed(1)}% from 2020 to
+          2025, compared with {national_rate.toFixed(1)}% nationally.</p>
+      </div>
+    </div>
+    <details class="quiet_details"><summary>Details, context and data</summary>
     <section aria-label="Cost-adjusted housing shortfall estimates">
       <h3>How many homes were needed in 2000 and 2024?</h3>
-      <p>These estimates account for how high rents may limit household
-        formation. A zero statewide estimate can still mask local shortages.</p>
+      <p>The central estimate adds local shortages within the state.
+        The cheaper-peer comparison still uses a statewide calculation.</p>
       <div class="stock_scroll">
       <table>
         <thead><tr><th>Year</th><th>Central shortfall</th>
@@ -199,33 +228,6 @@
         <a href={`${base}/data/national_peer_shortfalls.csv`} download>
           Download peer comparison</a></p>
     </section>
-    <div class="dashboard_scene">
-      <div class="dashboard_visual">
-        <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard scrolling.) -->
-        <div class="stock_scroll" tabindex="0" role="region"
-          aria-label="Scrollable housing shortfall chart">
-          <ShortageChart rows={shortages} {state_name} />
-        </div>
-      </div>
-      <div class="scene_copy">
-        <p class="eyebrow">{state_name.toUpperCase()}</p>
-        <h2 id="heading-0" tabindex="-1">How short is the state?</h2>
-        <p><strong>Historical comparison:</strong>
-          {rounded_homes(latest_shortage.shortage)} homes short in
-          {latest_shortage.period} using observed 2000 household formation.</p>
-        <p class="small">That is how many more homes {state_name} would need
-          for people to form households at the rates of 2000, given today's
-          population. Range: {rounded_homes(latest_shortage.lower)} to
-          {rounded_homes(latest_shortage.upper)}, depending on the vacancy
-          rate assumed.</p>
-        <p class="small">{(+pressure.rent_burden_percent).toFixed(0)}% of
-          renters spend 30% or more of their income on rent and utilities
-          (2024).</p>
-        <p class="small">Housing grew {state_rate.toFixed(1)}% from 2020 to
-          2025, compared with {national_rate.toFixed(1)}% nationally.</p>
-      </div>
-    </div>
-    <details class="quiet_details"><summary>Details, context and data</summary>
       <h3>How the shortfall is estimated</h3>
       <p>Annual estimates use Census 2000 SF1 and ACS one-year surveys,
         2010–2024. The displayed 2020 shortfall is interpolated halfway

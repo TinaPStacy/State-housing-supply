@@ -188,6 +188,11 @@ test('Pennsylvania comparisons match the published calculation',
       .toContainText('confidence interval for statewide housing production');
     await expect(page.locator('#simulation_chart')).toHaveCount(0);
     const chart = page.locator('#pa_benchmark_chart');
+    await expect(page.getByRole('heading', { name: 'How short is the state?' }))
+      .toBeVisible();
+    await expect(page.getByRole('heading', {
+      name: 'How many homes were needed in 2000 and 2024?'
+    })).toBeHidden();
     await expect(chart.locator('rect')).toHaveCount(15);
     for (const year of [2027, 2028, 2029, 2030, 2031]) {
       await expect(chart.locator(`rect[data-year="${year}"]`)).toHaveCount(3);

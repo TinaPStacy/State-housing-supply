@@ -1254,3 +1254,10 @@ States can change that." The site header uses State Housing Navigator.
 The chart marks the estimated 2024 housing gap with a dotted top line.
 When the estimate is zero, the chart labels the scenario scale and
 reports the zero gap below it. Browser checks cover both cases.
+
+### 2026-12-07: Account for local gaps in the state shortage estimate
+
+Summed positive local-area gaps for 2000 and 2024, using Census housing
+counts, the existing rent model, and state totals as controls. The old
+net gap remains available in the data. Moved the estimate table into
+Details, context and data. Explained the parking cost calculation in Methods.

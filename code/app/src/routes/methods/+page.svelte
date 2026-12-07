@@ -67,7 +67,14 @@
     compares each area with the 25th percentile rent in similar labor
     markets and assumes 5% nonseasonal vacancy. We also vary the rent
     benchmark, vacancy target, and marital status controls.</p>
-  <p>A second approach uses household formation observed in cheaper peers,
+  <p>We calculate the gap separately for each Census Public Use Microdata
+    Area and add the positive gaps within each state. These areas approximate
+    local markets. Vacancies in one area cannot offset a shortage elsewhere.
+    We use weighted Census microdata for local stock in 2000 and ACS tables
+    for 2024. Where seasonal vacancy is suppressed, we use its share of local
+    vacancies from the ACS five-year estimate. Housing counts are reconciled
+    to the state totals before estimating gaps.</p>
+  <p>A second, statewide approach uses household formation observed in cheaper peers,
     matched by age, sex, and positive income. Where peer samples are too
     small, the range allows for all possible household formation rates in
     those groups. These estimates describe conditional statewide gaps.
@@ -142,6 +149,12 @@
       Seattle research informs plausibility of continued voluntary parking;
       it does not identify this Pennsylvania production response.</li>
   </ul>
+  <p>Parking reform can lower the cost of building new homes even when
+    the project does not replace a parking lot. Our central case assumes a
+    builder saves half a space per affected home, about $7,500, or 2.1% of
+    assumed development cost. This raises modeled permitting by about 1.1%
+    among affected projects. Completion delays and activity shifting from
+    elsewhere in the state further reduce the five-year net gain.</p>
   <p>Central cases assign half of the unreviewed footprint to changed
     development rights, with zero and full alternatives. The central
     response-transfer factor for density reforms is 50%, tested from
