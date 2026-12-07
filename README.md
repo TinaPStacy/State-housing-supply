@@ -1292,3 +1292,4 @@ Methods and downloads identify the assumptions and remaining limits.
 
 Removed two navigation links from the opening text. Kept the Freddie
 Mac citation, moving-chains section, and affordability page.
+Added a plain-text scroll cue at the end of the introduction.
