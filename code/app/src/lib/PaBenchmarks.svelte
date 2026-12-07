@@ -41,7 +41,11 @@
       row.scenario === 'missing_middle' && !is_pa ? coverage / 50 : 1)
   })));
   let axis_top = $derived(shortfall > 0 ? shortfall : Math.max(1,
-    ...comparisons.map(row => +row.additional_net_homes)));
+    ...['low', 'central', 'high'].map(case_name => comparisons
+      .filter(row => row.setting === case_name)
+      .reduce((sum, row) => sum + +row.additional_net_homes *
+        (case_name === 'central' && row.scenario === 'transit_density'
+          ? dose(2) / dose(1.5) : 1), 0))));
   const colors: Record<string, string> = {
     missing_middle: 'var(--reform-missing-middle)',
     transit_density: 'var(--reform-transit)',
@@ -50,8 +54,17 @@
   const year_x = (year: number) => 148 + (year - 1) * 122;
   let selected_reforms = $derived(Object.keys(labels).filter(scenario =>
     shown.includes(scenario)));
-  const bar_x = (year: number, scenario: string) => year_x(year) +
-    (selected_reforms.indexOf(scenario) - (selected_reforms.length - 1) / 2) * 31;
+  let stacks = $derived(years.map(year => {
+    let total = 0;
+    const segments = selected_reforms.map(scenario => {
+      const value = bars.find(bar => bar.year === year &&
+        bar.scenario === scenario)?.value ?? 0;
+      const bottom = total;
+      total += value;
+      return { scenario, value, bottom, top: total };
+    });
+    return { year, segments, total };
+  }));
   const exact_homes = (value: number) => Math.round(value).toLocaleString('en-US');
   const y = (value: number) => 270 - 206 * Math.min(value, axis_top) / axis_top;
   const bound = (scenario: string, setting: string) =>
@@ -93,7 +106,10 @@
       <option value="high">High</option>
     </select>
   </label>
-  <p class="small">Each group shows cumulative additions by year-end.</p>
+  <p class="small">Each stacked bar adds the selected reforms’ separate
+    estimates through that year. If reforms apply to the same projects,
+    some homes could be counted twice. The bars show additions above expected
+    construction. The dotted line shows the gap already estimated for 2024.</p>
   {#if !selected_reforms.length}
     <p>Select a reform to show its bars.</p>
   {/if}
@@ -119,8 +135,8 @@
       data-axis-top={axis_top}
       aria-label="Additional net homes above baseline">
       <title>{state_name}: additional net homes above baseline</title>
-      <desc>Bars are grouped by year from 2027 to 2031. Each bar shows the
-        cumulative additions for one reform above the same baseline.
+      <desc>One stacked bar per year from 2027 to 2031 shows the sum of
+        cumulative additions estimated separately for the selected reforms.
         {shortfall > 0 ? 'The top tick marks the total housing gap.' :
           'The estimated gap is zero, so the scale uses the scenario maximum.'}
         The scale stays fixed as the settings change.</desc>
@@ -139,15 +155,18 @@
         <text x="80" y={y(axis_top * fraction) + 5} text-anchor="end"
           font-size="15">{exact_homes(axis_top * fraction)}</text>
       {/each}
-      {#each bars as bar (`${bar.year}:${bar.scenario}`)}
-        <rect x={bar_x(bar.year, bar.scenario) - 13} y={y(bar.value)}
-          width="26" height={270 - y(bar.value)} fill={colors[bar.scenario]}
-          data-scenario={bar.scenario} data-year={2026 + bar.year}>
-          <title>{2026 + bar.year}, {labels[bar.scenario]}:
-            {exact_homes(bar.value)} extra homes</title>
-        </rect>
-        {#if bar.value > axis_top}
-          <text x={bar_x(bar.year, bar.scenario)} y="61" text-anchor="middle"
+      {#each stacks as stack (stack.year)}
+        {#each stack.segments as segment (segment.scenario)}
+          <rect x={year_x(stack.year) - 28} y={y(segment.top)} width="56"
+            height={y(segment.bottom) - y(segment.top)}
+            fill={colors[segment.scenario]} data-scenario={segment.scenario}
+            data-year={2026 + stack.year}>
+            <title>{2026 + stack.year}, {labels[segment.scenario]}:
+              {exact_homes(segment.value)} extra homes</title>
+          </rect>
+        {/each}
+        {#if stack.total > axis_top}
+          <text x={year_x(stack.year)} y="61" text-anchor="middle"
             font-size="14">↑</text>
         {/if}
       {/each}
@@ -166,14 +185,14 @@
             {#each selected_reforms as scenario}
               <th scope="col">{labels[scenario]}</th>
             {/each}
+            <th scope="col">Sum of estimates</th>
           </tr></thead>
-          <tbody>{#each years as year}
-            <tr><th scope="row">{2026 + year}</th>
-              {#each selected_reforms as scenario}
-                {@const bar = bars.find(item => item.year === year &&
-                  item.scenario === scenario)}
-                <td>{bar ? exact_homes(bar.value) : 'Unavailable'}</td>
+          <tbody>{#each stacks as stack}
+            <tr><th scope="row">{2026 + stack.year}</th>
+              {#each stack.segments as segment}
+                <td>{exact_homes(segment.value)}</td>
               {/each}
+              <td>{exact_homes(stack.total)}</td>
             </tr>
           {/each}</tbody>
         </table>

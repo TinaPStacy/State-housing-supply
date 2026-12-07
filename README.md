@@ -1261,3 +1261,9 @@ Summed positive local-area gaps for 2000 and 2024, using Census housing
 counts, the existing rent model, and state totals as controls. The old
 net gap remains available in the data. Moved the estimate table into
 Details, context and data. Explained the parking cost calculation in Methods.
+
+### 2026-12-07: Stack the annual reform estimates
+
+The reform chart now shows one stack per year and lists the sum in the
+table. The stacks add individual estimates and may double count homes
+where reforms overlap. The axis still uses the 2024 gap where positive.

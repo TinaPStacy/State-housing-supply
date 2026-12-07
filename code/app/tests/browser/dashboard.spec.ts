@@ -195,7 +195,11 @@ test('Pennsylvania comparisons match the published calculation',
     })).toBeHidden();
     await expect(chart.locator('rect')).toHaveCount(15);
     for (const year of [2027, 2028, 2029, 2030, 2031]) {
-      await expect(chart.locator(`rect[data-year="${year}"]`)).toHaveCount(3);
+      const segments = chart.locator(`rect[data-year="${year}"]`);
+      await expect(segments).toHaveCount(3);
+      const positions = await segments.evaluateAll(elements =>
+        elements.map(element => element.getAttribute('x')));
+      expect(new Set(positions).size).toBe(1);
     }
     const shortages = await page.request.get('/data/national_shortfalls.csv');
     const latest = csvParse(await shortages.text())
