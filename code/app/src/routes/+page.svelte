@@ -51,9 +51,6 @@
         <a href="https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied">3.7 million</a>.</p>
       <p>State rules decide much of what can be built. Changing them is
         one of the most direct ways to get more homes.</p>
-      <a href="#moving_chain_heading">Why would more homes help? ↓</a>
-      <p class="small"><a href={`${base}/affordability/`}>What else is
-        needed to make housing affordable to everyone?</a></p>
     </div>
   </section>
   <section id="housing_gap" class="story_scene">

@@ -1287,3 +1287,8 @@ Modeled lower costs and more homes per site as separate channels. Used
 recent ACS multifamily housing shares across states, raised the central
 cost per space to $30,000, and preserved the former cost-only low case.
 Methods and downloads identify the assumptions and remaining limits.
+
+### 2026-12-07: Simplify the homepage introduction
+
+Removed two navigation links from the opening text. Kept the Freddie
+Mac citation, moving-chains section, and affordability page.
