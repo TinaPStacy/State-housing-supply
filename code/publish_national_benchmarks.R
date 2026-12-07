@@ -5,6 +5,8 @@ read_output <- function(name) {
 destination <- 'code/app/static/data'
 stopifnot(file.copy('data/additional_benchmark_parameters.csv', destination,
   overwrite = TRUE))
+stopifnot(all(file.copy(file.path('data', c('parking_benchmark_parameters.csv',
+  'parking_recent_housing_mix.csv')), destination, overwrite = TRUE)))
 shortfalls <- read_output('state_shortfalls')
 peers <- read_output('peer_shortfalls')
 paths <- read_output('benchmark_paths')

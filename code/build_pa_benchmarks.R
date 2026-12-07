@@ -40,6 +40,8 @@ stopifnot(nrow(recent_permits) == 3,
   all(recent_permits$months_observed == 12))
 baselines <- benchmark_baseline(history)
 base_inputs <- list(
+  recent_multifamily_share = read.csv('data/parking_recent_housing_mix.csv') |>
+    subset(state_fips == 42) |> getElement('multifamily_share'),
   adu_policy_scope = 1,
   detached_share = state_form$detached_homes / state_form$total_homes,
   missing_middle_changed_share = missing_middle_exposure$changed_share,
@@ -92,10 +94,15 @@ central_inputs <- c(base_inputs,
   list(opening_stock = central_baseline$opening_stock[1]))
 sensitivity <- list()
 for (scenario in scenarios) {
-  central_settings <- benchmark_settings(parameters, scenario)
+  central_settings <- benchmark_display_settings(parameters, scenario, 'central')
   central_result <- tail(benchmark_response(scenario, central_settings,
     central_inputs)$additional_net_homes, 1)
   scenario_parameters <- parameters[parameters$scenario == scenario, ]
+  if (scenario == 'parking') {
+    scenario_parameters <- read.csv('data/parking_benchmark_parameters.csv')
+    scenario_parameters$low[scenario_parameters$parameter ==
+      'cost_response_elasticity'] <- 0
+  }
   for (index in seq_len(nrow(scenario_parameters))) {
     row <- scenario_parameters[index, ]
     if (row$low == row$high) next

@@ -96,8 +96,8 @@
     or minus 1.96 robust standard errors (0.192), transformed through the
     model. Auckland reports a point estimate for the annual permit path
     used here. Its chart range varies the historical completion rate from
-    95% to 99%, as cited in the study. The parking range varies the assumed
-    cost per space from $5,000 to $35,000. Only rail uses confidence bounds
+    95% to 99%, as cited in the study. The parking range also varies costs,
+    the share affected, and site capacity. Only rail uses confidence bounds
     on the source response. The resulting housing counts remain conditional.</p>
   <h2 id="additional-reforms">ADUs and development fees</h2>
   <p>The accessory dwelling unit (ADU) benchmark allows one ADU of at
@@ -166,20 +166,33 @@
       transfer factor. Applying the proportional response to homes assumes
       unchanged homes per project. This is a conditional dose, not a
       parcel-specific estimate of moving every district to FAR 3.</li>
-    <li>Parking uses a cost model, not a measured causal housing-production
-      coefficient. The central case assumes requirements bind for half of
-      construction, half a space saved per home, $15,000 avoidable cost per
-      space and $350,000 development cost per home (constant 2024 dollars).
-      A cost elasticity of 0.5 is assumed, with zero to one sensitivity.
-      Seattle research informs plausibility of continued voluntary parking;
-      it does not identify this Pennsylvania production response.</li>
+    <li>Parking reform affects project costs and the number of homes
+      that fit on a site. The central case assumes half a space saved per
+      affected home and $30,000 per avoided space, about $15,000 saved
+      on a $350,000 home. <a href="https://doi.org/10.1016/j.landusepol.2019.104053">
+      Seattle evidence</a> informs the cost assumption. The elasticity of
+      new project starts is assumed to be 1, with a zero-response
+      sensitivity in the downloadable calculations.</li>
   </ul>
-  <p>Parking reform can lower the cost of building new homes even when
-    the project does not replace a parking lot. Our central case assumes a
-    builder saves half a space per affected home, about $7,500, or 2.1% of
-    assumed development cost. This raises modeled permitting by about 1.1%
-    among affected projects. Completion delays and activity shifting from
-    elsewhere in the state further reduce the five-year net gain.</p>
+  <p>We use the state's share of recently built occupied homes in
+    multifamily buildings as a proxy for its building mix. In the central
+    case, parking rules bind for 75% of multifamily and 25% of other
+    construction. Of the respective baseline flows, 20% and 5% receive a
+    10% increase in units per project. Those projects are excluded from
+    the calculation of additional starts to avoid counting them twice.
+    <a href="https://doi.org/10.1080/01944363.2023.2248093">Evidence from
+      Champaign</a> motivates the capacity channel. The study reflects a
+    local policy package and does not identify these state assumptions.</p>
+  <p>The low case retains the former cost-only estimate. The high case
+    assumes higher parking costs, more saved spaces, and a larger capacity
+    response. The model does not separately count building conversions.
+    The housing mix does not identify actual parking requirements or
+    distinguish city, suburban and rural ordinances.
+    <a href={`${base}/data/parking_benchmark_parameters.csv`}>Parking
+      assumptions</a> · <a href={`${base}/data/parking_recent_housing_mix.csv`}>
+      State housing mix</a> · <a href="https://escholarship.org/uc/item/7kp8x4fq">
+      UC research synthesis</a> · <a href="https://grattan.edu.au/report/wasted-space-axe-car-parking-rules-to-ease-the-housing-crisis/">
+      Grattan Institute report</a>.</p>
   <p>Central cases assign half of the unreviewed footprint to changed
     development rights, with zero and full alternatives. The central
     response-transfer factor for density reforms is 50%, tested from

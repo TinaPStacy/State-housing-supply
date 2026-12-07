@@ -44,3 +44,9 @@ are recorded in `data/additional_benchmark_parameters.csv`. The ADU
 reference comes from California's 2025 E-1 release (26,648 added in 2024)
 and ACS 2024 five-year detached housing stock. Fee scenarios use an
 assumed cost response and fee cut, conditional on maintaining services.
+
+Run `code/download_parking_housing_mix.R` to reproduce the ACS 2024
+five-year B25127 weights. `data/parking_benchmark_parameters.csv` records
+the shares and assumed responses by structure type. The cost model and
+capacity model use separate portions of baseline construction. The low
+case replicates the former cost-only scenario.

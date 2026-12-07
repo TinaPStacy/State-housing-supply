@@ -473,6 +473,92 @@
       "high": 0.25
     }
   ],
+  "parking_parameters": [
+    {
+      "parameter": "binding_construction_share",
+      "low": 0.5,
+      "central": 0.5,
+      "high": 0.6
+    },
+    {
+      "parameter": "required_spaces",
+      "low": 1,
+      "central": 1,
+      "high": 1
+    },
+    {
+      "parameter": "voluntary_spaces",
+      "low": 0.5,
+      "central": 0.5,
+      "high": 0.25
+    },
+    {
+      "parameter": "avoidable_space_cost",
+      "low": 15000,
+      "central": 30000,
+      "high": 40000
+    },
+    {
+      "parameter": "development_cost",
+      "low": 350000,
+      "central": 350000,
+      "high": 350000
+    },
+    {
+      "parameter": "cost_response_elasticity",
+      "low": 0.5,
+      "central": 1,
+      "high": 1.5
+    },
+    {
+      "parameter": "completion_rate",
+      "low": 0.95,
+      "central": 0.95,
+      "high": 0.95
+    },
+    {
+      "parameter": "completion_lag",
+      "low": 1.5,
+      "central": 1.5,
+      "high": 1.5
+    },
+    {
+      "parameter": "within_state_offset",
+      "low": 0.25,
+      "central": 0.25,
+      "high": 0.25
+    },
+    {
+      "parameter": "multifamily_binding_multiplier",
+      "low": 1,
+      "central": 1.5,
+      "high": 1.5
+    },
+    {
+      "parameter": "other_binding_multiplier",
+      "low": 1,
+      "central": 0.5,
+      "high": 0.5
+    },
+    {
+      "parameter": "multifamily_capacity_share",
+      "low": 0,
+      "central": 0.2,
+      "high": 0.3
+    },
+    {
+      "parameter": "other_capacity_share",
+      "low": 0,
+      "central": 0.05,
+      "high": 0.1
+    },
+    {
+      "parameter": "capacity_uplift",
+      "low": 0,
+      "central": 0.1,
+      "high": 0.2
+    }
+  ],
   "adu_reference": {
     "year": 2024,
     "value": 26648,
@@ -482,7 +568,7 @@
   "displayed_bounds": {
     "transit_density": "Published coefficient plus or minus 1.96 robust SE",
     "missing_middle": "95%, 97%, 99% completion; Auckland section 5.4 note 20",
-    "parking": "Assumed avoidable cost per space: $5,000, $15,000, $35,000",
+    "parking": "Low preserves the prior cost-only central case. Central and high vary costs, exposure and capacity response.",
     "other_parameters": "Fixed at central values for the displayed ranges"
   },
   "measured_inputs": [

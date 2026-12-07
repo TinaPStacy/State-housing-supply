@@ -15,6 +15,11 @@ benchmark_settings <- function(parameters, scenario, setting = 'central') {
 # Hold policy exposure and timing at their central settings. The bounds
 # vary source uncertainty where available and one stated input otherwise.
 benchmark_display_settings <- function(parameters, scenario, setting) {
+  if (scenario == 'parking') {
+    parking <- read.csv('data/parking_benchmark_parameters.csv')
+    parking$scenario <- 'parking'
+    return(benchmark_settings(parking, scenario, setting))
+  }
   if (scenario %in% c('adu', 'development_fees')) {
     return(benchmark_settings(parameters, scenario, setting))
   }
@@ -27,9 +32,6 @@ benchmark_display_settings <- function(parameters, scenario, setting) {
   } else if (scenario == 'missing_middle') {
     values['completion_rate'] <- benchmark_settings(parameters, scenario,
       setting)['completion_rate']
-  } else if (scenario == 'parking') {
-    values['avoidable_space_cost'] <- benchmark_settings(parameters,
-      scenario, setting)['avoidable_space_cost']
   }
   values
 }
@@ -139,8 +141,26 @@ benchmark_response <- function(scenario, settings, inputs, horizon = 5) {
     stopifnot(cost_reduction >= 0, cost_reduction < 1)
     relative_response <- (1 - cost_reduction) ^
       (-settings['cost_response_elasticity']) - 1
-    additional_permits <- rep(inputs$annual_permitted_units *
-      settings['binding_construction_share'] * relative_response, horizon)
+    if ('capacity_uplift' %in% names(settings)) {
+      multifamily <- inputs$recent_multifamily_share
+      stopifnot(length(multifamily) == 1, is.finite(multifamily),
+        multifamily >= 0, multifamily <= 1)
+      mix <- c(multifamily, 1 - multifamily)
+      binding <- settings['binding_construction_share'] * settings[c(
+        'multifamily_binding_multiplier', 'other_binding_multiplier')]
+      capacity <- settings[c('multifamily_capacity_share',
+        'other_capacity_share')]
+      # Partition baseline flow so projects receiving a capacity uplift
+      # do not also receive the cost-driven increase in project starts.
+      stopifnot(all(capacity <= binding), all(binding <= 1))
+      cost_additions <- sum(mix * (binding - capacity)) * relative_response
+      capacity_additions <- sum(mix * capacity) * settings['capacity_uplift']
+      increase <- cost_additions + capacity_additions
+    } else {
+      increase <- settings['binding_construction_share'] * relative_response
+    }
+    additional_permits <- rep(inputs$annual_permitted_units * increase,
+      horizon)
   } else if (scenario == 'adu') {
     # Transfer a fraction of observed additions after existing policy,
     # legalization and local feasibility are accounted for in one factor.

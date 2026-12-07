@@ -15,7 +15,7 @@
   const range_labels: Record<string, string> = {
     missing_middle: 'Range with Auckland completion rates',
     transit_density: 'Range using the São Paulo study bounds',
-    parking: 'Range under different parking cost assumptions',
+    parking: 'Range from cost savings alone to a larger capacity response',
     adu: 'Range under different ADU take-up assumptions',
     development_fees: 'Range under different construction responses'
   };
@@ -213,9 +213,9 @@
         'uses a fixed scenario scale so you can still compare the bars.'}
     An arrow marks bars that exceed it. See the table for their full values.
     The transit density control holds the mapped area fixed.</p>
-  <p>The ranges hold policy coverage, timing, and other inputs fixed.
-    The rail range uses uncertainty from the source study. The other two
-    vary completion rates or parking costs. None is a confidence interval
+  <p>The rail range uses uncertainty from the source study. The parking
+    range varies costs, coverage and the number of homes that fit on a site.
+    None is a confidence interval
     for statewide housing production. Compare the reforms separately.</p>
   <p>Unreviewed local zoning and transferring research from other markets
     remain substantial uncertainties. Parking's production response is

@@ -1280,3 +1280,10 @@ a $25,000 cost reduction. Methods and downloads document the assumptions.
 Added ADU and fee examples to the neighborhood illustration. Street
 photos follow their city's aerial views where available. Added a licensed
 Oregon cottage photo and Portland's reported development fee savings.
+
+### 2026-12-07: Revise the parking reform model
+
+Modeled lower costs and more homes per site as separate channels. Used
+recent ACS multifamily housing shares across states, raised the central
+cost per space to $30,000, and preserved the former cost-only low case.
+Methods and downloads identify the assumptions and remaining limits.

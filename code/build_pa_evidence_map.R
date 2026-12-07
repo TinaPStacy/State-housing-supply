@@ -39,6 +39,8 @@ evidence_map <- list(
   parameters = as_records(parameters),
   additional_parameters = as_records(read.csv(
     'data/additional_benchmark_parameters.csv')),
+  parking_parameters = as_records(read.csv(
+    'data/parking_benchmark_parameters.csv')),
   adu_reference = list(year = 2024, value = 26648,
     definition = 'Observed California ADUs added, not a causal effect',
     source_url = paste0('https://dof.ca.gov/wp-content/sites/352/',
@@ -46,7 +48,8 @@ evidence_map <- list(
   displayed_bounds = list(
     transit_density = 'Published coefficient plus or minus 1.96 robust SE',
     missing_middle = '95%, 97%, 99% completion; Auckland section 5.4 note 20',
-    parking = 'Assumed avoidable cost per space: $5,000, $15,000, $35,000',
+    parking = paste('Low preserves the prior cost-only central case.',
+      'Central and high vary costs, exposure and capacity response.'),
     other_parameters = 'Fixed at central values for the displayed ranges'),
   measured_inputs = as_records(read.csv(
     'output/calibration/pa_measured_inputs.csv')),
