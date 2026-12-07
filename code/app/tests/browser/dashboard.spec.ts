@@ -91,9 +91,11 @@ test('nine lots show three separate policy mechanisms', async ({ page }) => {
     'Nine lots: eight homes and one parking site.',
     'Selected site: 1 before → 4 after · +3 net homes',
     'Selected site: 1 before → 8 after · +7 net homes',
-    'Selected site: 0 before → 4 after · +4 net homes'
+    'Selected site: 0 before → 4 after · +4 net homes',
+    'Selected site: 1 before → 2 after · +1 net homes',
+    'An example project saves $25,000 per home.'
   ];
-  for (const stage of [0, 1, 2, 3, 0]) {
+  for (const stage of [0, 1, 2, 3, 4, 5, 0]) {
     await page.locator(`[data-stage="${stage}"]`).evaluate(el =>
       el.scrollIntoView({ block: 'center' }));
     await expect(page.locator('.lot_visual figcaption'))

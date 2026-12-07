@@ -1,10 +1,11 @@
 <script lang="ts">
   let { stage = 0 }: { stage?: number } = $props();
   const labels = ['Starting neighborhood', 'Missing middle',
-    'Transit-oriented density', 'Parking reform'];
-  const sites = [-1, 3, 2, 7];
-  const before = [0, 1, 1, 0];
-  const after = [0, 4, 8, 4];
+    'Transit-oriented density', 'Parking reform', 'Backyard cottage',
+    'Lower development fees'];
+  const sites = [-1, 3, 2, 7, 4, 5];
+  const before = [0, 1, 1, 0, 1, 1];
+  const after = [0, 4, 8, 4, 2, 1];
 </script>
 <figure class="neighborhood_visual">
   <p class="eyebrow">ILLUSTRATION, NOT AN ESTIMATE</p>
@@ -42,6 +43,15 @@
               stroke-width="3" />
           {/each}
           <text x="70" y="117" text-anchor="middle">Parking</text>
+        {:else if selected && stage === 4}
+          <path d="M16 57 L45 30 L74 57 V94 H16 Z"
+            fill="var(--secondary-dark)" />
+          <path d="M82 69 L104 48 L126 69 V94 H82 Z"
+            fill="var(--accent-dark)" />
+          <text x="70" y="117" text-anchor="middle">Home + ADU</text>
+        {:else if selected && stage === 5}
+          <text x="70" y="55" text-anchor="middle">$50,000 fee</text>
+          <text x="70" y="88" text-anchor="middle">↓ $25,000</text>
         {:else if homes === 1}
           <path d="M37 55 L70 25 L103 55 V93 H37 Z"
             fill="var(--secondary-dark)" />
@@ -64,6 +74,7 @@
     not typical project sizes or predicted policy effects.</p>
   <figcaption aria-live="polite">
     {#if stage === 0}Nine lots: eight homes and one parking site.
+    {:else if stage === 5}An example project saves $25,000 per home.
     {:else}Selected site: {before[stage]} before → {after[stage]} after
       · +{after[stage] - before[stage]} net homes{/if}
   </figcaption>

@@ -15,6 +15,9 @@ test('aerial frames follow the scroll and the reform chapters',
     await expect(place).toHaveText('Buffalo');
     await expect(story.getByRole('button', { name: 'Parking reform' }))
       .toHaveAttribute('aria-current', 'step');
+    await expect(story.locator('.street_photos').filter({
+      hasText: 'Apartments along Main Street'
+    }).locator('xpath=..')).toContainText('Buffalo');
     await story.getByRole('button', { name: 'Philadelphia' }).click();
     await expect(place).toHaveText('Philadelphia');
     await page.setViewportSize({ width: 390, height: 844 });

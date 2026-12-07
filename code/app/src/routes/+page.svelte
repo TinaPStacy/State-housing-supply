@@ -73,14 +73,14 @@
   </section>
   <MovingChains />
   <section id="permission" class="lot_story"
-    aria-label="Three reforms that allow more homes">
+    aria-label="Five reforms that can help more homes get built">
     <div class="lot_visual"><Neighborhood {stage} /></div>
     <div class="lot_steps">
       <div data-stage="0" class="scene_copy">
         <p class="eyebrow">03 · CHANGING WHAT CAN BE BUILT</p>
-        <h2>Three reforms that allow more homes.</h2>
+        <h2>Five ways to make it easier to build homes.</h2>
         <p>Start with nine lots: eight houses and a parking lot near
-          transit. Each reform below changes what can be built.</p>
+          transit. These reforms change what can be built or what it costs.</p>
       </div>
       <div data-stage="1" class="scene_copy">
         <p class="eyebrow">MISSING MIDDLE</p>
@@ -116,6 +116,23 @@
           <a href="https://doi.org/10.1080/01944363.2013.785346">
             Manville (2013)</a>.</p>
       </div>
+      <div data-stage="4" class="scene_copy">
+        <p class="eyebrow">ACCESSORY DWELLING UNITS</p>
+        <h2>A small home beside an existing one.</h2>
+        <p>Allow one additional home on a lot with a single-family house.
+          It could be a backyard cottage or a converted garage.</p>
+        <p>California recorded 26,648 ADUs added in 2024 under a broader
+          set of policies. <a href={`${base}/methods/#additional-reforms`}>
+          See how we use that example</a>.</p>
+      </div>
+      <div data-stage="5" class="scene_copy">
+        <p class="eyebrow">LOWER DEVELOPMENT FEES</p>
+        <h2>Lower the cost of getting a project built.</h2>
+        <p>Our example cuts fees from $50,000 to $25,000 per home. The
+          savings can make a project financially feasible, while communities
+          still need to fund infrastructure and services.</p>
+        <p><a href="#portland_fee_example">See Portland’s example ↓</a></p>
+      </div>
     </div>
   </section>
   <section id="on_the_ground" class="satellite_section">
@@ -123,10 +140,35 @@
     <h2>See the change from above.</h2>
     <p>Aerial photos of six neighborhoods, grouped by reform. Scroll to move
       through the years, or jump to a reform or place. These views
-      illustrate development, rather than isolate a reform’s causal effect.</p>
+      illustrate development. Where we have a street-level photo, it follows
+      the aerial views for that place.</p>
     <SatelliteScroller sites={data.satellite_sites}
-      story={data.satellite_story} />
-    <NeighborhoodPhotos photos={data.neighborhood_photos} />
+      story={data.satellite_story} photos={data.neighborhood_photos} />
+    <div id="oregon_adu_example" class="story_scene">
+      <NeighborhoodPhotos photos={data.neighborhood_photos.filter(
+        (photo: Record<string, string>) => photo.site_id === 'oregon_adu')} />
+      <div class="scene_copy">
+        <p class="eyebrow">ACCESSORY DWELLING UNITS</p>
+        <h3>What a backyard cottage looks like.</h3>
+        <p>This detached home shows how a second dwelling can fit on an
+          existing lot.</p>
+      </div>
+    </div>
+    <div id="portland_fee_example" class="story_scene">
+      <div class="housing_gap_visual">
+        <span class="large_stat">$25,221</span>
+        <p>Average fee exemption per qualifying home</p>
+      </div>
+      <div class="scene_copy">
+        <p class="eyebrow">LOWER DEVELOPMENT FEES · PORTLAND, OREGON</p>
+        <h3>A change you can see in project costs.</h3>
+        <p>In the first five months of Portland’s temporary exemption,
+          265 housing units met the program requirements. The city reports
+          the fees waived. Its report does not establish how many of those
+          homes would have been built without the exemption.</p>
+        <a href="https://www.portland.gov/ppd/documents/report-temporary-sdc-exemptions-housing-aug-15-2025-through-jan-15-2026/download">Read Portland’s report ↗</a>
+      </div>
+    </div>
   </section>
   <section class="story_scene">
     <div class="housing_gap_visual">

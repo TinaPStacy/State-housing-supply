@@ -1274,3 +1274,9 @@ Added two scenarios to the annual stack for all states and DC. The ADU
 benchmark uses California's observed rate and assumed incremental
 take-up. The fee benchmark varies the assumed construction response to
 a $25,000 cost reduction. Methods and downloads document the assumptions.
+
+### 2026-12-07: Show all five reforms on the Story page
+
+Added ADU and fee examples to the neighborhood illustration. Street
+photos follow their city's aerial views where available. Added a licensed
+Oregon cottage photo and Portland's reported development fee savings.

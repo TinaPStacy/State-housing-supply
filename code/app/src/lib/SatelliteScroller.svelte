@@ -1,7 +1,10 @@
 <script lang="ts">
   import { base } from '$app/paths';
+  import NeighborhoodPhotos from './NeighborhoodPhotos.svelte';
   type Row = Record<string, string>;
-  let { sites, story }: { sites: Row[]; story: Row[] } = $props();
+  let { sites, story, photos }: {
+    sites: Row[]; story: Row[]; photos: Row[];
+  } = $props();
 
   // Reform groups in the order the homepage introduces them.
   const groups = [
@@ -96,6 +99,8 @@
         </div>
       {/if}
     {/each}
+    <a href="#oregon_adu_example">Backyard cottages</a>
+    <a href="#portland_fee_example">Lower development fees</a>
   </nav>
   <div class="satellite_layout">
     <figure class="satellite_visual">
@@ -155,8 +160,13 @@
             <h3>{step.card?.heading}</h3>
             <p>{step.card?.body}</p>
             {#if last}
+              {@const matching_photos = photos.filter(photo =>
+                photo.site_id === step.site.site_id)}
               <p class="small"><a href={step.site.study_url} target="_blank"
                 rel="noreferrer">Read {step.site.study_label} ↗</a></p>
+              {#if matching_photos.length}
+                <NeighborhoodPhotos photos={matching_photos} />
+              {/if}
             {/if}
           </div>
         {/if}
@@ -176,6 +186,8 @@
   .chapter button { border: 0; background: none; padding: 2px 0;
     text-align: left; cursor: pointer; }
   .chapter_name { font-weight: 600; font-size: 14px; }
+  .satellite_chapters > a { flex: 0 0 auto; font-size: 14px;
+    padding: 2px 0; }
   .chapter.active .chapter_name { color: var(--accent-dark); }
   .chapter_places { display: flex; gap: 10px; font-size: 13px; }
   .chapter_places button { color: #535d76; text-decoration: underline;
