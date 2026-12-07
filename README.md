@@ -1293,3 +1293,8 @@ Methods and downloads identify the assumptions and remaining limits.
 Removed two navigation links from the opening text. Kept the Freddie
 Mac citation, moving-chains section, and affordability page.
 Added a plain-text scroll cue at the end of the introduction.
+
+### 2026-12-07: Restore Next navigation on the Story page
+
+Replaced the scroll cue with Next links between the main sections.
+Readers can still scroll normally, including through the aerial sequence.

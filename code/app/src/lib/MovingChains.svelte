@@ -1,5 +1,8 @@
 <script lang="ts">
-  let { heading_level = 'h2' }: { heading_level?: 'h1' | 'h2' } = $props();
+  import type { Snippet } from 'svelte';
+  let { heading_level = 'h2', children }: {
+    heading_level?: 'h1' | 'h2'; children?: Snippet;
+  } = $props();
 </script>
 <section class="moving_chains" aria-labelledby="moving_chain_heading">
   <p class="eyebrow">WHY SUPPLY MATTERS</p>
@@ -29,6 +32,7 @@
     household with a lower income. Chains can end when a household forms
     or someone moves from outside the area. Public and assisted housing,
     preservation, and income supports remain essential.</p>
+  {@render children?.()}
 </section>
 <style>
   .moving_chains { max-width: 1000px; margin: 40px auto;

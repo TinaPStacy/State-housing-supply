@@ -84,8 +84,14 @@ test('map, shortfall context and browser history', async ({ page }) => {
     .toHaveAttribute('aria-current', 'step');
 });
 
-test('nine lots show three separate policy mechanisms', async ({ page }) => {
+test('Next navigation and five policy illustrations work together',
+  async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('link', { name: 'Next: Why the housing gap matters' })
+    .click();
+  await expect(page).toHaveURL(/#housing_gap$/);
+  await page.getByRole('link', { name: 'Next: Why new housing helps' }).click();
+  await expect(page).toHaveURL(/#moving_chain_heading$/);
   await expect(page.locator('.lot_visual [data-lot]')).toHaveCount(9);
   const captions = [
     'Nine lots: eight homes and one parking site.',
@@ -102,7 +108,8 @@ test('nine lots show three separate policy mechanisms', async ({ page }) => {
       .toHaveText(captions[stage]);
   }
   await page.getByLabel('Choose a state').selectOption('36');
-  await page.getByRole('link', { name: 'Explore your state' }).click();
+  await page.getByRole('link', { name: 'Explore your state →', exact: true })
+    .click();
   await expect(page.getByLabel('State', { exact: true })).toHaveValue('36');
 });
 

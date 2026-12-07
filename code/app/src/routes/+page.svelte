@@ -29,6 +29,10 @@
 <svelte:head>
   <title>More homes are possible | State Housing Navigator</title>
 </svelte:head>
+{#snippet next_section(target: string, title: string)}
+  <a class="story_next" href={`#${target}`} aria-label={`Next: ${title}`}>
+    Next <span aria-hidden="true">↓</span></a>
+{/snippet}
 <main id="main" class="scroll_story">
   <div class="story_toolbar">
     <span>ABOUT 3 MINUTES</span>
@@ -51,7 +55,7 @@
         <a href="https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied">3.7 million</a>.</p>
       <p>State rules decide much of what can be built. Changing them is
         one of the most direct ways to get more homes.</p>
-      <p class="scroll_cue">Scroll to explore <span aria-hidden="true">↓</span></p>
+      {@render next_section('housing_gap', 'Why the housing gap matters')}
     </div>
   </section>
   <section id="housing_gap" class="story_scene">
@@ -67,9 +71,12 @@
         or cannot move to where jobs are.
         <a href="https://data.census.gov/table/ACSDT1Y2024.B25070">Census
         rent data</a>.</p>
+      {@render next_section('moving_chain_heading', 'Why new housing helps')}
     </div>
   </section>
-  <MovingChains />
+  <MovingChains>
+    {@render next_section('permission', 'Five housing reforms')}
+  </MovingChains>
   <section id="permission" class="lot_story"
     aria-label="Five reforms that can help more homes get built">
     <div class="lot_visual"><Neighborhood {stage} /></div>
@@ -129,7 +136,7 @@
         <p>Our example cuts fees from $50,000 to $25,000 per home. The
           savings can make a project financially feasible, while communities
           still need to fund infrastructure and services.</p>
-        <p><a href="#portland_fee_example">See Portland’s example ↓</a></p>
+        {@render next_section('on_the_ground', 'What the changes look like')}
       </div>
     </div>
   </section>
@@ -167,8 +174,9 @@
         <a href="https://www.portland.gov/ppd/documents/report-temporary-sdc-exemptions-housing-aug-15-2025-through-jan-15-2026/download">Read Portland’s report ↗</a>
       </div>
     </div>
+    {@render next_section('your_state', 'Explore your state')}
   </section>
-  <section class="story_scene">
+  <section id="your_state" class="story_scene">
     <div class="housing_gap_visual">
       <span class="large_stat">Your state</span>
       <p>Shortfall · reforms · homes added</p>
@@ -186,9 +194,10 @@
         Explore your state →</a></p>
       <p class="small">Estimates scale research results to each state using
         stated assumptions. They are not forecasts.</p>
+      {@render next_section('beyond_supply', 'Housing affordable to all')}
     </div>
   </section>
-  <section class="affordability_next">
+  <section id="beyond_supply" class="affordability_next">
     <p class="eyebrow">06 · BEYOND SUPPLY</p>
     <h2>How do we make housing affordable to all households?</h2>
     <p>More homes are part of the answer. Public and assisted housing,
@@ -198,8 +207,12 @@
   </section>
 </main>
 <style>
-  .scene_copy .scroll_cue { color: var(--accent-dark); font-size: 15px;
-    font-weight: 600; margin: 1.5rem 0 0; }
+  .story_next { display: inline-flex; align-items: center; gap: 0.6rem;
+    min-height: 44px; margin-top: 1rem; padding: 0.25rem 1rem;
+    color: var(--accent-dark); border: 1px solid currentColor;
+    border-radius: 1.5rem; font-weight: 600; text-decoration: none; }
+  .story_next:hover { background: var(--accent-soft); }
+  .scroll_story :global([id]) { scroll-margin-top: 5.5rem; }
   .affordability_next { max-width: 850px; margin: 40px auto;
     padding: 36px 0; }
   .affordability_next h2 { font-size: clamp(28px, 3.5vw, 40px); }
