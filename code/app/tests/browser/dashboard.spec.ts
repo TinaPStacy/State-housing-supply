@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 test('palette updates reform fills and survives reload', async ({ page }) => {
-  await page.goto('/dashboard/?state=42&slide=1');
+  await page.goto('/dashboard/?state=06&slide=1');
   const swatch = page.locator('.policy_picker .swatch').first();
   const color = () => swatch.evaluate(el => getComputedStyle(el).backgroundColor);
   await page.locator('.palette_preview summary').click();
@@ -11,8 +11,8 @@ test('palette updates reform fills and survives reload', async ({ page }) => {
   await expect.poll(color).toBe('rgb(39, 76, 119)');
   await expect(page.locator('.palette_status').first())
     .toContainText('Navy + teal');
-  await expect(page.locator('.brand_icon'))
-    .toHaveCSS('color', 'rgb(23, 56, 88)');
+  await expect(page.locator('.equicity_logo'))
+    .toHaveAttribute('alt', 'Equicity Research');
   await expect(page.locator('#reference_chart path[stroke="var(--reform-transit)"]')
     .last()).toHaveCSS('stroke', 'rgb(145, 199, 189)');
   await page.reload();
@@ -20,8 +20,6 @@ test('palette updates reform fills and survives reload', async ({ page }) => {
   await page.locator('.palette_preview summary').click();
   await page.getByRole('button', { name: 'Plum + sage', exact: true }).click();
   await expect.poll(color).toBe('rgb(140, 79, 117)');
-  await expect(page.locator('.brand_icon'))
-    .toHaveCSS('color', 'rgb(105, 53, 83)');
   await page.getByRole('button', { name: 'Purple + pink + baby blue' }).click();
   await expect.poll(color).toBe('rgb(148, 112, 196)');
   const fills = await page.locator('#simulation_chart > rect').evaluateAll(
@@ -33,7 +31,7 @@ test('palette updates reform fills and survives reload', async ({ page }) => {
 
 test('reform coverage keeps the state shortfall scale fixed',
   async ({ page }) => {
-  await page.goto('/dashboard/?state=42&slide=1&share=10');
+  await page.goto('/dashboard/?state=06&slide=1&share=10');
   const chart = page.locator('#simulation_chart');
   await expect(chart).toBeVisible();
   await expect(page.locator('#simulation_share')).toBeEnabled();
@@ -66,7 +64,7 @@ test('map, shortfall context and browser history', async ({ page }) => {
   }
   await page.getByRole('button', { name: 'Question 2:' }).click();
   await expect(page.locator('#heading-1'))
-    .toHaveText('What could reforms add?');
+    .toHaveText('What could each reform add?');
   await page.getByRole('button', { name: 'Question 1:' }).click();
   await page.goBack();
   await expect(page.getByRole('button', { name: 'Question 2:' }))
@@ -116,36 +114,84 @@ test('mobile and reduced motion remain readable', async ({ page }) => {
 
 test('legacy reform links open the simulator with that reform',
   async ({ page }) => {
-    await page.goto('/dashboard/?slide=3&state=42&reform=parking');
-    await expect(page.getByRole('checkbox', { name: /Parking reform/ }))
+    await page.goto('/dashboard/?slide=3&state=06&reform=parking');
+    const legacy = page.locator('details').filter({
+      has: page.locator('#simulation_chart') });
+    await expect(legacy.getByRole('checkbox', { name: /Parking reform/ }))
       .toBeChecked();
-    await expect(page.getByRole('checkbox', { name: /Missing middle/ })).not.toBeChecked();
+    await expect(legacy.getByRole('checkbox', { name: /Missing middle/ }))
+      .not.toBeChecked();
     await page.getByRole('link', { name: 'The research' }).click();
     await expect(page.getByRole('heading', { name: 'Auckland' })).toBeVisible();
   });
 
 test('combined reforms, takeaway, table and URL stay consistent',
   async ({ page }) => {
-    await page.goto('/dashboard/?state=42&slide=1');
+    await page.goto('/dashboard/?state=06&slide=1');
+    await page.locator('summary').filter({
+      hasText: 'Earlier exploratory simulator' }).click();
+    const legacy = page.locator('details').filter({
+      has: page.locator('#simulation_chart') });
     await expect(page.locator('#simulation_chart')).toBeVisible();
     const total = async () => Number((await page
       .locator('.simulation_counter strong').innerText())
       .replace(/[+,]/g, ''));
     const all = await total();
     expect(all).toBeGreaterThan(0);
-    await expect(page.locator('.takeaway_text')).toContainText('Pennsylvania');
-    await page.getByRole('checkbox', { name: /Parking reform/ }).uncheck();
+    await expect(page.locator('.takeaway_text')).toContainText('California');
+    await legacy.getByRole('checkbox', { name: /Parking reform/ }).uncheck();
     expect(await total()).toBeLessThan(all);
     await page.locator('#simulation_year').fill('3');
     await expect(page.locator('.simulation_counter span').first())
       .toContainText('2029');
     await page.reload();
     await expect(page.locator('#simulation_year')).toHaveValue('3');
-    await expect(page.getByRole('checkbox', { name: /Parking reform/ })).not.toBeChecked();
+    await expect(legacy.getByRole('checkbox', { name: /Parking reform/ }))
+      .not.toBeChecked();
     await page.getByText('Adjust the assumptions', { exact: true }).click();
     await page.getByLabel('Response relative to research case').selectOption('0');
     await expect(page.locator('.simulation_counter strong')).toHaveText('+0');
     const download = page.waitForEvent('download');
     await page.getByRole('button', { name: 'Download this simulation CSV' }).click();
-    expect((await download).suggestedFilename()).toContain('exploratory-42');
+    expect((await download).suggestedFilename()).toContain('exploratory-06');
+  });
+
+test('Pennsylvania comparisons match the published calculation',
+  async ({ page }) => {
+    await page.goto('/dashboard/?state=42&slide=1');
+    const response = await page.request.get('/data/pa_benchmark_comparison.csv');
+    const { csvParse } = await import('d3-dsv');
+    const rows = csvParse(await response.text());
+    const central = rows.filter(row => row.setting === 'central');
+    await expect(page.locator('.comparison_grid article')).toHaveCount(3);
+    for (const [index, row] of central.entries()) {
+      const number = (Math.round(+row.additional_net_homes / 100) * 100)
+        .toLocaleString('en-US');
+      await expect(page.locator('.comparison_grid .result').nth(index))
+        .toHaveText(`+${number}`);
+    }
+    await expect(page.locator('#question-1'))
+      .toContainText('not confidence intervals');
+    await expect(page.locator('#simulation_chart')).toHaveCount(0);
+    const chart = page.locator('#pa_benchmark_chart');
+    await expect(chart.locator('rect')).toHaveCount(3);
+    const shortages = await page.request.get('/data/national_shortfalls.csv');
+    const latest = csvParse(await shortages.text())
+      .find(row => row.state_fips === '42' && row.year === '2024' &&
+        row.specification === 'demographic_controls' &&
+        +row.rent_percentile === 25 && +row.vacancy_target === 0.05)!;
+    const axis = +latest.shortfall || Math.max(1,
+      ...rows.map(row => +row.additional_net_homes));
+    await expect(chart).toHaveAttribute('data-axis-top', String(axis));
+    const transit_bar = chart.locator('rect').nth(1);
+    const medium_height = await transit_bar.getAttribute('height');
+    await page.getByLabel('Allowed density near transit (central case)')
+      .selectOption({ label: 'High (+2.0 FAR)' });
+    await expect(transit_bar).not.toHaveAttribute('height', medium_height!);
+    await expect(chart).toHaveAttribute('data-axis-top', String(axis));
+    await page.locator('.palette_preview summary').click();
+    await page.getByRole('button', { name: 'Navy + teal', exact: true })
+      .click();
+    await expect(chart.locator('rect').first())
+      .toHaveCSS('fill', 'rgb(39, 76, 119)');
   });

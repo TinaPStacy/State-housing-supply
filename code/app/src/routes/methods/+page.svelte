@@ -1,5 +1,5 @@
 <script lang="ts">import { base } from '$app/paths';</script>
-<svelte:head><title>Methods | State Housing Supply</title></svelte:head>
+<svelte:head><title>Methods | State Housing Navigator</title></svelte:head>
 <main id="main" class="prose">
   <p class="eyebrow">METHODS & ASSUMPTIONS</p>
   <h1>How the estimates are made.</h1>
@@ -60,11 +60,110 @@
     five-year horizon. Archived-release errors also reflect changes in
     Census methods, so they are revision diagnostics, not model-selection
     evidence. No uncertainty interval is validated.</p>
-  <h2>From permission to completed homes</h2>
-  <p>A transparent accounting model can link eligible properties, the share
-    constrained by a rule, take-up, and net homes per project. Translating
-    permits into housing requires explicit delivery and completion
-    assumptions. These parameters have not yet been calibrated.</p>
+  <h2 id="cost-adjusted-shortfalls">Shortfalls in 2000 and 2024</h2>
+  <p>We use Census 2000 and ACS 2024 public use microdata to estimate
+    how household formation varies with local rents after accounting for
+    housing quality, demographics, and state differences. The central case
+    compares each area with the 25th percentile rent in similar labor
+    markets and assumes 5% nonseasonal vacancy. We also vary the rent
+    benchmark, vacancy target, and marital status controls.</p>
+  <p>A second approach uses household formation observed in cheaper peers,
+    matched by age, sex, and positive income. Where peer samples are too
+    small, the range allows for all possible household formation rates in
+    those groups. These estimates describe conditional statewide gaps.
+    The older annual series uses observed 2000 rates and is shown separately.</p>
+  <h2 id="national-benchmarks">State reform comparisons</h2>
+  <p>Each reform uses a common state baseline based on recent net housing
+    growth. Permit flows use the 2023–2025 Census Building Permits Survey
+    monthly totals. Outside Pennsylvania, detached housing is a proxy for
+    where missing middle reform could apply. For transit, we estimate the
+    share of recently built homes within a half mile of qualifying existing
+    rail stops, using Census block points and ACS construction periods.
+    We report the share that could not be assigned to a 2020 housing block
+    group in the <a href={`${base}/data/national_benchmark_exposure.csv`}>
+      input CSV</a>. Local eligibility and the permit response remain scenario
+    assumptions. Low, medium, and high transit density vary the permitted floor
+    area at the same mapped locations. Effects are compared separately.</p>
+  <h2 id="pa-benchmarks">Pennsylvania's five-year comparisons</h2>
+  <p>The Pennsylvania comparison now uses a separate, reproducible model
+    for five full years, January 2027 through December 2031. Each reform
+    is compared with the same baseline. Joint low, central and high cases
+    vary stated assumptions; they are not confidence intervals. The
+    effects cannot be added to estimate a reform package.</p>
+  <p>The central baseline extends average annual net stock changes during
+    2023–2025 within Census PEP Vintage 2025. The July 2025 stock is advanced
+    1.5 years to January 2027 using that same trend. Alternative growth
+    windows are reported separately, so changing reform assumptions does
+    not also change the baseline. This trend is a planning comparator,
+    not an economic forecast or an inventory of future enacted changes.</p>
+  <p>Private permit flow is the 2023–2025 average of complete annual sums
+    of Census monthly Building Permits Survey observations, distributed
+    through FRED (PABPPRIV, not seasonally adjusted). Monthly sums need not
+    equal revised annual BPS totals. They measure gross authorizations;
+    PEP changes measure net stock. We do not substitute one for the other.</p>
+  <p>Exposure combines ACS 2024 five-year housing types and construction
+    periods, 2020 Census housing-block internal points, BTS National Transit
+    Map local and regional rail stops, and official Philadelphia and
+    Pittsburgh base zoning maps. Rail proximity uses a half-mile radial
+    distance, not walking distance. Recent-construction weights use homes
+    built since 2010, not observed future permits. Block allocation,
+    overlays, bonuses, variances and unreviewed municipalities limit the
+    legal interpretation. Housing form alone does not establish zoning.</p>
+  <ul>
+    <li>Missing middle uses the annual, spillover-adjusted permit path from
+      <a href="https://doi.org/10.1016/j.jue.2023.103555">Greenaway-McGrevy
+      and Phillips (2023)</a>. Full post-policy years 2017–2021 provide the
+      five-year pattern. Rounded values are reconciled to the published
+      total. The denominator is initial Auckland regional housing, not
+      eligible parcels. Scaling that regional response by the estimated
+      changed Pennsylvania housing footprint and a transfer factor is
+      an explicit assumption. Auckland's reform was broader.</li>
+    <li>Density near rail uses <a
+      href="https://doi.org/10.1257/pol.20230542">Anagol, Ferreira and Rexer
+      (2026)</a>, published Table 3, column 5: a 0.817 log building-application
+      response per permitted floor-area-ratio point (robust standard error
+      0.192). The central case assumes a 1.5-point increase and a 50%
+      transfer factor. Applying the proportional response to homes assumes
+      unchanged homes per project. This is a conditional dose, not a
+      parcel-specific estimate of moving every district to FAR 3.</li>
+    <li>Parking uses a cost model, not a measured causal housing-production
+      coefficient. The central case assumes requirements bind for half of
+      construction, half a space saved per home, $15,000 avoidable cost per
+      space and $350,000 development cost per home (constant 2024 dollars).
+      A cost elasticity of 0.5 is assumed, with zero to one sensitivity.
+      Seattle research informs plausibility of continued voluntary parking;
+      it does not identify this Pennsylvania production response.</li>
+  </ul>
+  <p>Central cases assign half of the unreviewed footprint to changed
+    development rights, with zero and full alternatives. The central
+    response-transfer factor for density reforms is 50%, tested from
+    zero to 100%. These midpoints are planning choices, not data estimates.
+    Missing middle assumes a one-year permit-to-completion lag, 97%
+    completion and one incremental loss per four completed homes. Transit
+    density assumes two years, 95% completion, 10% incremental losses and
+    a 25% within-state construction offset. Parking assumes 1.5 years, 95%
+    completion, no additional replacement losses and a 25% offset.</p>
+  <p>Permits arrive uniformly within each year. Completed cohorts determine
+    additions at each year end. Replacement losses are additional to
+    baseline losses. A construction offset means activity shifted from
+    elsewhere in the state, not displacement of residents. Missing middle's
+    central case applies no second offset because the Auckland estimate
+    already adjusts for regional spillovers.</p>
+  <p>One-at-a-time sensitivities identify influential assumptions. A separate
+    calculation varies the São Paulo coefficient by 1.96 robust standard
+    errors while holding other inputs central. That source-coefficient
+    interval excludes transfer and other model uncertainty. These
+    comparisons do not estimate rents, household displacement, welfare or
+    the effects of a particular bill.</p>
+  <p>Downloads:
+    <a href={`${base}/data/pa_benchmark_evidence.json`}>evidence and parameters
+      JSON</a>,
+    <a href={`${base}/data/pa_benchmark_parameters.csv`}>parameter CSV</a>,
+    <a href={`${base}/data/pa_benchmark_paths.csv`}>annual paths</a>,
+    <a href={`${base}/data/pa_benchmark_sensitivity.csv`}>assumption
+      sensitivities</a>, and
+    <a href={`${base}/data/pa_source_coefficient_sensitivity.csv`}>source
+      coefficient sensitivity</a>.</p>
   <h2>Which reforms?</h2>
   <p>These reforms match the challenge's policy scenarios and have a research
     base that includes credible causal evaluations of their potential to
@@ -76,7 +175,8 @@
   <ul><li>Missing middle: 2–6 homes on single-family parcels, up to three
     stories, with accommodating setbacks and lot coverage.</li>
     <li>Transit-oriented density: greater permitted density near major
-      transit stops. Transit eligibility awaits geographic validation.</li>
+      transit stops. The Pennsylvania model uses mapped rail proximity and
+      explicitly incomplete base-zoning proxies.</li>
     <li>Parking reform: eliminate minimum residential parking requirements.
       Developers may still provide parking.</li></ul>
   <h2>From a local study to a state projection</h2>
@@ -92,6 +192,7 @@
     require pretreatment fit, clean comparison areas, placebo checks,
     donor sensitivity, and checks for displacement of construction.</p>
   <h2 id="simulations">How the exploratory simulations work</h2>
+  <p>The earlier simulator uses the exploratory assumptions below.</p>
   <p>Choose one or more reforms and the share of the state's 2025 housing
     in areas comparable to the research cases (25% by default). This is a
     share of housing in comparable local markets, not the share of rezoned
@@ -140,6 +241,11 @@
     sensitivity, not statistical confidence intervals. Ten-year results are
     extrapolations. The CSV download records all inputs and the
     exploratory status.</p>
+  <h2>AI assistance</h2>
+  <p>Equicity Research used AI tools, including OpenAI Codex, to assist
+    with coding, literature searches, data preparation, and drafting.
+    Data sources, model assumptions, and validation checks are documented
+    in the project's reproducibility materials.</p>
   <h2>Limitations</h2>
   <p>We have not completed original causal evaluations, local policy
     exposure mapping, or international transfer calibration. The research

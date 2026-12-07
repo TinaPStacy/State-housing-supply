@@ -35,3 +35,21 @@ data/restricted/
 
 # Raw aerial crops are large and reproducible; provenance CSV is kept.
 data/raw/satellite/*/
+data/raw/neighborhood_photos/*.jpg
+output/submission/qa_docx*/
+output/previews/mobile-*.png
+data/raw/calibration/zoning/
+data/cleaned/*_zoning_geometry.csv
+data/raw/pums2000/*.TXT
+data/raw/pums2000/*.pdf
+data/raw/pums2000/*.partial
+data/raw/pums2000/pa_housing.csv
+data/raw/pums2000/pa_persons.csv
+output/calibration/pums_dictionary_check.txt
+data/raw/national/pums2000/*.TXT
+data/raw/national/pums2000/*.partial
+data/raw/national/pums2024/*.csv
+!data/raw/national/pums2024/*.metadata.csv
+data/cleaned/national/pums2000/*.csv
+!data/cleaned/national/pums2000/*.metadata.csv
+data/cleaned/national/pums2000/*.partial

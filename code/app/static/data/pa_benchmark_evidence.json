@@ -1,0 +1,453 @@
+{
+  "model_version": "pa_benchmark_1.0",
+  "selection_date": "2026-12-06",
+  "scope": "Pennsylvania; separate 2027-2031 conditional net-stock scenarios",
+  "publication_inventory": "data/literature/evidence_review.json",
+  "disclosure": "The older literature inventory retains its original unselected flags. This file records the subsequent model selections. Source estimates are not Pennsylvania causal effects. Parking costs, voluntary provision and quantity response are explicit scenario inputs.",
+  "source_estimates": [
+    {
+      "effect_id": "auckland_annual_2016",
+      "study_id": "auckland_2023",
+      "value": -2.63,
+      "unit": "additional_dwelling_permits_per_statistical_area",
+      "source_locator": "Section 5.4, published p. 13",
+      "source_url": "https://doi.org/10.1016/j.jue.2023.103555",
+      "standard_error": null,
+      "model_use": "Regional annual path; transfer and delivery explicit",
+      "selection_scope": "pa_benchmark_1.0_conditional_scenarios",
+      "selected_for_conditional_model": true
+    },
+    {
+      "effect_id": "auckland_annual_2017",
+      "study_id": "auckland_2023",
+      "value": 2.34,
+      "unit": "additional_dwelling_permits_per_statistical_area",
+      "source_locator": "Section 5.4, published p. 13",
+      "source_url": "https://doi.org/10.1016/j.jue.2023.103555",
+      "standard_error": null,
+      "model_use": "Regional annual path; transfer and delivery explicit",
+      "selection_scope": "pa_benchmark_1.0_conditional_scenarios",
+      "selected_for_conditional_model": true
+    },
+    {
+      "effect_id": "auckland_annual_2018",
+      "study_id": "auckland_2023",
+      "value": 6.79,
+      "unit": "additional_dwelling_permits_per_statistical_area",
+      "source_locator": "Section 5.4, published p. 13",
+      "source_url": "https://doi.org/10.1016/j.jue.2023.103555",
+      "standard_error": null,
+      "model_use": "Regional annual path; transfer and delivery explicit",
+      "selection_scope": "pa_benchmark_1.0_conditional_scenarios",
+      "selected_for_conditional_model": true
+    },
+    {
+      "effect_id": "auckland_annual_2019",
+      "study_id": "auckland_2023",
+      "value": 8.95,
+      "unit": "additional_dwelling_permits_per_statistical_area",
+      "source_locator": "Section 5.4, published p. 13",
+      "source_url": "https://doi.org/10.1016/j.jue.2023.103555",
+      "standard_error": null,
+      "model_use": "Regional annual path; transfer and delivery explicit",
+      "selection_scope": "pa_benchmark_1.0_conditional_scenarios",
+      "selected_for_conditional_model": true
+    },
+    {
+      "effect_id": "auckland_annual_2020",
+      "study_id": "auckland_2023",
+      "value": 12.09,
+      "unit": "additional_dwelling_permits_per_statistical_area",
+      "source_locator": "Section 5.4, published p. 13",
+      "source_url": "https://doi.org/10.1016/j.jue.2023.103555",
+      "standard_error": null,
+      "model_use": "Regional annual path; transfer and delivery explicit",
+      "selection_scope": "pa_benchmark_1.0_conditional_scenarios",
+      "selected_for_conditional_model": true
+    },
+    {
+      "effect_id": "auckland_annual_2021",
+      "study_id": "auckland_2023",
+      "value": 18,
+      "unit": "additional_dwelling_permits_per_statistical_area",
+      "source_locator": "Section 5.4, published p. 13",
+      "source_url": "https://doi.org/10.1016/j.jue.2023.103555",
+      "standard_error": null,
+      "model_use": "Regional annual path; transfer and delivery explicit",
+      "selection_scope": "pa_benchmark_1.0_conditional_scenarios",
+      "selected_for_conditional_model": true
+    },
+    {
+      "effect_id": "sao_paulo_multifamily_far_response",
+      "study_id": "sao_paulo_2026",
+      "value": 0.817,
+      "unit": "log_building_applications_per_FAR_point",
+      "source_locator": "Published Table 3 column 5; robust standard error 0.192",
+      "source_url": "https://doi.org/10.1257/pol.20230542",
+      "standard_error": 0.192,
+      "model_use": "Conditional project response; stable units per project",
+      "selection_scope": "pa_benchmark_1.0_conditional_scenarios",
+      "selected_for_conditional_model": true
+    }
+  ],
+  "parameters": [
+    {
+      "scenario": "missing_middle",
+      "parameter": "unknown_changed_share",
+      "low": 0,
+      "central": 0.5,
+      "high": 1,
+      "unit": "share",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Share of unreviewed single-unit housing footprint where benchmark changes existing rights; reviewed base rules are counted separately",
+      "source_url": "",
+      "source_locator": "Midpoint planning case between zero and full unknown coverage"
+    },
+    {
+      "scenario": "missing_middle",
+      "parameter": "response_transfer",
+      "low": 0,
+      "central": 0.5,
+      "high": 1,
+      "unit": "multiplier",
+      "evidence_class": "transfer_assumption",
+      "interpretation": "Joint transfer adjustment for narrower policy and Pennsylvania market response, not an estimated coefficient",
+      "source_url": "https://doi.org/10.1016/j.jue.2023.103555",
+      "source_locator": "Regional broader-reform effect used conditionally"
+    },
+    {
+      "scenario": "missing_middle",
+      "parameter": "completion_rate",
+      "low": 0.95,
+      "central": 0.97,
+      "high": 0.99,
+      "unit": "share",
+      "evidence_class": "external_reference_with_transfer_assumption",
+      "interpretation": "Reference completion range from New Zealand is a scenario range for Pennsylvania",
+      "source_url": "https://doi.org/10.1016/j.jue.2023.103555",
+      "source_locator": "Section 5.4 footnote 20"
+    },
+    {
+      "scenario": "missing_middle",
+      "parameter": "replacement_loss",
+      "low": 0.5,
+      "central": 0.25,
+      "high": 0,
+      "unit": "additional_losses_per_incremental_completed_home",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Central assumes induced four-home projects replace one existing home; upper has no additional demolition relative to baseline",
+      "source_url": "",
+      "source_locator": "Incremental losses only; do not subtract baseline demolition again"
+    },
+    {
+      "scenario": "missing_middle",
+      "parameter": "completion_lag",
+      "low": 2,
+      "central": 1,
+      "high": 0.5,
+      "unit": "years",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Permit-to-completion delay only; source annual response already includes policy-to-permit timing",
+      "source_url": "",
+      "source_locator": "Uniform within-year permit arrivals"
+    },
+    {
+      "scenario": "missing_middle",
+      "parameter": "within_state_offset",
+      "low": 0.5,
+      "central": 0,
+      "high": 0,
+      "unit": "share",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Central adds no second displacement discount because the source already adjusts regional spillovers; sensitivity allows additional Pennsylvania offsets",
+      "source_url": "https://doi.org/10.1016/j.jue.2023.103555",
+      "source_locator": "Section 5.4 spillover-adjusted annual effects"
+    },
+    {
+      "scenario": "transit_density",
+      "parameter": "radius_miles",
+      "low": 0.5,
+      "central": 0.5,
+      "high": 0.5,
+      "unit": "miles",
+      "evidence_class": "policy_definition",
+      "interpretation": "Half-mile radial catchment around qualifying local and regional rail stops",
+      "source_url": "https://www.bts.gov/national-transit-map",
+      "source_locator": "Quarter- and one-mile reach reported separately"
+    },
+    {
+      "scenario": "transit_density",
+      "parameter": "unknown_changed_share",
+      "low": 0,
+      "central": 0.5,
+      "high": 1,
+      "unit": "share",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Share of unreviewed near-rail construction footprint where new rights bind; reviewed base rules are counted separately",
+      "source_url": "",
+      "source_locator": "Midpoint planning case between zero and full unknown coverage"
+    },
+    {
+      "scenario": "transit_density",
+      "parameter": "far_increase",
+      "low": 0.5,
+      "central": 1.5,
+      "high": 2,
+      "unit": "FAR_points",
+      "evidence_class": "policy_assumption",
+      "interpretation": "Central target FAR 3 relative to assumed baseline FAR 1.5, not an observed baseline zoning mean",
+      "source_url": "",
+      "source_locator": "Baseline FAR sensitivity"
+    },
+    {
+      "scenario": "transit_density",
+      "parameter": "far_semi_elasticity",
+      "low": 0.817,
+      "central": 0.817,
+      "high": 0.817,
+      "unit": "log_building_permits_per_FAR_point",
+      "evidence_class": "published_structural_estimate",
+      "interpretation": "Multifamily building-permit response; dwelling conversion assumes stable units per project",
+      "source_url": "https://doi.org/10.1257/pol.20230542",
+      "source_locator": "Table 3 column 5; robust SE 0.192"
+    },
+    {
+      "scenario": "transit_density",
+      "parameter": "response_transfer",
+      "low": 0,
+      "central": 0.5,
+      "high": 1,
+      "unit": "multiplier",
+      "evidence_class": "transfer_assumption",
+      "interpretation": "Attenuates the log permitting response for transfer to Pennsylvania",
+      "source_url": "",
+      "source_locator": "Transfer and demand sensitivity"
+    },
+    {
+      "scenario": "transit_density",
+      "parameter": "completion_rate",
+      "low": 0.8,
+      "central": 0.95,
+      "high": 0.99,
+      "unit": "share",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Share of additional permits eventually completed; not an estimated Pennsylvania rate",
+      "source_url": "",
+      "source_locator": "Completion sensitivity"
+    },
+    {
+      "scenario": "transit_density",
+      "parameter": "replacement_loss",
+      "low": 0.2,
+      "central": 0.1,
+      "high": 0.05,
+      "unit": "lost_homes_per_completed_home",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "One replaced home per five, ten, or twenty new homes",
+      "source_url": "",
+      "source_locator": "Explicit redevelopment unit mix"
+    },
+    {
+      "scenario": "transit_density",
+      "parameter": "completion_lag",
+      "low": 3,
+      "central": 2,
+      "high": 1,
+      "unit": "years",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Permit-to-completion delay; no second policy-to-permit lag",
+      "source_url": "",
+      "source_locator": "Completion sensitivity"
+    },
+    {
+      "scenario": "transit_density",
+      "parameter": "within_state_offset",
+      "low": 0.5,
+      "central": 0.25,
+      "high": 0,
+      "unit": "share",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Share of activity offset elsewhere in Pennsylvania; excludes tenant displacement",
+      "source_url": "",
+      "source_locator": "Regional additionality sensitivity"
+    },
+    {
+      "scenario": "parking",
+      "parameter": "binding_construction_share",
+      "low": 0,
+      "central": 0.5,
+      "high": 1,
+      "unit": "share",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Share of baseline new construction affected by a binding minimum; not a share of existing homes",
+      "source_url": "",
+      "source_locator": "Explicit unknown-coverage scenario"
+    },
+    {
+      "scenario": "parking",
+      "parameter": "required_spaces",
+      "low": 0.5,
+      "central": 1,
+      "high": 1.5,
+      "unit": "spaces_per_affected_home",
+      "evidence_class": "policy_assumption",
+      "interpretation": "Representative binding minimum before repeal; voluntary provision remains allowed",
+      "source_url": "",
+      "source_locator": "Baseline requirement sensitivity"
+    },
+    {
+      "scenario": "parking",
+      "parameter": "voluntary_spaces",
+      "low": 0.75,
+      "central": 0.5,
+      "high": 0.25,
+      "unit": "spaces_per_affected_home",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Planning assumption compared with Seattle author-reported provision; not an estimated statewide rate",
+      "source_url": "https://doi.org/10.1016/j.landusepol.2019.104053",
+      "source_locator": "Author adaptation reports 0.49; used for plausibility not direct calibration"
+    },
+    {
+      "scenario": "parking",
+      "parameter": "avoidable_space_cost",
+      "low": 5000,
+      "central": 15000,
+      "high": 35000,
+      "unit": "constant_2024_USD_per_space",
+      "evidence_class": "cost_assumption",
+      "interpretation": "Includes an assumed surface and structured mix; central is below the structured-parking reference",
+      "source_url": "https://publications.wginc.com/hubfs/WGIs%20Parking%20Structure%20Cost%20Outlook%20for%202024.pdf",
+      "source_locator": "2024 structured median 29900; excludes land and certain other costs"
+    },
+    {
+      "scenario": "parking",
+      "parameter": "development_cost",
+      "low": 500000,
+      "central": 350000,
+      "high": 250000,
+      "unit": "constant_2024_USD_per_home",
+      "evidence_class": "cost_assumption",
+      "interpretation": "Assumed all-in unit cost; held in the same real-dollar basis as parking costs",
+      "source_url": "",
+      "source_locator": "Project-cost sensitivity; not an observed state mean"
+    },
+    {
+      "scenario": "parking",
+      "parameter": "cost_response_elasticity",
+      "low": 0,
+      "central": 0.5,
+      "high": 1,
+      "unit": "elasticity",
+      "evidence_class": "structural_assumption",
+      "interpretation": "Reduced-form quantity response to proportional cost reduction at fixed market conditions",
+      "source_url": "https://doi.org/10.5198/jtlu.2018.1340",
+      "source_locator": "Theory motivates mechanism; numeric elasticity is an assumption"
+    },
+    {
+      "scenario": "parking",
+      "parameter": "completion_rate",
+      "low": 0.8,
+      "central": 0.95,
+      "high": 0.99,
+      "unit": "share",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Share of additional permitted homes eventually completed",
+      "source_url": "",
+      "source_locator": "Completion sensitivity"
+    },
+    {
+      "scenario": "parking",
+      "parameter": "completion_lag",
+      "low": 2,
+      "central": 1.5,
+      "high": 1,
+      "unit": "years",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Permit-to-completion delay; mixed project types",
+      "source_url": "",
+      "source_locator": "Completion sensitivity"
+    },
+    {
+      "scenario": "parking",
+      "parameter": "within_state_offset",
+      "low": 0.5,
+      "central": 0.25,
+      "high": 0,
+      "unit": "share",
+      "evidence_class": "scenario_assumption",
+      "interpretation": "Share of activity offset elsewhere in Pennsylvania; excludes tenant displacement",
+      "source_url": "",
+      "source_locator": "Regional additionality sensitivity"
+    }
+  ],
+  "measured_inputs": [
+    {
+      "parameter": "detached_share",
+      "unit": "share_of_all_homes",
+      "value": 0.566174834477233,
+      "interpretation": "ACS 2024 five-year housing form, not zoning"
+    },
+    {
+      "parameter": "recent_construction_rail_share",
+      "unit": "share_of_recent_homes",
+      "value": 0.131406962419122,
+      "interpretation": "ACS recent homes weighted by 2020 block-point proximity"
+    },
+    {
+      "parameter": "annual_permitted_units",
+      "unit": "permitted_units_per_year",
+      "value": 24757.3333333333,
+      "interpretation": "Mean 2023-2025 sum of Census monthly BPS via FRED"
+    },
+    {
+      "parameter": "opening_stock_january_2027",
+      "unit": "housing_units",
+      "value": 5916300,
+      "interpretation": "PEP July 2025 plus 1.5 years of central trend"
+    },
+    {
+      "parameter": "annual_baseline_net_additions",
+      "unit": "net_homes_per_year",
+      "value": 22719.3333333333,
+      "interpretation": "Average changes during 2023-2025 within PEP Vintage 2025"
+    },
+    {
+      "parameter": "source_rounding_reconciliation",
+      "unit": "multiplier",
+      "value": 0.999740529558084,
+      "interpretation": "Reconciles rounded annual effects to the reported 21808 permits"
+    },
+    {
+      "parameter": "missing_middle_changed_share",
+      "unit": "share_of_all_homes",
+      "value": 0.0671497555416438,
+      "interpretation": "Single-unit homes in reviewed single-unit base districts, proxy"
+    },
+    {
+      "parameter": "missing_middle_unknown_share",
+      "unit": "share_of_all_homes",
+      "value": 0.66408545353074,
+      "interpretation": "Single-unit homes with unreviewed or unknown base rules, proxy"
+    },
+    {
+      "parameter": "transit_changed_share",
+      "unit": "share_of_recent_homes",
+      "value": 0.064661492010739,
+      "interpretation": "Recent homes near rail in reviewed changed base districts, proxy"
+    },
+    {
+      "parameter": "transit_unknown_share",
+      "unit": "share_of_recent_homes",
+      "value": 0.0383160421736948,
+      "interpretation": "Recent homes near rail with unreviewed or unknown base rules, proxy"
+    }
+  ],
+  "source_reconciliation": {
+    "auckland_published_total": 21808,
+    "auckland_initial_regional_stock": 530300,
+    "auckland_statistical_areas": 479,
+    "annual_rounding": "Annual source values are rounded. A common factor reconciles their 2016-2021 sum to the published 21808.",
+    "time_window": "Policy year 0 is the partial 2016 year. The model uses full post-policy years 2017-2021 as the permit pattern for 2027-2031, then applies completion timing."
+  },
+  "important_limits": ["Base-district block points do not establish parcel-level legal exposure.", "Unreviewed coverage uses a stated midpoint, with zero/full alternatives.", "Auckland is a broader reform and uses a regional dwelling denominator.", "The Sao Paulo coefficient concerns building applications, not units.", "Parking quantity elasticity is assumed, not causally estimated.", "Joint scenario ranges are not statistical uncertainty intervals."]
+}

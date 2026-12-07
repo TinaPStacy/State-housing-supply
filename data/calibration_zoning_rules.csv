@@ -1,0 +1,19 @@
+city,pattern,missing_middle_base_rule,transit_base_rule,rule_basis,source_url
+philadelphia,^RSD,changed,changed,Single-unit district and height below six stories,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^RSA,changed,changed,Single-unit district and height below six stories,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^RTA,already_multiple,changed,Two-unit district with low-rise height limit,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^RM1$,already_multiple,changed,Low-rise multifamily district,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^RM2$,already_multiple,changed,Base FAR 0.7 below proposed FAR 3,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^RM3$,already_multiple,changed,Base FAR 1.5 below proposed FAR 3,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^RM4$,already_multiple,already_permissive,Base FAR 3.5; retain existing more permissive rights,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^RMX1$,already_multiple,changed,Base FAR 1.5; master-plan conditions remain relevant,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^RMX2$,already_multiple,changed,Base FAR 2.5; master-plan conditions remain relevant,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^RMX3$,already_multiple,already_permissive,Base FAR 5; retain existing more permissive rights,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^CMX1$,unknown,unknown,Residential rights and dimensions depend on adjacent residential districts; retain as unknown,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^CMX2$,already_multiple,changed,Neighborhood mixed use with low-rise height cap,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^CMX2[.]5$,already_multiple,changed,Neighborhood mixed use with low-rise height cap,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+philadelphia,^CMX[345]$,already_multiple,already_permissive,Base FAR at least 5; retain existing more permissive rights,https://www.phila.gov/media/20260213170558/ZONING-QUICK-GUIDE_feb-2026.pdf
+pittsburgh,^R1[AD]-,changed,changed,Single-unit residential district with 40-foot base height cap,https://ecode360.com/45474235
+pittsburgh,^R[23]-,already_multiple,changed,Two- or three-unit residential district with 40-foot height cap,https://ecode360.com/45474235
+pittsburgh,^RM-(VL|L|M)$,already_multiple,changed,Multifamily district with 40- or 55-foot base height cap,https://ecode360.com/45474235
+pittsburgh,^RM-(H|VH)$,already_multiple,unknown,Height may already exceed six stories; other capacity limits require review,https://ecode360.com/45474235

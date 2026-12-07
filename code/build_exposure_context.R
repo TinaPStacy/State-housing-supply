@@ -20,7 +20,9 @@ read_exposure_context <- function(geography, file_stem) {
       suppressWarnings(jsonlite::fromJSON(request_url)),
       error = function(error) stop('Census exposure request failed: ',
         source_url, call. = FALSE))
-    raw <- as.data.frame(response[-1, ], stringsAsFactors = FALSE)
+    # Retain columns when a state request returns only one observation.
+    raw <- as.data.frame(response[-1, , drop = FALSE],
+      stringsAsFactors = FALSE)
     names(raw) <- response[1, ]
     write.csv(raw, raw_path, row.names = FALSE)
     write.csv(data.frame(source_url = source_url,

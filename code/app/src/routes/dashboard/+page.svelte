@@ -7,6 +7,7 @@
   import ShortageChart from '$lib/ShortageChart.svelte';
   import StockChart from '$lib/StockChart.svelte';
   import Simulation from '$lib/Simulation.svelte';
+  import PaBenchmarks from '$lib/PaBenchmarks.svelte';
   import { interpolate_shortfall } from '$lib/interpolate_shortfall';
   import { states, format_number } from '$lib/model';
   let { data } = $props();
@@ -39,6 +40,17 @@
     data.state_shortages.filter((row: any) => row.state_fips === state_fips)
   ));
   let latest_shortage = $derived(shortages.at(-1)!);
+  let national_shortfalls = $derived(data.national_shortfalls.filter(
+    (row: Record<string, string>) => row.state_fips === state_fips));
+  let anchors = $derived(national_shortfalls.filter(
+    (row: Record<string, string>) => row.specification === 'demographic_controls'
+      && +row.rent_percentile === 25 && +row.vacancy_target === 0.05));
+  let axis_shortfall = $derived(+(anchors.find(
+    (row: Record<string, string>) => row.year === '2024')?.shortfall ?? 0));
+  let state_paths = $derived(data.national_benchmark_paths.filter(
+    (row: Record<string, string>) => row.state_fips === state_fips));
+  let peer_shortfalls = $derived(data.national_peer_shortfalls.filter(
+    (row: Record<string, string>) => row.state_fips === state_fips));
   const rounded_homes = (value: string) =>
     format_number(Math.round(Number(value) / 1000) * 1000);
   let latest_reference = $derived(reference.at(-1)!);
@@ -132,7 +144,7 @@
     };
   });
 </script>
-<svelte:head><title>Your state | State Housing Supply</title></svelte:head>
+<svelte:head><title>Your state | State Housing Navigator</title></svelte:head>
 <main id="main" class="simple_dashboard">
   <aside class="dashboard_sidebar" aria-label="Explore states">
     <div><label for="state">State</label>
@@ -156,6 +168,37 @@
   <div class="dashboard_content">
   <section id="question-0" data-question="0" class="dashboard_question"
     aria-labelledby="heading-0">
+    <section aria-label="Cost-adjusted housing shortfall estimates">
+      <h3>How many homes were needed in 2000 and 2024?</h3>
+      <p>These estimates account for how high rents may limit household
+        formation. A zero statewide estimate can still mask local shortages.</p>
+      <div class="stock_scroll">
+      <table>
+        <thead><tr><th>Year</th><th>Central shortfall</th>
+          <th>Rent and vacancy sensitivity</th><th>Cheaper peer comparison</th>
+        </tr></thead>
+        <tbody>{#each anchors as row}
+          {@const alternatives = national_shortfalls.filter(
+            (item: Record<string, string>) => item.year === row.year)
+            .map((item: Record<string, string>) => +item.shortfall)}
+          {@const peer = peer_shortfalls.find(
+            (item: Record<string, string>) => item.year === row.year)}
+          <tr><th scope="row">{row.year}</th>
+            <td>{rounded_homes(row.shortfall)}</td>
+            <td>{rounded_homes(String(Math.min(...alternatives)))} to
+              {rounded_homes(String(Math.max(...alternatives)))}</td>
+            <td>{#if peer}{rounded_homes(peer.peer_shortfall_lower)} to
+              {rounded_homes(peer.peer_shortfall_upper)}{:else}Unavailable
+              {/if}</td></tr>
+        {/each}</tbody>
+      </table>
+      </div>
+      <p><a href={`${base}/methods/#cost-adjusted-shortfalls`}>Methods</a> ·
+        <a href={`${base}/data/national_shortfalls.csv`} download>
+          Download estimates</a> ·
+        <a href={`${base}/data/national_peer_shortfalls.csv`} download>
+          Download peer comparison</a></p>
+    </section>
     <div class="dashboard_scene">
       <div class="dashboard_visual">
         <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard scrolling.) -->
@@ -167,8 +210,9 @@
       <div class="scene_copy">
         <p class="eyebrow">{state_name.toUpperCase()}</p>
         <h2 id="heading-0" tabindex="-1">How short is the state?</h2>
-        <p><strong>{rounded_homes(latest_shortage.shortage)} homes</strong>
-          short in {latest_shortage.period}.</p>
+        <p><strong>Historical comparison:</strong>
+          {rounded_homes(latest_shortage.shortage)} homes short in
+          {latest_shortage.period} using observed 2000 household formation.</p>
         <p class="small">That is how many more homes {state_name} would need
           for people to form households at the rates of 2000, given today's
           population. Range: {rounded_homes(latest_shortage.lower)} to
@@ -235,11 +279,27 @@
   <section id="question-1" data-question="1" class="dashboard_question"
     aria-labelledby="heading-1">
     <div class="dashboard_scene">
+      {#key state_fips}
+      {#if state_fips === '42'}
+        <PaBenchmarks comparisons={data.pa_benchmark_comparison}
+          paths={data.pa_benchmark_paths}
+          shortfall={axis_shortfall}/>
+      {:else}
+      <PaBenchmarks comparisons={state_paths.filter(
+          (row: Record<string, string>) => +row.policy_year === 5)}
+        paths={state_paths} shortfall={axis_shortfall} {state_name}
+        is_pa={false}/>
+      <details class="quiet_details" open={ready &&
+        /[?&](share|policies|reform|horizon)=/.test(location.search)}>
+      <summary>Earlier exploratory simulator</summary>
       <Simulation {state_fips} {state_name}
         baselines={data.sandbox_baseline} responses={data.sandbox_responses}
         references={data.simulation_references}
         shortfall={+latest_shortage.shortage}
         shortfall_year={latest_shortage.period} />
+      </details>
+      {/if}
+      {/key}
     </div>
   </section>
   </div>

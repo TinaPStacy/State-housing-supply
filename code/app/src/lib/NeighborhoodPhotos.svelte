@@ -7,7 +7,6 @@
   <p class="eyebrow">AT STREET LEVEL</p>
   <h3 id="street_photo_heading">What more homes can look like.</h3>
   <p class="photo_intro">Completed housing in three of the featured cities.
-    The Seattle and Buffalo photos show other neighborhoods in those cities.
     These are illustrations, not matched before-and-after comparisons or
     estimates of a reform's effect.</p>
   <div class="photo_grid">

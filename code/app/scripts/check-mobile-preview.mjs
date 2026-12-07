@@ -78,7 +78,8 @@ try {
         await state_map.screenshot({ path: fileURLToPath(new URL(
           `mobile-state-map-${width}.png`, output_dir)) });
         await page.getByRole('button', { name: 'Question 2:' }).click();
-        await page.locator('#simulation_share').selectOption('10');
+        assert.equal(await page.locator('.comparison_grid article').count(),
+          3);
         await page.screenshot({ path: fileURLToPath(new URL(
           `mobile-dashboard-${width}.png`, output_dir)) });
         page_width = await page.evaluate(() =>

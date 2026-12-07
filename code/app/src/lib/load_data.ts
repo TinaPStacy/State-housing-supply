@@ -4,7 +4,9 @@ export async function load_tables(fetcher: typeof fetch) {
   const filenames = ['history', 'projections', 'summaries', 'release',
     'state_shortages', 'population_reference', 'peer_states', 'housing_pressure',
     'sandbox_baseline', 'sandbox_responses', 'simulation_references',
-    'satellite_sites', 'satellite_story', 'neighborhood_photos'];
+    'satellite_sites', 'satellite_story', 'neighborhood_photos',
+    'pa_benchmark_comparison', 'pa_benchmark_paths', 'national_shortfalls',
+    'national_peer_shortfalls', 'national_benchmark_paths'];
   const tables = await Promise.all(filenames.map(async filename => {
     const response = await fetcher(`${base}/data/${filename}.csv`);
     if (!response.ok) throw new Error(`Cannot load ${filename}`);

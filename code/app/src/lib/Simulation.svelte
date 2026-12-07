@@ -202,7 +202,7 @@
 
 <div class="scene_copy">
   <p class="eyebrow">{state_name.toUpperCase()}</p>
-  <h2 id="heading-1" tabindex="-1">What could reforms add?</h2>
+  <h3>Earlier exploratory simulator</h3>
   <p>Pick reforms to explore separately or combine. The illustrations
     scale selected research estimates to {state_name}. Some references
     estimate observed policy effects; others use structural models.</p>

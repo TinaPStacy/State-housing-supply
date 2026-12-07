@@ -1,0 +1,32 @@
+record_type,variable,begin,end,description,source_locator
+H,serialno,2,8,Housing unit serial number,Chapter 7 housing record
+H,sample,9,9,Sample identifier 5 for five-percent sample,Chapter 7 housing record
+H,state,10,11,State FIPS,Chapter 7 housing record
+H,puma,14,18,Five-percent PUMA,Chapter 7 housing record
+H,super_puma,19,23,Super-PUMA,Chapter 7 housing record
+H,msa,24,27,MSA or CMSA,Chapter 7 housing record
+H,weight,102,105,Housing weight,Chapter 7 housing record
+H,persons,106,107,Following person record count,Chapter 7 housing record
+H,unit_type,108,108,0 housing 1 institutional GQ 2 other GQ,Chapter 7 housing record
+H,vacancy_status,111,111,4 seasonal vacancy,Chapter 7 housing record
+H,tenure,113,113,3 cash renter 4 no cash rent,Chapter 7 housing record
+H,building_size,115,116,Building size category,Chapter 7 housing record
+H,year_built,118,118,Year-built category,Chapter 7 housing record
+H,year_moved,120,120,Year-moved category,Chapter 7 housing record
+H,rooms,122,122,Rooms with 9 meaning 9 or more,Chapter 7 housing record
+H,bedrooms,124,124,Bedrooms with 5 meaning 5 or more,Chapter 7 housing record
+H,complete_plumbing,126,126,1 complete plumbing,Chapter 7 housing record
+H,complete_kitchen,128,128,1 complete kitchen,Chapter 7 housing record
+H,contract_rent,162,165,Monthly contract rent dollars,Chapter 7 housing record
+H,gross_rent,237,240,Monthly gross rent dollars,Chapter 7 housing record
+P,serialno,2,8,Housing unit serial number,Chapter 7 person record
+P,person_number,9,10,Person order within housing unit,Chapter 7 person record
+P,weight,13,16,Person weight,Chapter 7 person record
+P,relationship,17,18,1 householder 22 and 23 group quarters,Chapter 7 person record
+P,sex,23,23,Sex code,Chapter 7 person record
+P,age,25,26,Age in years,Chapter 7 person record
+P,marital_status,44,44,Marital status 1 to 5,Chapter 7 person record
+P,enrollment,49,49,Enrollment since February 2000,Chapter 7 person record
+P,education,53,54,Educational attainment,Chapter 7 person record
+P,employment,154,154,Employment status recode,Chapter 7 person record
+P,personal_income,297,303,Personal total income in 1999 dollars,Chapter 7 person record

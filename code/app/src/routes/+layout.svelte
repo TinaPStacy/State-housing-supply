@@ -3,11 +3,13 @@
   import { base } from '$app/paths';
   import '../style.css';
   let { children } = $props();
-  let palette = $state('plum');
-  let background = $state('stone');
+  let palette = $state('equicity');
+  let background = $state('blush');
   let font = $state('georgia');
   let palette_ready = $state(false);
   const palettes = [
+    { value: 'equicity', label: 'Equicity blush + lavender',
+      colors: ['#967aab', '#d6a0af', '#95afc5'] },
     { value: 'purple', label: 'Purple + pink + baby blue',
       colors: ['#9470c4', '#f4b8d0', '#a6d5f5'] },
     { value: 'teal', label: 'Navy + teal',
@@ -16,6 +18,7 @@
       colors: ['#8c4f75', '#b9cfb2', '#f4b8d0'] }
   ];
   const backgrounds = [
+    { value: 'blush', label: 'Equicity soft blush', color: '#faf5f7' },
     { value: 'parchment', label: 'Parchment', color: '#f7f2e9' },
     { value: 'sage', label: 'Sage mist', color: '#eef4ef' },
     { value: 'stone', label: 'Cool stone', color: '#f1f2f4' },
@@ -46,24 +49,22 @@
     background = value;
     document.documentElement.dataset.background = value;
     try {
-      localStorage.setItem('housing_background_v2', value);
+      localStorage.setItem('housing_background_v3', value);
     } catch { /* Optional. */ }
   }
   function apply_palette(value: string) {
     palette = value;
     document.documentElement.dataset.palette = value;
-    try { localStorage.setItem('housing_palette_v2', value); } catch { /* Optional. */ }
+    try { localStorage.setItem('housing_palette_v3', value); } catch { /* Optional. */ }
   }
   onMount(() => {
     try {
-      const saved = localStorage.getItem('housing_palette_v2');
-      if (saved && ['purple', 'teal', 'plum'].includes(saved)) {
-        apply_palette(saved);
-      }
-      const saved_background = localStorage.getItem('housing_background_v2');
-      if (backgrounds.some(option => option.value === saved_background)) {
-        apply_background(saved_background!);
-      }
+      const saved = localStorage.getItem('housing_palette_v3');
+      apply_palette(palettes.some(option => option.value === saved)
+        ? saved! : 'equicity');
+      const saved_background = localStorage.getItem('housing_background_v3');
+      apply_background(backgrounds.some(option =>
+        option.value === saved_background) ? saved_background! : 'blush');
       // Start with the newly selected default, then retain future choices.
       const saved_font = localStorage.getItem('housing_font_v2');
       apply_font(fonts.some(option => option.value === saved_font)
@@ -73,11 +74,17 @@
   });
 </script>
 
+<svelte:head>
+  <link rel="icon" href={`${base}/images/equicity-research.svg`} />
+</svelte:head>
+
 <a class="skip" href="#main">Skip to content</a>
 <header class="site_header">
   <a class="brand" href={`${base}/`}>
-    <span class="brand_icon" aria-hidden="true">▥</span>
-    STATE HOUSING <span class="brand_light">SUPPLY</span>
+    <img class="equicity_logo" src={`${base}/images/equicity-research.svg`}
+      alt="Equicity Research" width="180" height="66"/>
+    <span class="project_name">STATE HOUSING
+      <span class="brand_light">NAVIGATOR</span></span>
   </a>
   <nav aria-label="Main navigation">
     <a href={`${base}/`}>The story</a>
@@ -140,6 +147,8 @@
 </details>
 {@render children()}
 <footer>
-  <span>State Housing Supply · Research preview</span>
-  <span>Made by the Stacy family: Tina, Brian, Tuli, and Caleb.</span>
+  <span>State Housing Navigator · Research preview</span>
+  <span>Made by Equicity Research.</span>
+  <img class="footer_logo" src={`${base}/images/equicity-research.svg`}
+    alt="Equicity Research" width="210" height="77" loading="lazy"/>
 </footer>

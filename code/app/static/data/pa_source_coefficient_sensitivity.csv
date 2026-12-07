@@ -1,0 +1,4 @@
+"scenario","normal_interval_bound","coefficient","additional_net_homes","interpretation"
+"transit_density",-1,0.44068,1563.60294582575,"Source coefficient plus/minus 1.96 robust SE; other inputs held central; not a Pennsylvania prediction interval"
+"transit_density",0,0.817,3375.28937056368,"Source coefficient plus/minus 1.96 robust SE; other inputs held central; not a Pennsylvania prediction interval"
+"transit_density",1,1.19332,5777.76120382451,"Source coefficient plus/minus 1.96 robust SE; other inputs held central; not a Pennsylvania prediction interval"

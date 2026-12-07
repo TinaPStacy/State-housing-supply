@@ -1,0 +1,19 @@
+read_output <- function(name) {
+  read.csv(file.path('output/national', paste0(name, '.csv')),
+    colClasses = c(state_fips = 'character'))
+}
+destination <- 'code/app/static/data'
+shortfalls <- read_output('state_shortfalls')
+peers <- read_output('peer_shortfalls')
+paths <- read_output('benchmark_paths')
+exposure <- read_output('benchmark_exposure')
+stopifnot(nrow(shortfalls) == 1836, nrow(peers) == 102,
+  nrow(paths) == 2700, nrow(exposure) == 50,
+  all(is.finite(paths$additional_net_homes)),
+  all(paths$additional_net_homes >= 0))
+tables <- list(national_shortfalls = shortfalls, national_peer_shortfalls = peers,
+  national_benchmark_paths = paths, national_benchmark_exposure = exposure)
+for (name in names(tables)) {
+  write.csv(tables[[name]], file.path(destination, paste0(name, '.csv')),
+    row.names = FALSE)
+}

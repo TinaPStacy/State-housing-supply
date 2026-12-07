@@ -1209,3 +1209,11 @@ and all five routes passed. At 360- and 390-pixel widths, all five routes
 fit without page overflow; state selection, before/after switching and
 all three decoded photos passed. The Research page starts with the
 moving-chain heading. Physical iOS/Android testing remains open.
+
+### 2026-12-07: State Housing Navigator website update
+
+Published Equicity branding and the Methods disclosure with separate
+2000 and 2024 shortfall estimates and three reform comparisons for
+50 states and DC. The production build, browser suite, 360px and 390px
+phone checks, and Pages subpath preview passed. Reproduction steps and
+limitations are in output/national/README.md.

@@ -26,7 +26,9 @@
     return () => observer.disconnect();
   });
 </script>
-<svelte:head><title>More homes are possible | State Housing Supply</title></svelte:head>
+<svelte:head>
+  <title>Making Room | State Housing Navigator</title>
+</svelte:head>
 <main id="main" class="scroll_story">
   <div class="story_toolbar">
     <span>ABOUT 3 MINUTES</span>
@@ -42,7 +44,8 @@
     </figure>
     <div class="scene_copy">
       <p class="eyebrow">01 · THE PROBLEM</p>
-      <h1>America is short of homes. States can change that.</h1>
+      <h1>Making Room</h1>
+      <p class="lead">How much more housing could your state have?</p>
       <p>Estimates of the national shortfall range from 1.2 million to
         4.7 million homes. Freddie Mac puts it at
         <a href="https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied">3.7 million</a>.</p>

@@ -361,9 +361,20 @@ details a { margin-right: 18px; }
 
 /* Background and chart palettes can be selected independently. */
 :root {
-  --page-bg: #f1f2f4;
+  --page-bg: #faf5f7;
   --body-font: Georgia, 'Times New Roman', serif;
   --heading-font: Georgia, 'Times New Roman', serif;
+  --accent: #967aab;
+  --reform-missing-middle: #967aab;
+  --reform-transit: #d6a0af;
+  --reform-parking: #95afc5;
+  --accent-dark: #705286;
+  --accent-soft: #eee6f2;
+  --secondary: #d6a0af;
+  --secondary-soft: #f6e7ec;
+  --secondary-dark: #965b70;
+}
+:root[data-palette='purple'] {
   --accent: #8751c5;
   --reform-missing-middle: #9470c4;
   --reform-transit: #f4b8d0;
@@ -397,6 +408,7 @@ details a { margin-right: 18px; }
   --secondary-dark: #526f46;
 }
 :root[data-background='cream'] { --page-bg: #fffdf8; }
+:root[data-background='blush'] { --page-bg: #faf5f7; }
 :root[data-background='parchment'] { --page-bg: #f7f2e9; }
 :root[data-background='sage'] { --page-bg: #eef4ef; }
 :root[data-background='stone'] { --page-bg: #f1f2f4; }
@@ -446,6 +458,10 @@ h1, h2, h3, .brand {
   line-height: 1.12;
 }
 .brand { letter-spacing: 0.04em; }
+.brand { flex-direction: column; align-items: flex-start; gap: 6px; }
+.equicity_logo { display: block; width: 180px; height: auto; }
+.project_name { font-size: 12px; letter-spacing: 1.1px; }
+.footer_logo { display: block; max-width: 100%; height: auto; }
 .scene_copy .research_example { font-size: 15px; line-height: 1.6;
   margin-top: 20px; }
 .research_example a { font-size: 13px; }
