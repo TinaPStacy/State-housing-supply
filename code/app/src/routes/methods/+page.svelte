@@ -99,6 +99,31 @@
     95% to 99%, as cited in the study. The parking range varies the assumed
     cost per space from $5,000 to $35,000. Only rail uses confidence bounds
     on the source response. The resulting housing counts remain conditional.</p>
+  <h2 id="additional-reforms">ADUs and development fees</h2>
+  <p>The accessory dwelling unit (ADU) benchmark allows one ADU of at
+    least 600 square feet on an existing single-family lot with no added
+    parking requirement. The starting rate is 26,648 ADUs added in 2024
+    divided by 8.35 million detached homes in California (ACS 2024
+    five-year table B25024). We apply 10%, 25%, or 50% of that observed
+    annual rate to each state's estimated detached stock, with a one-year
+    ramp before any additions. These fractions account approximately for
+    existing rights, differences in demand and feasibility, and units that
+    may already exist. They are assumptions. California is assigned zero
+    additional homes from the modeled rule because its existing policy is
+    treated as part of the baseline. The reference reflects a broader set
+    of California rules. It cannot isolate the effect of allowing multiple
+    ADUs per lot. <a href="https://dof.ca.gov/wp-content/sites/352/Forecasting/Demographics/Documents/E-1_2025_Press_Release.pdf">
+      California Department of Finance</a>.</p>
+  <p>The fee scenario cuts an assumed $50,000 development fee in half. The
+    $25,000 saving equals 7.1% of a $350,000 project cost per home.
+    The model applies this saving to the existing permit flow and varies
+    the assumed responsiveness of construction (elasticities of 0.25,
+    0.5, and 1). It assumes 95% completion, a 1.5-year completion lag, and
+    a 25% offset for construction shifting within the state. The scenario
+    assumes that public infrastructure and service capacity are maintained.
+    Actual fees and how strongly they affect building vary by jurisdiction.</p>
+  <p><a href={`${base}/data/additional_benchmark_parameters.csv`} download>
+    Download ADU and development fee assumptions</a>.</p>
   <h2 id="pa-benchmarks">Pennsylvania's five-year comparisons</h2>
   <p>The Pennsylvania comparison now uses a separate, reproducible model
     for five full years, January 2027 through December 2031. Each reform

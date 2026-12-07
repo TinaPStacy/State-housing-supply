@@ -1,0 +1,14 @@
+scenario,parameter,low,central,high
+adu,reference_completed_units,26648,26648,26648
+adu,reference_detached_homes,8354468,8354468,8354468
+adu,incremental_transfer,0.10,0.25,0.50
+adu,completion_lag,1,1,1
+adu,completion_rate,1,1,1
+adu,within_state_offset,0,0,0
+development_fees,baseline_fee,50000,50000,50000
+development_fees,fee_cut_share,0.5,0.5,0.5
+development_fees,development_cost,350000,350000,350000
+development_fees,cost_response_elasticity,0.25,0.5,1
+development_fees,completion_lag,1.5,1.5,1.5
+development_fees,completion_rate,0.95,0.95,0.95
+development_fees,within_state_offset,0.25,0.25,0.25

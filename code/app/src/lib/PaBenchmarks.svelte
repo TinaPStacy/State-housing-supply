@@ -9,12 +9,15 @@
   } = $props();
   const labels: Record<string, string> = {
     missing_middle: 'Missing middle',
-    transit_density: 'Density near rail', parking: 'Parking reform'
+    transit_density: 'Density near rail', parking: 'Parking reform',
+    adu: 'Accessory dwelling units', development_fees: 'Lower development fees'
   };
   const range_labels: Record<string, string> = {
     missing_middle: 'Range with Auckland completion rates',
     transit_density: 'Range using the São Paulo study bounds',
-    parking: 'Range under different parking cost assumptions'
+    parking: 'Range under different parking cost assumptions',
+    adu: 'Range under different ADU take-up assumptions',
+    development_fees: 'Range under different construction responses'
   };
   const homes = (value: number | string | undefined) => value === undefined
     ? 'Unavailable'
@@ -49,7 +52,8 @@
   const colors: Record<string, string> = {
     missing_middle: 'var(--reform-missing-middle)',
     transit_density: 'var(--reform-transit)',
-    parking: 'var(--reform-parking)'
+    parking: 'var(--reform-parking)', adu: '#6a8f78',
+    development_fees: '#b48857'
   };
   const year_x = (year: number) => 148 + (year - 1) * 122;
   let selected_reforms = $derived(Object.keys(labels).filter(scenario =>
@@ -85,9 +89,13 @@
         <h3>{labels[row.scenario]}</h3>
         <p class="result">+{homes(row.additional_net_homes)}</p>
         <p>additional net homes by the end of 2031</p>
+        {#if row.scenario === 'adu' && state_name === 'California'}
+          <p>The benchmark rule is treated as already in the baseline.</p>
+        {:else}
         <p>{range_labels[row.scenario]}:
           {homes(bound(row.scenario, 'low'))}–{homes(bound(row.scenario,
             'high'))} additional homes.</p>
+        {/if}
       </article>
     {/each}
   </div>
@@ -213,6 +221,9 @@
     remain substantial uncertainties. Parking's production response is
     assumed in a cost model. These are conditional comparisons, not
     validated forecasts of a particular bill.</p>
+  <p>ADUs and lower fees use illustrative assumptions about take-up and
+    construction costs. <a href={`${base}/methods/#additional-reforms`}>
+      See how these two scenarios are modeled</a>.</p>
   {#if is_pa}
   <p><a href={`${base}/methods/#pa-benchmarks`}>Methods and limits</a> ·
     <a href={`${base}/data/pa_benchmark_comparison.csv`} download>

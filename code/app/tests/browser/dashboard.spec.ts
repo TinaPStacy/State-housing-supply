@@ -176,7 +176,7 @@ test('Pennsylvania comparisons match the published calculation',
     const { csvParse } = await import('d3-dsv');
     const rows = csvParse(await response.text());
     const central = rows.filter(row => row.setting === 'central');
-    await expect(page.locator('.comparison_grid article')).toHaveCount(3);
+    await expect(page.locator('.comparison_grid article')).toHaveCount(5);
     for (const [index, row] of central.entries()) {
       const value = +row.additional_net_homes;
       const number = (value < 1000 ? Math.round(value) :
@@ -193,10 +193,10 @@ test('Pennsylvania comparisons match the published calculation',
     await expect(page.getByRole('heading', {
       name: 'How many homes were needed in 2000 and 2024?'
     })).toBeHidden();
-    await expect(chart.locator('rect')).toHaveCount(15);
+    await expect(chart.locator('rect')).toHaveCount(25);
     for (const year of [2027, 2028, 2029, 2030, 2031]) {
       const segments = chart.locator(`rect[data-year="${year}"]`);
-      await expect(segments).toHaveCount(3);
+      await expect(segments).toHaveCount(5);
       const positions = await segments.evaluateAll(elements =>
         elements.map(element => element.getAttribute('x')));
       expect(new Set(positions).size).toBe(1);

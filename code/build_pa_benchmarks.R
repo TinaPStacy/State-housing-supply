@@ -5,6 +5,8 @@ history <- read.csv('code/app/static/data/history.csv',
 history <- history[history$state_fips == '42', ]
 parameters <- read.csv('data/pa_benchmark_parameters.csv',
   stringsAsFactors = FALSE)
+extra <- read.csv('data/additional_benchmark_parameters.csv')
+parameters <- rbind(parameters[names(extra)], extra)
 stopifnot(!anyDuplicated(parameters[c('scenario', 'parameter')]),
   !anyNA(parameters[c('scenario', 'parameter', 'low', 'central', 'high')]))
 source_path <- read.csv('data/auckland_annual_permit_effects.csv')
@@ -38,6 +40,7 @@ stopifnot(nrow(recent_permits) == 3,
   all(recent_permits$months_observed == 12))
 baselines <- benchmark_baseline(history)
 base_inputs <- list(
+  adu_policy_scope = 1,
   detached_share = state_form$detached_homes / state_form$total_homes,
   missing_middle_changed_share = missing_middle_exposure$changed_share,
   missing_middle_unknown_share = missing_middle_exposure$unknown_share,
@@ -48,7 +51,7 @@ base_inputs <- list(
   annual_permitted_units = mean(recent_permits$units),
   auckland_annual_rate = source_path$permits_per_initial_regional_home[
     source_path$policy_year %in% 1:5])
-scenarios <- c('missing_middle', 'transit_density', 'parking')
+scenarios <- unique(parameters$scenario)
 paths <- list()
 common_baseline <- baselines[baselines$setting == 'central', ]
 for (setting in c('low', 'central', 'high')) {
@@ -76,11 +79,12 @@ row.names(paths) <- NULL
 summary_table <- paths[paths$policy_year == 5, ]
 summary_table$percent_more_than_baseline_additions <-
   summary_table$additional_net_homes / summary_table$baseline_additions * 100
-stopifnot(nrow(summary_table) == 9,
+stopifnot(nrow(summary_table) == 15,
   all(paths$additional_net_homes >= 0),
   all(abs(paths$scenario_stock - paths$baseline_stock -
     paths$additional_net_homes) < 1e-8),
-  all(paths$additional_permits >= paths$additional_completed_units))
+  all(with(subset(paths, scenario != 'adu'),
+    additional_permits >= additional_completed_units)))
 
 # One-at-a-time sensitivity around the same central run and baseline.
 central_baseline <- baselines[baselines$setting == 'central', ]

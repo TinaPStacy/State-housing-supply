@@ -1,6 +1,6 @@
 # State Housing Navigator estimates
 
-The website compares a baseline with three independent reform scenarios
+The website compares a baseline with five independent reform scenarios
 for 2027–2031. The 2000 and 2024 housing shortfalls are estimates for those
 years. The annual historical series uses a separate reference method.
 
@@ -39,5 +39,8 @@ and transfer, construction cost, completion and other assumptions.
 
 Interpret the resulting values as conditional scenarios. The rent model
 estimates an association, and the reform inputs do not identify the
-impact of a particular state bill. Accessory dwelling unit reform and fee
-cuts are not assigned statewide unit impacts in this release.
+impact of a particular state bill. Additional ADU and fee assumptions
+are recorded in `data/additional_benchmark_parameters.csv`. The ADU
+reference comes from California's 2025 E-1 release (26,648 added in 2024)
+and ACS 2024 five-year detached housing stock. Fee scenarios use an
+assumed cost response and fee cut, conditional on maintaining services.

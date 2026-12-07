@@ -1267,3 +1267,10 @@ Details, context and data. Explained the parking cost calculation in Methods.
 The reform chart now shows one stack per year and lists the sum in the
 table. The stacks add individual estimates and may double count homes
 where reforms overlap. The axis still uses the 2024 gap where positive.
+
+### 2026-12-07: Add ADU and development fee scenarios
+
+Added two scenarios to the annual stack for all states and DC. The ADU
+benchmark uses California's observed rate and assumed incremental
+take-up. The fee benchmark varies the assumed construction response to
+a $25,000 cost reduction. Methods and downloads document the assumptions.

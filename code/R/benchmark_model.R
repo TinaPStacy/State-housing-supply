@@ -15,6 +15,9 @@ benchmark_settings <- function(parameters, scenario, setting = 'central') {
 # Hold policy exposure and timing at their central settings. The bounds
 # vary source uncertainty where available and one stated input otherwise.
 benchmark_display_settings <- function(parameters, scenario, setting) {
+  if (scenario %in% c('adu', 'development_fees')) {
+    return(benchmark_settings(parameters, scenario, setting))
+  }
   values <- benchmark_settings(parameters, scenario, 'central')
   direction <- match(setting, c('low', 'central', 'high')) - 2L
   stopifnot(!is.na(direction))
@@ -138,6 +141,19 @@ benchmark_response <- function(scenario, settings, inputs, horizon = 5) {
       (-settings['cost_response_elasticity']) - 1
     additional_permits <- rep(inputs$annual_permitted_units *
       settings['binding_construction_share'] * relative_response, horizon)
+  } else if (scenario == 'adu') {
+    # Transfer a fraction of observed additions after existing policy,
+    # legalization and local feasibility are accounted for in one factor.
+    additional_permits <- rep(inputs$opening_stock * inputs$detached_share *
+      inputs$adu_policy_scope * settings['incremental_transfer'] *
+      settings['reference_completed_units'] /
+      settings['reference_detached_homes'], horizon)
+  } else if (scenario == 'development_fees') {
+    cost_reduction <- settings['baseline_fee'] * settings['fee_cut_share'] /
+      settings['development_cost']
+    stopifnot(cost_reduction < 1)
+    response <- (1 - cost_reduction)^(-settings['cost_response_elasticity']) - 1
+    additional_permits <- rep(inputs$annual_permitted_units * response, horizon)
   } else stop('Unknown benchmark scenario.')
   stopifnot(length(additional_permits) == horizon,
     all(is.finite(additional_permits)), all(additional_permits >= 0))
@@ -147,8 +163,12 @@ benchmark_response <- function(scenario, settings, inputs, horizon = 5) {
   }, numeric(1))
   net_stock <- completed * (1 - replacement_loss) *
     (1 - settings['within_state_offset'])
+  # ADU inputs are already expressed in completed homes, so no estimate
+  # of additional permit applications is made for this scenario.
+  permitted <- if (scenario == 'adu') rep(NA_real_, horizon + 1L) else
+    c(0, cumsum(additional_permits))
   data.frame(policy_year = 0:horizon,
-    additional_permits = c(0, cumsum(additional_permits)),
+    additional_permits = permitted,
     additional_completed_units = completed,
     replacement_losses = completed * replacement_loss,
     within_state_offset = completed * (1 - replacement_loss) *

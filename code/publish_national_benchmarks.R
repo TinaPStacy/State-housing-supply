@@ -3,12 +3,14 @@ read_output <- function(name) {
     colClasses = c(state_fips = 'character'))
 }
 destination <- 'code/app/static/data'
+stopifnot(file.copy('data/additional_benchmark_parameters.csv', destination,
+  overwrite = TRUE))
 shortfalls <- read_output('state_shortfalls')
 peers <- read_output('peer_shortfalls')
 paths <- read_output('benchmark_paths')
 exposure <- read_output('benchmark_exposure')
 stopifnot(nrow(shortfalls) == 1836, nrow(peers) == 102,
-  nrow(paths) == 2700, nrow(exposure) == 50,
+  nrow(paths) == 4500, nrow(exposure) == 50,
   all(is.finite(paths$additional_net_homes)),
   all(paths$additional_net_homes >= 0))
 tables <- list(national_shortfalls = shortfalls, national_peer_shortfalls = peers,

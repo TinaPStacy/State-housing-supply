@@ -8,6 +8,8 @@ permits <- read.csv('data/cleaned/national/permits_annual.csv',
 forms <- read.csv('data/raw/national/acs2024_state_exposure.csv',
   colClasses = c(state = 'character'))
 parameters <- read.csv('data/pa_benchmark_parameters.csv')
+extra <- read.csv('data/additional_benchmark_parameters.csv')
+parameters <- rbind(parameters[names(extra)], extra)
 auckland <- read.csv('output/calibration/auckland_annual_response.csv')
 bg_files <- list.files('data/raw/national', '^bg2020_[0-9]+\\.csv$',
   full.names = TRUE)
@@ -50,6 +52,8 @@ for (state_fips in lookup$state_fips) {
   baseline <- benchmark_baseline(history[history$state_fips == state_fips, ])
   baseline <- baseline[baseline$setting == 'central', ]
   inputs <- list(opening_stock = baseline$opening_stock[1],
+    detached_share = detached_share,
+    adu_policy_scope = if (state_fips == '06') 0 else 1,
     missing_middle_changed_share = 0,
     missing_middle_unknown_share = detached_share,
     transit_changed_share = 0, transit_unknown_share = rail_share,
@@ -71,7 +75,7 @@ for (state_fips in lookup$state_fips) {
   }
 }
 paths <- do.call(rbind, paths)
-stopifnot(nrow(paths) == 2700, !anyDuplicated(paths[1:4]))
+stopifnot(nrow(paths) == 4500, !anyDuplicated(paths[1:4]))
 write.csv(paths, 'output/national/benchmark_paths.csv', row.names = FALSE)
 write.csv(do.call(rbind, exposure), 'output/national/benchmark_exposure.csv',
   row.names = FALSE)

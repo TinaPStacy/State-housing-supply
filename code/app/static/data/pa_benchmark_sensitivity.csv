@@ -43,3 +43,7 @@
 "42","parking","completion_lag","high",1,336.154738943215,384.176844506531,48.0221055633164,"one_at_a_time_assumption_sensitivity"
 "42","parking","within_state_offset","low",0.5,336.154738943215,224.103159295477,-112.051579647738,"one_at_a_time_assumption_sensitivity"
 "42","parking","within_state_offset","high",0,336.154738943215,448.206318590953,112.051579647738,"one_at_a_time_assumption_sensitivity"
+"42","adu","incremental_transfer","low",0.1,10684.3121903039,4273.72487612157,-6410.58731418235,"one_at_a_time_assumption_sensitivity"
+"42","adu","incremental_transfer","high",0.5,10684.3121903039,21368.6243806079,10684.3121903039,"one_at_a_time_assumption_sensitivity"
+"42","development_fees","cost_response_elasticity","low",0.25,2330.57308625828,1154.49222405324,-1176.08086220504,"one_at_a_time_assumption_sensitivity"
+"42","development_fees","cost_response_elasticity","high",1,2330.57308625828,4749.12307692307,2418.54999066479,"one_at_a_time_assumption_sensitivity"

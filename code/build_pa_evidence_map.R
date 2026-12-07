@@ -37,6 +37,12 @@ evidence_map <- list(
     'voluntary provision and quantity response are explicit scenario inputs.'),
   source_estimates = as_records(source_estimates),
   parameters = as_records(parameters),
+  additional_parameters = as_records(read.csv(
+    'data/additional_benchmark_parameters.csv')),
+  adu_reference = list(year = 2024, value = 26648,
+    definition = 'Observed California ADUs added, not a causal effect',
+    source_url = paste0('https://dof.ca.gov/wp-content/sites/352/',
+      'Forecasting/Demographics/Documents/E-1_2025_Press_Release.pdf')),
   displayed_bounds = list(
     transit_density = 'Published coefficient plus or minus 1.96 robust SE',
     missing_middle = '95%, 97%, 99% completion; Auckland section 5.4 note 20',

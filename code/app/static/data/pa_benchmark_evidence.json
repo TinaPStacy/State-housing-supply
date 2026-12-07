@@ -380,6 +380,105 @@
       "source_locator": "Regional additionality sensitivity"
     }
   ],
+  "additional_parameters": [
+    {
+      "scenario": "adu",
+      "parameter": "reference_completed_units",
+      "low": 26648,
+      "central": 26648,
+      "high": 26648
+    },
+    {
+      "scenario": "adu",
+      "parameter": "reference_detached_homes",
+      "low": 8354468,
+      "central": 8354468,
+      "high": 8354468
+    },
+    {
+      "scenario": "adu",
+      "parameter": "incremental_transfer",
+      "low": 0.1,
+      "central": 0.25,
+      "high": 0.5
+    },
+    {
+      "scenario": "adu",
+      "parameter": "completion_lag",
+      "low": 1,
+      "central": 1,
+      "high": 1
+    },
+    {
+      "scenario": "adu",
+      "parameter": "completion_rate",
+      "low": 1,
+      "central": 1,
+      "high": 1
+    },
+    {
+      "scenario": "adu",
+      "parameter": "within_state_offset",
+      "low": 0,
+      "central": 0,
+      "high": 0
+    },
+    {
+      "scenario": "development_fees",
+      "parameter": "baseline_fee",
+      "low": 50000,
+      "central": 50000,
+      "high": 50000
+    },
+    {
+      "scenario": "development_fees",
+      "parameter": "fee_cut_share",
+      "low": 0.5,
+      "central": 0.5,
+      "high": 0.5
+    },
+    {
+      "scenario": "development_fees",
+      "parameter": "development_cost",
+      "low": 350000,
+      "central": 350000,
+      "high": 350000
+    },
+    {
+      "scenario": "development_fees",
+      "parameter": "cost_response_elasticity",
+      "low": 0.25,
+      "central": 0.5,
+      "high": 1
+    },
+    {
+      "scenario": "development_fees",
+      "parameter": "completion_lag",
+      "low": 1.5,
+      "central": 1.5,
+      "high": 1.5
+    },
+    {
+      "scenario": "development_fees",
+      "parameter": "completion_rate",
+      "low": 0.95,
+      "central": 0.95,
+      "high": 0.95
+    },
+    {
+      "scenario": "development_fees",
+      "parameter": "within_state_offset",
+      "low": 0.25,
+      "central": 0.25,
+      "high": 0.25
+    }
+  ],
+  "adu_reference": {
+    "year": 2024,
+    "value": 26648,
+    "definition": "Observed California ADUs added, not a causal effect",
+    "source_url": "https://dof.ca.gov/wp-content/sites/352/Forecasting/Demographics/Documents/E-1_2025_Press_Release.pdf"
+  },
   "displayed_bounds": {
     "transit_density": "Published coefficient plus or minus 1.96 robust SE",
     "missing_middle": "95%, 97%, 99% completion; Auckland section 5.4 note 20",
