@@ -17,7 +17,7 @@
   let central = $derived(comparisons.filter(row =>
     row.setting === 'central'));
   let setting = $state('central');
-  let year = $state(5);
+  const years = [1, 2, 3, 4, 5];
   let density = $state(1.5);
   let coverage = $state(50);
   let ready = $state(false);
@@ -26,7 +26,8 @@
   // Vary only the FAR increase, using the published central transfer.
   const dose = (far: number) => Math.expm1(0.817 * 0.5 * far);
   let bars = $derived(paths.filter(row => row.setting === setting &&
-    +row.policy_year === year && shown.includes(row.scenario)).map(row => ({
+    +row.policy_year > 0 && shown.includes(row.scenario)).map(row => ({
+    year: +row.policy_year,
     scenario: row.scenario,
     value: +row.additional_net_homes * (setting !== 'central' ? 1 :
       row.scenario === 'transit_density' ? dose(density) / dose(1.5) :
@@ -39,7 +40,12 @@
     transit_density: 'var(--reform-transit)',
     parking: 'var(--reform-parking)'
   };
-  const x = (index: number) => 190 + index * 190;
+  const year_x = (year: number) => 148 + (year - 1) * 122;
+  let selected_reforms = $derived(Object.keys(labels).filter(scenario =>
+    shown.includes(scenario)));
+  const bar_x = (year: number, scenario: string) => year_x(year) +
+    (selected_reforms.indexOf(scenario) - (selected_reforms.length - 1) / 2) * 31;
+  const exact_homes = (value: number) => Math.round(value).toLocaleString('en-US');
   const y = (value: number) => 270 - 220 * Math.min(value, axis_top) / axis_top;
   const bound = (scenario: string, setting: string) =>
     comparisons.find(row => row.scenario === scenario &&
@@ -69,16 +75,10 @@
     <legend>Reforms to compare</legend>
     {#each Object.entries(labels) as [scenario, label]}
       <label><input type="checkbox" value={scenario} bind:group={shown} />
-        {label}</label>
+        <span class="reform_swatch" style:background={colors[scenario]}
+          aria-hidden="true"></span> {label}</label>
     {/each}
   </fieldset>
-  <label>Year
-    <select bind:value={year} disabled={!ready}>
-      {#each [1, 2, 3, 4, 5] as policy_year}
-        <option value={policy_year}>{2026 + policy_year}</option>
-      {/each}
-    </select>
-  </label>
   <label>Assumptions
     <select bind:value={setting} disabled={!ready}>
       <option value="low">Low</option>
@@ -86,6 +86,10 @@
       <option value="high">High</option>
     </select>
   </label>
+  <p class="small">Each group shows cumulative additions by year-end.</p>
+  {#if !selected_reforms.length}
+    <p>Select a reform to show its bars.</p>
+  {/if}
   {#if !is_pa}
   <label>Detached homes covered by missing middle reform (central case)
     <select bind:value={coverage} disabled={!ready || setting !== 'central'}>
@@ -104,33 +108,65 @@
   <!-- svelte-ignore a11y_no_noninteractive_tabindex (Chart scrolling.) -->
   <div class="chart_scroll" tabindex="0" role="region"
     aria-label={`Scrollable ${state_name} reform comparison`}>
-    <svg id="pa_benchmark_chart" viewBox="0 0 720 370" role="img"
+    <svg id="pa_benchmark_chart" viewBox="0 0 720 320" role="img"
       data-axis-top={axis_top}
       aria-label="Additional net homes above baseline">
       <title>{state_name}: additional net homes above baseline</title>
-      <desc>Each bar compares one reform with the same baseline.
+      <desc>Bars are grouped by year from 2027 to 2031. Each bar shows the
+        cumulative additions for one reform above the same baseline.
         The scale stays fixed as the settings change.</desc>
       <text x="20" y="24" font-size="18">
         Additional net homes above baseline</text>
       {#each [0, 0.25, 0.5, 0.75, 1] as fraction}
-        <line x1="90" x2="650" y1={y(axis_top * fraction)}
+        <line x1="85" x2="700" y1={y(axis_top * fraction)}
           y2={y(axis_top * fraction)} stroke="#d1d3d8"/>
         <text x="80" y={y(axis_top * fraction) + 5} text-anchor="end"
           font-size="16">{homes(axis_top * fraction)}</text>
       {/each}
-      {#each bars as bar, index (bar.scenario)}
-        <rect x={x(index) - 42} y={y(bar.value)} width="84"
-          height={270 - y(bar.value)} fill={colors[bar.scenario]} />
-        <text x={x(index)} y={y(bar.value) - 7} text-anchor="middle">
-          {homes(bar.value)}</text>
-        <text x={x(index)} y="296" text-anchor="middle" font-size="15">
-          {labels[bar.scenario]}</text>
+      {#each bars as bar (`${bar.year}:${bar.scenario}`)}
+        <rect x={bar_x(bar.year, bar.scenario) - 13} y={y(bar.value)}
+          width="26" height={270 - y(bar.value)} fill={colors[bar.scenario]}
+          data-scenario={bar.scenario} data-year={2026 + bar.year}>
+          <title>{2026 + bar.year}, {labels[bar.scenario]}:
+            {exact_homes(bar.value)} extra homes</title>
+        </rect>
+        {#if bar.value > axis_top}
+          <text x={bar_x(bar.year, bar.scenario)} y="47" text-anchor="middle"
+            font-size="14">↑</text>
+        {/if}
+      {/each}
+      {#each years as year}
+        <text x={year_x(year)} y="296" text-anchor="middle" font-size="16">
+          {2026 + year}</text>
       {/each}
     </svg>
   </div>
+  {#if selected_reforms.length}
+    <details>
+      <summary>View values by year</summary>
+      <div class="chart_scroll">
+        <table>
+          <thead><tr><th scope="col">Year</th>
+            {#each selected_reforms as scenario}
+              <th scope="col">{labels[scenario]}</th>
+            {/each}
+          </tr></thead>
+          <tbody>{#each years as year}
+            <tr><th scope="row">{2026 + year}</th>
+              {#each selected_reforms as scenario}
+                {@const bar = bars.find(item => item.year === year &&
+                  item.scenario === scenario)}
+                <td>{bar ? exact_homes(bar.value) : 'Unavailable'}</td>
+              {/each}
+            </tr>
+          {/each}</tbody>
+        </table>
+      </div>
+    </details>
+  {/if}
   <p class="small">A positive state shortfall sets the common axis maximum.
-    Bars that exceed it are capped visually and show their full value as a
-    label. The transit density control holds the mapped area fixed.</p>
+    An arrow marks bars that exceed it. See the table for their full values.
+    The transit density control holds the mapped area fixed.</p>
   <p><strong>The ranges are scenarios, not confidence intervals.</strong>
     They vary policy exposure, transfer, delivery and other assumptions
     together. Do not add the three effects to estimate a package.</p>
@@ -162,6 +198,8 @@
     padding: 1rem; }
   h3 { margin-top: 0; }
   .result { font-size: 2rem; font-weight: bold; margin: 0.5rem 0; }
+  .reform_swatch { display: inline-block; width: 0.75em; height: 0.75em;
+    border-radius: 0.15em; }
   .chart_scroll { margin-top: 1.5rem; width: 100%; max-width: 100%;
     overflow-x: auto; }
   svg { min-width: 620px; width: 100%; fill: currentColor;

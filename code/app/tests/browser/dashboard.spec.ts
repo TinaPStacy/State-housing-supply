@@ -174,7 +174,10 @@ test('Pennsylvania comparisons match the published calculation',
       .toContainText('not confidence intervals');
     await expect(page.locator('#simulation_chart')).toHaveCount(0);
     const chart = page.locator('#pa_benchmark_chart');
-    await expect(chart.locator('rect')).toHaveCount(3);
+    await expect(chart.locator('rect')).toHaveCount(15);
+    for (const year of [2027, 2028, 2029, 2030, 2031]) {
+      await expect(chart.locator(`rect[data-year="${year}"]`)).toHaveCount(3);
+    }
     const shortages = await page.request.get('/data/national_shortfalls.csv');
     const latest = csvParse(await shortages.text())
       .find(row => row.state_fips === '42' && row.year === '2024' &&
@@ -183,7 +186,8 @@ test('Pennsylvania comparisons match the published calculation',
     const axis = +latest.shortfall || Math.max(1,
       ...rows.map(row => +row.additional_net_homes));
     await expect(chart).toHaveAttribute('data-axis-top', String(axis));
-    const transit_bar = chart.locator('rect').nth(1);
+    const transit_bar = chart.locator(
+      'rect[data-scenario="transit_density"][data-year="2031"]');
     const medium_height = await transit_bar.getAttribute('height');
     await page.getByLabel('Allowed density near transit (central case)')
       .selectOption({ label: 'High (+2.0 FAR)' });

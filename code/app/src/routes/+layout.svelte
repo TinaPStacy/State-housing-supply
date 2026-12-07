@@ -4,7 +4,7 @@
   import '../style.css';
   let { children } = $props();
   let palette = $state('equicity');
-  let background = $state('blush');
+  let background = $state('stone');
   let font = $state('georgia');
   let palette_ready = $state(false);
   const palettes = [
@@ -49,7 +49,7 @@
     background = value;
     document.documentElement.dataset.background = value;
     try {
-      localStorage.setItem('housing_background_v3', value);
+      localStorage.setItem('housing_background_v4', value);
     } catch { /* Optional. */ }
   }
   function apply_palette(value: string) {
@@ -62,9 +62,12 @@
       const saved = localStorage.getItem('housing_palette_v3');
       apply_palette(palettes.some(option => option.value === saved)
         ? saved! : 'equicity');
-      const saved_background = localStorage.getItem('housing_background_v3');
+      const current_background = localStorage.getItem('housing_background_v4');
+      const previous_background = localStorage.getItem('housing_background_v3');
+      const saved_background = current_background ??
+        (previous_background === 'blush' ? 'stone' : previous_background);
       apply_background(backgrounds.some(option =>
-        option.value === saved_background) ? saved_background! : 'blush');
+        option.value === saved_background) ? saved_background! : 'stone');
       // Start with the newly selected default, then retain future choices.
       const saved_font = localStorage.getItem('housing_font_v2');
       apply_font(fonts.some(option => option.value === saved_font)

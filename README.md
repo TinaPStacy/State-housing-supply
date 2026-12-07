@@ -1217,3 +1217,11 @@ Published Equicity branding and the Methods disclosure with separate
 50 states and DC. The production build, browser suite, 360px and 390px
 phone checks, and Pages subpath preview passed. Reproduction steps and
 limitations are in output/national/README.md.
+
+
+### 2026-12-07: Restore the reform timeline
+
+Grouped the reform bars by year from 2027 to 2031 and added a table of
+the selected results. Kept the fixed state scale and the transit density
+control. Made Cool Stone the default background with Equicity accents.
+The browser suite checked all five years and the unchanged axis limits.
