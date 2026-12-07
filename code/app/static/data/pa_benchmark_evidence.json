@@ -380,6 +380,12 @@
       "source_locator": "Regional additionality sensitivity"
     }
   ],
+  "displayed_bounds": {
+    "transit_density": "Published coefficient plus or minus 1.96 robust SE",
+    "missing_middle": "95%, 97%, 99% completion; Auckland section 5.4 note 20",
+    "parking": "Assumed avoidable cost per space: $5,000, $15,000, $35,000",
+    "other_parameters": "Fixed at central values for the displayed ranges"
+  },
   "measured_inputs": [
     {
       "parameter": "detached_share",
@@ -449,5 +455,5 @@
     "annual_rounding": "Annual source values are rounded. A common factor reconciles their 2016-2021 sum to the published 21808.",
     "time_window": "Policy year 0 is the partial 2016 year. The model uses full post-policy years 2017-2021 as the permit pattern for 2027-2031, then applies completion timing."
   },
-  "important_limits": ["Base-district block points do not establish parcel-level legal exposure.", "Unreviewed coverage uses a stated midpoint, with zero/full alternatives.", "Auckland is a broader reform and uses a regional dwelling denominator.", "The Sao Paulo coefficient concerns building applications, not units.", "Parking quantity elasticity is assumed, not causally estimated.", "Joint scenario ranges are not statistical uncertainty intervals."]
+  "important_limits": ["Base-district block points do not establish parcel-level legal exposure.", "Unreviewed coverage uses a stated midpoint, with zero/full alternatives.", "Auckland is a broader reform and uses a regional dwelling denominator.", "The Sao Paulo coefficient concerns building applications, not units.", "Parking quantity elasticity is assumed, not causally estimated.", "The rail coefficient bounds do not represent state prediction intervals."]
 }

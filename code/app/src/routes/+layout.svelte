@@ -4,7 +4,7 @@
   import '../style.css';
   let { children } = $props();
   let palette = $state('equicity');
-  const default_background = 'parchment';
+  const default_background = 'cream';
   let background = $state(default_background);
   let font = $state('georgia');
   let palette_ready = $state(false);
@@ -50,7 +50,7 @@
     background = value;
     document.documentElement.dataset.background = value;
     try {
-      localStorage.setItem('housing_background_v5', value);
+      localStorage.setItem('housing_background_v6', value);
     } catch { /* Optional. */ }
   }
   function apply_palette(value: string) {
@@ -63,11 +63,13 @@
       const saved = localStorage.getItem('housing_palette_v3');
       apply_palette(palettes.some(option => option.value === saved)
         ? saved! : 'equicity');
-      const current_background = localStorage.getItem('housing_background_v5');
-      const previous_background = localStorage.getItem('housing_background_v4')
+      const current_background = localStorage.getItem('housing_background_v6');
+      const previous_background = localStorage.getItem('housing_background_v5')
+        ?? localStorage.getItem('housing_background_v4')
         ?? localStorage.getItem('housing_background_v3');
       const saved_background = current_background ??
-        (['blush', 'stone', 'pink'].includes(previous_background ?? '')
+        (['blush', 'stone', 'pink', 'parchment'].includes(
+          previous_background ?? '')
           ? default_background : previous_background);
       apply_background(backgrounds.some(option =>
         option.value === saved_background) ? saved_background! :

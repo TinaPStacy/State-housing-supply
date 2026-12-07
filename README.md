@@ -1232,3 +1232,19 @@ Labeled the 2024 statewide housing gap at the top of the reform chart.
 States with a zero estimate show that value and use a fixed scale so the
 bars stay readable. The focused browser tests passed for both cases.
 Soft beige replaces Cool Stone and blush as the default background.
+
+
+### 2026-12-07: Set Warm White as the website background
+
+Warm White is the new default. Older beige, blush, pink, and Cool Stone
+settings migrate to Warm White. The production build passed.
+
+### 2026-12-07: Use research bounds for the rail scenario
+
+Rebuilt low and high paths for all states around unchanged central cases.
+Rail uses the published coefficient and robust standard error. Missing
+middle uses the Auckland completion range and parking varies one cost
+assumption. The Methods page distinguishes the three types of range.
+
+Restored the original homepage headline, "America is short of homes.
+States can change that." The site header uses State Housing Navigator.

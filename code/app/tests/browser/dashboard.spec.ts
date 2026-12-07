@@ -174,13 +174,14 @@ test('Pennsylvania comparisons match the published calculation',
     const central = rows.filter(row => row.setting === 'central');
     await expect(page.locator('.comparison_grid article')).toHaveCount(3);
     for (const [index, row] of central.entries()) {
-      const number = (Math.round(+row.additional_net_homes / 100) * 100)
-        .toLocaleString('en-US');
+      const value = +row.additional_net_homes;
+      const number = (value < 1000 ? Math.round(value) :
+        Math.round(value / 100) * 100).toLocaleString('en-US');
       await expect(page.locator('.comparison_grid .result').nth(index))
         .toHaveText(`+${number}`);
     }
     await expect(page.locator('#question-1'))
-      .toContainText('not confidence intervals');
+      .toContainText('confidence interval for statewide housing production');
     await expect(page.locator('#simulation_chart')).toHaveCount(0);
     const chart = page.locator('#pa_benchmark_chart');
     await expect(chart.locator('rect')).toHaveCount(15);

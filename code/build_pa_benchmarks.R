@@ -57,7 +57,7 @@ for (setting in c('low', 'central', 'high')) {
   baseline <- common_baseline
   inputs <- c(base_inputs, list(opening_stock = baseline$opening_stock[1]))
   for (scenario in scenarios) {
-    settings <- benchmark_settings(parameters, scenario, setting)
+    settings <- benchmark_display_settings(parameters, scenario, setting)
     response <- benchmark_response(scenario, settings, inputs)
     stopifnot(identical(response$policy_year, baseline$policy_year))
     result <- cbind(data.frame(state_fips = '42', scenario, setting),

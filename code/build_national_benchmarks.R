@@ -60,7 +60,7 @@ for (state_fips in lookup$state_fips) {
     rail_share, unresolved_share, annual_permitted_units = mean(flow$units))
   for (scenario in unique(parameters$scenario)) {
     for (setting in c('low', 'central', 'high')) {
-      settings <- benchmark_settings(parameters, scenario, setting)
+      settings <- benchmark_display_settings(parameters, scenario, setting)
       response <- benchmark_response(scenario, settings, inputs)
       paths[[length(paths) + 1L]] <- data.frame(state_fips, scenario, setting,
         policy_year = response$policy_year,

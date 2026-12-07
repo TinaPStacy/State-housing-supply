@@ -12,6 +12,25 @@ benchmark_settings <- function(parameters, scenario, setting = 'central') {
   values
 }
 
+# Hold policy exposure and timing at their central settings. The bounds
+# vary source uncertainty where available and one stated input otherwise.
+benchmark_display_settings <- function(parameters, scenario, setting) {
+  values <- benchmark_settings(parameters, scenario, 'central')
+  direction <- match(setting, c('low', 'central', 'high')) - 2L
+  stopifnot(!is.na(direction))
+  if (scenario == 'transit_density') {
+    values['far_semi_elasticity'] <- values['far_semi_elasticity'] +
+      direction * 1.96 * 0.192
+  } else if (scenario == 'missing_middle') {
+    values['completion_rate'] <- benchmark_settings(parameters, scenario,
+      setting)['completion_rate']
+  } else if (scenario == 'parking') {
+    values['avoidable_space_cost'] <- benchmark_settings(parameters,
+      scenario, setting)['avoidable_space_cost']
+  }
+  values
+}
+
 #' Determine completion at an endpoint for uniformly arriving annual permits.
 #' @param permit_year Positive policy year for a permit cohort.
 #' @param endpoint Positive policy year of stock measurement.

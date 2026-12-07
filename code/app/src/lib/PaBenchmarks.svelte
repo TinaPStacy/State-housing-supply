@@ -11,8 +11,15 @@
     missing_middle: 'Missing middle',
     transit_density: 'Density near rail', parking: 'Parking reform'
   };
+  const range_labels: Record<string, string> = {
+    missing_middle: 'Range with Auckland completion rates',
+    transit_density: 'Range using the São Paulo study bounds',
+    parking: 'Range under different parking cost assumptions'
+  };
   const homes = (value: number | string | undefined) => value === undefined
     ? 'Unavailable'
+    : Number(value) > 0 && Number(value) < 1 ? '<1'
+    : Number(value) < 1000 ? Math.round(Number(value)).toLocaleString('en-US')
     : (Math.round(Number(value) / 100) * 100).toLocaleString('en-US');
   let central = $derived(comparisons.filter(row =>
     row.setting === 'central'));
@@ -65,7 +72,7 @@
         <h3>{labels[row.scenario]}</h3>
         <p class="result">+{homes(row.additional_net_homes)}</p>
         <p>additional net homes by the end of 2031</p>
-        <p>Joint low-to-high cases:
+        <p>{range_labels[row.scenario]}:
           {homes(bound(row.scenario, 'low'))}–{homes(bound(row.scenario,
             'high'))} additional homes.</p>
       </article>
@@ -175,9 +182,10 @@
         'scenario scale so the bars remain visible.'}
     An arrow marks bars that exceed it. See the table for their full values.
     The transit density control holds the mapped area fixed.</p>
-  <p><strong>The ranges are scenarios, not confidence intervals.</strong>
-    They vary policy exposure, transfer, delivery and other assumptions
-    together. Do not add the three effects to estimate a package.</p>
+  <p>The ranges hold policy coverage, timing, and other inputs fixed.
+    The rail range uses uncertainty from the source study. The other two
+    vary completion rates or parking costs. None is a confidence interval
+    for statewide housing production. Compare the reforms separately.</p>
   <p>Unreviewed local zoning and transferring research from other markets
     remain substantial uncertainties. Parking's production response is
     assumed in a cost model. These are conditional comparisons, not

@@ -37,6 +37,11 @@ evidence_map <- list(
     'voluntary provision and quantity response are explicit scenario inputs.'),
   source_estimates = as_records(source_estimates),
   parameters = as_records(parameters),
+  displayed_bounds = list(
+    transit_density = 'Published coefficient plus or minus 1.96 robust SE',
+    missing_middle = '95%, 97%, 99% completion; Auckland section 5.4 note 20',
+    parking = 'Assumed avoidable cost per space: $5,000, $15,000, $35,000',
+    other_parameters = 'Fixed at central values for the displayed ranges'),
   measured_inputs = as_records(read.csv(
     'output/calibration/pa_measured_inputs.csv')),
   source_reconciliation = list(
@@ -54,7 +59,7 @@ evidence_map <- list(
     'Auckland is a broader reform and uses a regional dwelling denominator.',
     'The Sao Paulo coefficient concerns building applications, not units.',
     'Parking quantity elasticity is assumed, not causally estimated.',
-    'Joint scenario ranges are not statistical uncertainty intervals.'))
+    'The rail coefficient bounds do not represent state prediction intervals.'))
 jsonlite::write_json(evidence_map, 'data/pa_benchmark_evidence.json',
   pretty = TRUE, auto_unbox = TRUE, na = 'null', null = 'null', digits = NA)
 cat('Wrote the model evidence map and source-estimate CSV.\n')

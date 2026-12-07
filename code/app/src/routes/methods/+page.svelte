@@ -84,11 +84,19 @@
       input CSV</a>. Local eligibility and the permit response remain scenario
     assumptions. Low, medium, and high transit density vary the permitted floor
     area at the same mapped locations. Effects are compared separately.</p>
+  <p>Low and high hold coverage, policy intensity, and timing at their
+    central assumptions. Rail uses the São Paulo estimate of 0.817 plus
+    or minus 1.96 robust standard errors (0.192), transformed through the
+    model. Auckland reports a point estimate for the annual permit path
+    used here. Its chart range varies the historical completion rate from
+    95% to 99%, as cited in the study. The parking range varies the assumed
+    cost per space from $5,000 to $35,000. Only rail uses confidence bounds
+    on the source response. The resulting housing counts remain conditional.</p>
   <h2 id="pa-benchmarks">Pennsylvania's five-year comparisons</h2>
   <p>The Pennsylvania comparison now uses a separate, reproducible model
     for five full years, January 2027 through December 2031. Each reform
     is compared with the same baseline. Joint low, central and high cases
-    vary stated assumptions; they are not confidence intervals. The
+    use the response estimate and bounds described above. The
     effects cannot be added to estimate a reform package.</p>
   <p>The central baseline extends average annual net stock changes during
     2023–2025 within Census PEP Vintage 2025. The July 2025 stock is advanced
