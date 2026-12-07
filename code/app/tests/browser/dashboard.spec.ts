@@ -33,9 +33,13 @@ test('reform coverage keeps the state shortfall scale fixed',
   async ({ page }) => {
   await page.goto('/dashboard/?state=06&slide=1&share=10');
   const comparison = page.locator('#pa_benchmark_chart');
-  await expect(comparison.getByText('Total housing gap', { exact: true }))
-    .toBeVisible();
+  await expect(comparison.locator(':scope > title')).toHaveText(
+    'California: additional net homes above baseline');
   const comparison_top = await comparison.getAttribute('data-axis-top');
+  const gap = Math.round(Number(comparison_top)).toLocaleString('en-US');
+  await expect(comparison.getByText(`Estimated 2024 housing gap: ${gap} homes`,
+    { exact: true })).toBeVisible();
+  await expect(comparison.locator('line[stroke-dasharray]')).toHaveCount(1);
   await expect(comparison.getByText(Math.round(Number(comparison_top))
     .toLocaleString('en-US'), { exact: true })).toBeVisible();
   await page.getByLabel('Detached homes covered by missing middle reform',
@@ -196,8 +200,10 @@ test('Pennsylvania comparisons match the published calculation',
     const axis = +latest.shortfall || Math.max(1,
       ...rows.map(row => +row.additional_net_homes));
     if (+latest.shortfall === 0) {
-      await expect(chart.getByText('Total housing gap: 0 homes',
+      await expect(chart.getByText('Scale based on reform scenarios',
         { exact: true })).toBeVisible();
+      await expect(page.getByText(/estimates a statewide gap of 0 homes/))
+        .toBeVisible();
     }
     await expect(chart).toHaveAttribute('data-axis-top', String(axis));
     const transit_bar = chart.locator(

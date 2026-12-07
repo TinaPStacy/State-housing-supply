@@ -1248,3 +1248,9 @@ assumption. The Methods page distinguishes the three types of range.
 
 Restored the original homepage headline, "America is short of homes.
 States can change that." The site header uses State Housing Navigator.
+
+### 2026-12-07: Clarify the reform chart scale
+
+The chart marks the estimated 2024 housing gap with a dotted top line.
+When the estimate is zero, the chart labels the scenario scale and
+reports the zero gap below it. Browser checks cover both cases.

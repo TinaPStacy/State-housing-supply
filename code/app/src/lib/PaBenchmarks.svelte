@@ -127,11 +127,15 @@
       <text x="20" y="24" font-size="18">
         Additional net homes above baseline</text>
       <text class="gap_label" x="85" y="48" font-size="15">
-        {shortfall > 0 ? 'Total housing gap' : 'Total housing gap: 0 homes'}</text>
+        {shortfall > 0
+          ? `Estimated 2024 housing gap: ${exact_homes(shortfall)} homes`
+          : 'Scale based on reform scenarios'}</text>
       {#each [0, 0.25, 0.5, 0.75, 1] as fraction}
         <line x1="85" x2="700" y1={y(axis_top * fraction)}
           y2={y(axis_top * fraction)} stroke={fraction === 1 && shortfall > 0
-            ? 'var(--accent-dark)' : '#d1d3d8'}/>
+            ? 'var(--accent-dark)' : '#d1d3d8'}
+          stroke-dasharray={fraction === 1 && shortfall > 0 ? '2 5' : undefined}
+          stroke-width={fraction === 1 && shortfall > 0 ? 2 : 1}/>
         <text x="80" y={y(axis_top * fraction) + 5} text-anchor="end"
           font-size="15">{exact_homes(axis_top * fraction)}</text>
       {/each}
@@ -177,9 +181,9 @@
     </details>
   {/if}
   <p class="small">{shortfall > 0
-      ? 'The top line marks the estimated 2024 statewide housing gap.'
-      : 'The estimated 2024 statewide gap is zero. The chart uses a fixed ' +
-        'scenario scale so the bars remain visible.'}
+      ? 'The 2024 estimate is a fixed reference for all five years.'
+      : 'The 2024 model estimates a statewide gap of 0 homes. The chart ' +
+        'uses a fixed scenario scale so you can still compare the bars.'}
     An arrow marks bars that exceed it. See the table for their full values.
     The transit density control holds the mapped area fixed.</p>
   <p>The ranges hold policy coverage, timing, and other inputs fixed.
