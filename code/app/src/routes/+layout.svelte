@@ -4,7 +4,8 @@
   import '../style.css';
   let { children } = $props();
   let palette = $state('equicity');
-  let background = $state('stone');
+  const default_background = 'parchment';
+  let background = $state(default_background);
   let font = $state('georgia');
   let palette_ready = $state(false);
   const palettes = [
@@ -19,7 +20,7 @@
   ];
   const backgrounds = [
     { value: 'blush', label: 'Equicity soft blush', color: '#faf5f7' },
-    { value: 'parchment', label: 'Parchment', color: '#f7f2e9' },
+    { value: 'parchment', label: 'Soft beige', color: '#f7f2e9' },
     { value: 'sage', label: 'Sage mist', color: '#eef4ef' },
     { value: 'stone', label: 'Cool stone', color: '#f1f2f4' },
     { value: 'cream', label: 'Warm white', color: '#fffdf8' },
@@ -49,7 +50,7 @@
     background = value;
     document.documentElement.dataset.background = value;
     try {
-      localStorage.setItem('housing_background_v4', value);
+      localStorage.setItem('housing_background_v5', value);
     } catch { /* Optional. */ }
   }
   function apply_palette(value: string) {
@@ -62,12 +63,15 @@
       const saved = localStorage.getItem('housing_palette_v3');
       apply_palette(palettes.some(option => option.value === saved)
         ? saved! : 'equicity');
-      const current_background = localStorage.getItem('housing_background_v4');
-      const previous_background = localStorage.getItem('housing_background_v3');
+      const current_background = localStorage.getItem('housing_background_v5');
+      const previous_background = localStorage.getItem('housing_background_v4')
+        ?? localStorage.getItem('housing_background_v3');
       const saved_background = current_background ??
-        (previous_background === 'blush' ? 'stone' : previous_background);
+        (['blush', 'stone', 'pink'].includes(previous_background ?? '')
+          ? default_background : previous_background);
       apply_background(backgrounds.some(option =>
-        option.value === saved_background) ? saved_background! : 'stone');
+        option.value === saved_background) ? saved_background! :
+        default_background);
       // Start with the newly selected default, then retain future choices.
       const saved_font = localStorage.getItem('housing_font_v2');
       apply_font(fonts.some(option => option.value === saved_font)

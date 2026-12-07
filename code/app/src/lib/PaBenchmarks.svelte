@@ -46,7 +46,7 @@
   const bar_x = (year: number, scenario: string) => year_x(year) +
     (selected_reforms.indexOf(scenario) - (selected_reforms.length - 1) / 2) * 31;
   const exact_homes = (value: number) => Math.round(value).toLocaleString('en-US');
-  const y = (value: number) => 270 - 220 * Math.min(value, axis_top) / axis_top;
+  const y = (value: number) => 270 - 206 * Math.min(value, axis_top) / axis_top;
   const bound = (scenario: string, setting: string) =>
     comparisons.find(row => row.scenario === scenario &&
       row.setting === setting)?.additional_net_homes;
@@ -114,14 +114,19 @@
       <title>{state_name}: additional net homes above baseline</title>
       <desc>Bars are grouped by year from 2027 to 2031. Each bar shows the
         cumulative additions for one reform above the same baseline.
+        {shortfall > 0 ? 'The top tick marks the total housing gap.' :
+          'The estimated gap is zero, so the scale uses the scenario maximum.'}
         The scale stays fixed as the settings change.</desc>
       <text x="20" y="24" font-size="18">
         Additional net homes above baseline</text>
+      <text class="gap_label" x="85" y="48" font-size="15">
+        {shortfall > 0 ? 'Total housing gap' : 'Total housing gap: 0 homes'}</text>
       {#each [0, 0.25, 0.5, 0.75, 1] as fraction}
         <line x1="85" x2="700" y1={y(axis_top * fraction)}
-          y2={y(axis_top * fraction)} stroke="#d1d3d8"/>
+          y2={y(axis_top * fraction)} stroke={fraction === 1 && shortfall > 0
+            ? 'var(--accent-dark)' : '#d1d3d8'}/>
         <text x="80" y={y(axis_top * fraction) + 5} text-anchor="end"
-          font-size="16">{homes(axis_top * fraction)}</text>
+          font-size="15">{exact_homes(axis_top * fraction)}</text>
       {/each}
       {#each bars as bar (`${bar.year}:${bar.scenario}`)}
         <rect x={bar_x(bar.year, bar.scenario) - 13} y={y(bar.value)}
@@ -131,7 +136,7 @@
             {exact_homes(bar.value)} extra homes</title>
         </rect>
         {#if bar.value > axis_top}
-          <text x={bar_x(bar.year, bar.scenario)} y="47" text-anchor="middle"
+          <text x={bar_x(bar.year, bar.scenario)} y="61" text-anchor="middle"
             font-size="14">↑</text>
         {/if}
       {/each}
@@ -164,7 +169,10 @@
       </div>
     </details>
   {/if}
-  <p class="small">A positive state shortfall sets the common axis maximum.
+  <p class="small">{shortfall > 0
+      ? 'The top line marks the estimated 2024 statewide housing gap.'
+      : 'The estimated 2024 statewide gap is zero. The chart uses a fixed ' +
+        'scenario scale so the bars remain visible.'}
     An arrow marks bars that exceed it. See the table for their full values.
     The transit density control holds the mapped area fixed.</p>
   <p><strong>The ranges are scenarios, not confidence intervals.</strong>
@@ -200,6 +208,7 @@
   .result { font-size: 2rem; font-weight: bold; margin: 0.5rem 0; }
   .reform_swatch { display: inline-block; width: 0.75em; height: 0.75em;
     border-radius: 0.15em; }
+  .gap_label { fill: var(--accent-dark); font-weight: bold; }
   .chart_scroll { margin-top: 1.5rem; width: 100%; max-width: 100%;
     overflow-x: auto; }
   svg { min-width: 620px; width: 100%; fill: currentColor;

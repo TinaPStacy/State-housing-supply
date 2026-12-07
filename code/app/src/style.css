@@ -361,7 +361,7 @@ details a { margin-right: 18px; }
 
 /* Background and chart palettes can be selected independently. */
 :root {
-  --page-bg: #f1f2f4;
+  --page-bg: #f7f2e9;
   --body-font: Georgia, 'Times New Roman', serif;
   --heading-font: Georgia, 'Times New Roman', serif;
   --accent: #967aab;

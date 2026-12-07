@@ -1225,3 +1225,10 @@ Grouped the reform bars by year from 2027 to 2031 and added a table of
 the selected results. Kept the fixed state scale and the transit density
 control. Made Cool Stone the default background with Equicity accents.
 The browser suite checked all five years and the unchanged axis limits.
+
+### 2026-12-07: Label the total housing gap and use soft beige
+
+Labeled the 2024 statewide housing gap at the top of the reform chart.
+States with a zero estimate show that value and use a fixed scale so the
+bars stay readable. The focused browser tests passed for both cases.
+Soft beige replaces Cool Stone and blush as the default background.

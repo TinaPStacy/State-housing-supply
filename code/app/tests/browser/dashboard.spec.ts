@@ -32,6 +32,15 @@ test('palette updates reform fills and survives reload', async ({ page }) => {
 test('reform coverage keeps the state shortfall scale fixed',
   async ({ page }) => {
   await page.goto('/dashboard/?state=06&slide=1&share=10');
+  const comparison = page.locator('#pa_benchmark_chart');
+  await expect(comparison.getByText('Total housing gap', { exact: true }))
+    .toBeVisible();
+  const comparison_top = await comparison.getAttribute('data-axis-top');
+  await expect(comparison.getByText(Math.round(Number(comparison_top))
+    .toLocaleString('en-US'), { exact: true })).toBeVisible();
+  await page.getByLabel('Detached homes covered by missing middle reform',
+    { exact: false }).selectOption('10');
+  await expect(comparison).toHaveAttribute('data-axis-top', comparison_top!);
   const chart = page.locator('#simulation_chart');
   await expect(chart).toBeVisible();
   await expect(page.locator('#simulation_share')).toBeEnabled();
@@ -185,6 +194,10 @@ test('Pennsylvania comparisons match the published calculation',
         +row.rent_percentile === 25 && +row.vacancy_target === 0.05)!;
     const axis = +latest.shortfall || Math.max(1,
       ...rows.map(row => +row.additional_net_homes));
+    if (+latest.shortfall === 0) {
+      await expect(chart.getByText('Total housing gap: 0 homes',
+        { exact: true })).toBeVisible();
+    }
     await expect(chart).toHaveAttribute('data-axis-top', String(axis));
     const transit_bar = chart.locator(
       'rect[data-scenario="transit_density"][data-year="2031"]');

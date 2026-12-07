@@ -28,7 +28,7 @@ try {
       assert.equal(await page.locator('html').getAttribute('data-palette'),
         'equicity');
       assert.equal(await page.locator('html').getAttribute('data-background'),
-        'stone');
+        'parchment');
       await page.getByRole('heading', {
         name: 'Why would new housing make housing more affordable?' }).waitFor();
     }
