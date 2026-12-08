@@ -1310,3 +1310,8 @@ Moved street photos to their own gallery. Added USDA aerial views of
 North Hollywood and Portland with links to local ADU and fee evidence.
 The Portland frames both follow the fee waiver, since the available
 imagery starts after it took effect.
+
+### 2026-12-08: Refine the opening sentence on state and local roles
+
+Combined the explanation of local rules, state authority, and building
+at scale into one sentence. Checked the homepage copy and staged diff.

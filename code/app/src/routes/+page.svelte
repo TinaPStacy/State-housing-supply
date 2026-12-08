@@ -52,10 +52,11 @@
       <p>Estimates of the national housing shortfall vary by method.
         Freddie Mac puts it at
         <a href="https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied">3.7 million</a>.</p>
-      <p>Cities and towns set many of the rules that shape what gets built.
-        States can set limits on what local rules can restrict and help
-        communities plan together. That matters when people live, work,
-        and look for homes across city and town lines.</p>
+      <p>While cities and towns set many of the rules that shape what gets
+        built, states can set limits on what local rules can restrict, help
+        communities plan together, and help housing be built at scale.
+        That matters when people live, work, and look for homes across
+        city and town lines.</p>
       {@render next_section('housing_gap', 'Why the housing gap matters')}
       <span class="scroll_hint">Or scroll to see more.</span>
     </div>
