@@ -146,9 +146,10 @@
   <section id="on_the_ground" class="satellite_section">
     <p class="eyebrow">04 · CHANGE ON THE GROUND</p>
     <h2>See the change from above.</h2>
-    <p>Aerial photos of neighborhoods, grouped by reform. Scroll to move
-      through the years, or jump to a reform or place. These views
-      illustrate how neighborhoods change over time.</p>
+    <p>Scroll through the years or jump to a reform. Use the year buttons to
+      compare the same view. Gold outlines point to selected building changes.
+      In the backyard-home examples, individual projects are difficult to
+      identify from above.</p>
     <SatelliteScroller sites={data.satellite_sites} story={data.satellite_story} />
     <div id="portland_fee_example" class="story_scene">
       <div class="housing_gap_visual">

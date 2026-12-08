@@ -15,11 +15,30 @@ test('aerial frames follow the scroll and the reform chapters',
     await expect(place).toHaveText('Buffalo');
     await expect(story.getByRole('button', { name: 'Parking reform' }))
       .toHaveAttribute('aria-current', 'step');
+    const highlight_toggle = story.getByRole('button', {
+      name: 'Highlight changes'
+    });
+    const outline = story.locator('.aerial_highlight');
+    await expect(outline).toBeVisible();
+    const points = await outline.locator('.outline_front')
+      .getAttribute('points');
+    await story.getByRole('button', { name: 'Before (2015)' }).click();
+    await expect(year).toHaveText('2015');
+    await story.getByRole('button', { name: 'After (2022)' }).click();
+    await expect(year).toHaveText('2022');
+    await expect(outline.locator('.outline_front'))
+      .toHaveAttribute('points', points!);
+    await highlight_toggle.click();
+    await expect(highlight_toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(outline).toHaveCount(0);
+    await highlight_toggle.click();
+    await expect(outline).toBeVisible();
     await expect(page.locator('#street_views .street_photos figure'))
       .toHaveCount(4);
     await story.getByRole('button', { name: 'Accessory dwelling units' })
       .click();
     await expect(place).toHaveText('North Hollywood');
+    await expect(highlight_toggle).toHaveCount(0);
     await story.getByRole('button', { name: 'Lower development fees' }).click();
     await expect(place).toHaveText('Portland');
     await story.getByRole('button', { name: 'Philadelphia' }).click();

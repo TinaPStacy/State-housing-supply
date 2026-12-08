@@ -1,5 +1,6 @@
 <script lang="ts">
   import { base } from '$app/paths';
+  import { aerial_highlights } from './aerial_highlights';
   type Row = Record<string, string>;
   let { sites, story }: { sites: Row[]; story: Row[] } = $props();
 
@@ -32,6 +33,8 @@
   let index = $state(0);
   let current = $derived(steps[Math.min(index, steps.length - 1)]);
   let override_year = $state('');
+  let show_highlights = $state(true);
+  let highlight = $derived(aerial_highlights[current?.site.site_id ?? '']);
   let site_frames = $derived(frames.filter(frame =>
     frame.site.site_id === current?.site.site_id)
     .sort((first, second) => +first.year - +second.year));
@@ -106,14 +109,20 @@
           aria-label={`Compare before and after views of ${current.site.place}`}>
           <button type="button" aria-pressed={displayed.year === earliest.year}
             onclick={() => override_year = earliest.year}>
-            {current.group === 'development_fees' ? 'Earlier' : 'Before'}
+            {+earliest.year >= +current.site.reform_year ? 'Earlier' : 'Before'}
             ({earliest.year})</button>
           <button type="button" aria-pressed={displayed.year === latest.year}
             onclick={() => override_year = latest!.year}>
-            {current.group === 'development_fees' ? 'Later' : 'After'}
+            {+earliest.year >= +current.site.reform_year ? 'Later' : 'After'}
             ({latest.year})</button>
+          {#if highlight}
+            <button type="button" aria-pressed={show_highlights}
+              onclick={() => show_highlights = !show_highlights}>
+              Highlight changes
+            </button>
+          {/if}
         </div>
-        <p class="comparison_note">Earliest and latest available imagery.
+        <p class="comparison_note">Lighting can differ between photos.
           {#if +earliest.year > +current.site.reform_year}
             Both views are after the {current.site.reform_year} reform.
           {/if}
@@ -128,6 +137,13 @@
             aria-hidden={frame_key(frame) !== frame_key(displayed)}
             loading={position < 2 ? 'eager' : 'lazy'} decoding="async" />
         {/each}
+        {#if highlight && show_highlights}
+          <svg class="aerial_highlight" viewBox="0 0 100 100"
+            preserveAspectRatio="none" aria-hidden="true">
+            <polygon points={highlight.points} class="outline_back" />
+            <polygon points={highlight.points} class="outline_front" />
+          </svg>
+        {/if}
         <div class="satellite_label" aria-live="polite">
           <span class="satellite_place">{current.site.place}</span>
           <span class="satellite_year">{displayed.year}</span>
@@ -138,9 +154,18 @@
           <span></span>{scale_m(current.site)} m
         </div>
       </div>
-      <figcaption>{current.site.place}: {current.site.reform_name}
-        ({current.site.reform_year}). An illustrative area, not a measure of
-        the average effect. Imagery: {current.site.credit}.</figcaption>
+      <figcaption>
+        {#if highlight && show_highlights}
+          <span class="highlight_caption">
+            <span class="outline_key" aria-hidden="true"></span>
+            {highlight.description} The outline marks the same area in both
+            photos.
+          </span>
+        {/if}
+        {current.site.place}: {current.site.reform_name}
+        ({current.site.reform_year}). The photos illustrate neighborhood
+        change. Imagery: {current.site.credit}.
+      </figcaption>
     </figure>
     <div class="satellite_steps" bind:this={steps_element}>
       {#each steps as step, position}
@@ -191,7 +216,7 @@
     gap: clamp(24px, 5vw, 70px); }
   .satellite_visual { position: sticky; top: 150px; align-self: start;
     margin: 0; }
-  .image_comparison { display: flex; gap: 8px; }
+  .image_comparison { display: flex; flex-wrap: wrap; gap: 6px; }
   .image_comparison button { min-height: 44px; font-size: 14px; }
   .image_comparison [aria-pressed='true'] {
     background: var(--accent-dark); color: white;
@@ -203,9 +228,19 @@
     aspect-ratio: var(--ratio); max-width: calc(62svh * var(--ratio));
     overflow: hidden; background: #d9d6cf; }
   .satellite_frame img { position: absolute; inset: 0; width: 100%;
-    height: 100%; object-fit: cover; opacity: 0;
-    transition: opacity 0.7s ease; }
+    height: 100%; object-fit: fill; opacity: 0; }
   .satellite_frame img.visible { opacity: 1; }
+  .aerial_highlight { position: absolute; inset: 0; width: 100%;
+    height: 100%; pointer-events: none; }
+  .aerial_highlight polygon { fill: none; stroke-linejoin: round;
+    vector-effect: non-scaling-stroke; }
+  .outline_back { stroke: #20262d; stroke-width: 5px; }
+  .outline_front { stroke: #ffe27b; stroke-width: 2.5px; }
+  .highlight_caption { display: block; margin-bottom: 4px;
+    color: var(--ink, #242031); }
+  .outline_key { display: inline-block; width: 10px; height: 10px;
+    border: 2px solid #ffe27b; outline: 1px solid #20262d;
+    background: #20262d; margin-right: 4px; }
   .satellite_label { position: absolute; top: 12px; left: 12px;
     display: flex; flex-direction: column; padding: 8px 12px;
     background: rgba(255, 255, 255, 0.9); color: #303750; font-size: 14px; }
@@ -227,9 +262,6 @@
   .satellite_steps h3 { font-size: 26px; margin: 4px 0 8px; }
   .group_card h3 { font-size: 34px; color: var(--accent-dark); }
   .group_card p:last-child { font-size: 18px; color: #535d76; }
-  @media (prefers-reduced-motion: reduce) {
-    .satellite_frame img { transition: none; }
-  }
   @media (max-width: 700px) {
     .satellite_chapters { flex-wrap: nowrap; overflow-x: auto; }
     .chapter { flex: 0 0 auto; }

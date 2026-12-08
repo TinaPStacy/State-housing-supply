@@ -1338,3 +1338,12 @@ added validation links. Linked the separate EquiCity Research site.
 Added a web-sized photo supplied by Christina Stacy, with her permission
 to publish and an on-page photo credit. Removed metadata from the site copy.
 Added the founder's supplied headshot beside her bio.
+
+### 2026-12-08: Make aerial comparisons easier to read
+
+Added optional gold outlines to six aerial case studies. The same selected
+site is outlined in both years. North Hollywood and Portland keep unmarked
+aerials because the photos do not verify individual ADUs or fee waivers.
+Retained the source photos because comparable flight times were not verified.
+Svelte checks, 14 app tests, the production build, and the aerial browser
+test passed.
