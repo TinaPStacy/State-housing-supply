@@ -3,9 +3,10 @@
   import { onMount } from 'svelte';
   import type { TableRow } from './simulation';
   let { comparisons, paths, shortfall, state_name = 'Pennsylvania',
-    is_pa = true }: {
+    is_pa = true, parking_mix, parking_parameters }: {
     comparisons: TableRow[]; paths: TableRow[]; shortfall: number;
     state_name?: string; is_pa?: boolean;
+    parking_mix: number; parking_parameters: TableRow[];
   } = $props();
   const labels: Record<string, string> = {
     missing_middle: 'Missing middle',
@@ -19,6 +20,18 @@
     adu: 'Range under different ADU take-up assumptions',
     development_fees: 'Range under different construction responses'
   };
+  const evidence: Record<string, [string, string, string]> = {
+    missing_middle: ['Quasi-experimental', 'pa-benchmarks',
+      'Auckland reports an annual permit response that accounts for spillovers. Its upzoning was broader than this benchmark.'],
+    transit_density: ['Quasi-experimental', 'pa-benchmarks',
+      'São Paulo estimates how applications respond to permitted floor area. Local rail access is observed; transferring that response and translating projects into homes requires assumptions.'],
+    parking: ['Cost and site-capacity model', 'pa-benchmarks',
+      'Seattle informs parking costs and Champaign motivates a capacity response. The model separates additional project starts from extra homes on projects already expected to proceed.'],
+    adu: ['Observed production', 'additional-reforms',
+      'California gives a documented take-up reference under a broader policy. The share attributable to this benchmark is assumed.'],
+    development_fees: ['Cost model', 'additional-reforms',
+      'The benchmark cuts fees by $25,000 per home. The increase in permits depends on an assumed construction response.']
+  };
   const homes = (value: number | string | undefined) => value === undefined
     ? 'Unavailable'
     : Number(value) > 0 && Number(value) < 1 ? '<1'
@@ -31,7 +44,63 @@
   let density = $state(1.5);
   let coverage = $state(50);
   let ready = $state(false);
-  onMount(() => { ready = true; });
+  const parking_default = (key: string) => +parking_parameters.find(
+    row => row.parameter === key)!.central;
+  let parking_cost = $state(30000);
+  let parking_response = $state(1);
+  function parking_rate(cost: number, response: number) {
+    const p = parking_default;
+    const binding = p('binding_construction_share');
+    const capacity = parking_mix * p('multifamily_capacity_share') +
+      (1 - parking_mix) * p('other_capacity_share');
+    const cost_share = binding * (parking_mix *
+      p('multifamily_binding_multiplier') + (1 - parking_mix) *
+      p('other_binding_multiplier')) - capacity;
+    const saving = cost * (p('required_spaces') - p('voluntary_spaces')) /
+      p('development_cost');
+    return cost_share * Math.expm1(-response * Math.log1p(-saving)) +
+      capacity * p('capacity_uplift');
+  }
+  onMount(() => {
+    const query = new URLSearchParams(location.search);
+    const requested = query.get('case');
+    if (requested && ['low', 'central', 'high'].includes(requested)) {
+      setting = requested;
+    }
+    const far = Number(query.get('far'));
+    const share = Number(query.get('coverage'));
+    if ([0.5, 1.5, 2].includes(far)) density = far;
+    if (query.has('coverage') && [0, 10, 25, 50].includes(share)) coverage = share;
+    const cost = Number(query.get('parking_cost'));
+    const response = Number(query.get('parking_response'));
+    if ([15000, 30000, 40000].includes(cost)) parking_cost = cost;
+    if (query.has('parking_response') && [0, 0.5, 1, 1.5].includes(response)) {
+      parking_response = response;
+    }
+    if (query.has('compare')) {
+      shown = Object.keys(labels).filter(id =>
+        query.get('compare')!.split(',').includes(id));
+    }
+    ready = true;
+  });
+  let share_message = $state('');
+  async function share_scenario() {
+    const url = new URL(location.href);
+    url.searchParams.set('slide', '1');
+    url.searchParams.set('case', setting);
+    url.searchParams.set('far', String(density));
+    url.searchParams.set('coverage', String(coverage));
+    url.searchParams.set('compare', shown.join(','));
+    url.searchParams.set('parking_cost', String(parking_cost));
+    url.searchParams.set('parking_response', String(parking_response));
+    history.replaceState(history.state, '', url);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      share_message = 'Scenario link copied.';
+    } catch {
+      share_message = 'Scenario link ready in your address bar.';
+    }
+  }
   let shown = $state(Object.keys(labels));
   // Vary only the FAR increase, using the published central transfer.
   const dose = (far: number) => Math.expm1(0.817 * 0.5 * far);
@@ -41,7 +110,10 @@
     scenario: row.scenario,
     value: +row.additional_net_homes * (setting !== 'central' ? 1 :
       row.scenario === 'transit_density' ? dose(density) / dose(1.5) :
-      row.scenario === 'missing_middle' && !is_pa ? coverage / 50 : 1)
+      row.scenario === 'missing_middle' && !is_pa ? coverage / 50 :
+      row.scenario === 'parking' ? parking_rate(parking_cost, parking_response) /
+        parking_rate(parking_default('avoidable_space_cost'),
+          parking_default('cost_response_elasticity')) : 1)
   })));
   let axis_top = $derived(shortfall > 0 ? shortfall : Math.max(1,
     ...['low', 'central', 'high'].map(case_name => comparisons
@@ -74,11 +146,43 @@
   const bound = (scenario: string, setting: string) =>
     comparisons.find(row => row.scenario === scenario &&
       row.setting === setting)?.additional_net_homes;
+  function download_brief() {
+    const results = stacks.at(-1)?.segments ?? [];
+    const brief = [`${state_name} housing policy brief`,
+      'State Housing Navigator | 2027–2031',
+      'Model: five-reform benchmarks, December 2026', '',
+      `Estimated 2024 housing gap: ${exact_homes(shortfall)} homes`,
+      `Five-year baseline: ${central[0]?.baseline_additions ?
+        exact_homes(+central[0].baseline_additions) : 'Unavailable'} net homes`,
+      `Selected case: ${setting}`, '',
+      ...results.map(row => `${labels[row.scenario]}: ${exact_homes(row.value)} ` +
+        `additional net homes. ${evidence[row.scenario][2]}`), '',
+      ...(setting === 'central' ? [
+        `Additional floor area ratio near rail: ${density}`,
+        ...(!is_pa ? [`Missing middle coverage: ${coverage}%`] : []),
+        `Parking space cost: $${parking_cost}; cost response: ${parking_response}`
+      ] : []),
+      'The estimates compare each reform independently with the baseline.',
+      'Projects affected by multiple reforms may overlap.',
+      'Growth uses recent Census stock changes. Reform ranges use',
+      'study bounds or assumption changes, depending on the reform.',
+      'Sources and assumptions:',
+      new URL(`${base}/methods/`, location.origin).href];
+    const url = URL.createObjectURL(new Blob([brief.join('\n')],
+      { type: 'text/plain;charset=utf-8' }));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `${state_name.toLowerCase().replaceAll(' ', '-')}-brief.txt`;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
 </script>
 
 <section aria-labelledby="heading-1">
   <p class="eyebrow">{state_name.toUpperCase()} · FIVE FULL YEARS · 2027–2031</p>
   <h2 id="heading-1" tabindex="-1">What could each reform add?</h2>
+  <p><strong>{exact_homes(shortfall)} homes</strong> in the estimated 2024
+    housing gap.</p>
   <p>Each reform is compared separately with the same baseline:
     <strong>{homes(central[0]?.baseline_additions)} net homes added</strong>
     without the additional reform. These conditional planning scenarios
@@ -96,6 +200,13 @@
           {homes(bound(row.scenario, 'low'))}–{homes(bound(row.scenario,
             'high'))} additional homes.</p>
         {/if}
+        <p class="small">{evidence[row.scenario][0]}</p>
+        <details>
+          <summary>How did we calculate this?</summary>
+          <p>{evidence[row.scenario][2]}</p>
+          <a href={`${base}/methods/#${evidence[row.scenario][1]}`}>
+            Evidence and assumptions</a>
+        </details>
       </article>
     {/each}
   </div>
@@ -114,6 +225,32 @@
       <option value="high">High</option>
     </select>
   </label>
+  <p><button type="button" onclick={share_scenario} disabled={!ready}>
+    Copy scenario link</button>
+    <button type="button" onclick={download_brief} disabled={!ready}>
+      Download policy brief</button> <span role="status">{share_message}</span></p>
+  <details>
+    <summary>Advanced parking assumptions</summary>
+    <p>Adjust the central case. The site-capacity response stays fixed.</p>
+    <label>Cost per parking space
+      <select bind:value={parking_cost} disabled={!ready || setting !== 'central'}>
+        <option value={15000}>$15,000</option><option value={30000}>$30,000</option>
+        <option value={40000}>$40,000</option>
+      </select>
+    </label>
+    <label>Construction response to lower costs
+      <select bind:value={parking_response} disabled={!ready || setting !== 'central'}>
+        <option value={0}>0</option><option value={0.5}>0.5</option>
+        <option value={1}>1</option><option value={1.5}>1.5</option>
+      </select>
+    </label>
+    <button type="button" onclick={() => {
+      parking_cost = parking_default('avoidable_space_cost');
+      parking_response = parking_default('cost_response_elasticity');
+    }}>Reset parking assumptions</button>
+    <p>Modeled statewide permit increase before timing and offsets:
+      {(parking_rate(parking_cost, parking_response) * 100).toFixed(2)}%.</p>
+  </details>
   <p class="small">Each stacked bar adds the selected reforms’ separate
     estimates through that year. If reforms apply to the same projects,
     some homes could be counted twice. The bars show additions above expected
@@ -207,6 +344,23 @@
       </div>
     </details>
   {/if}
+  <details>
+    <summary>State data availability</summary>
+    <dl>
+      <dt>Observed</dt>
+      <dd>Census housing counts, ACS housing types, and building permits.
+        <a href={`${base}/methods/#cost-adjusted-shortfalls`}>Source vintages</a></dd>
+      <dt>Proxies</dt>
+      <dd>Detached homes approximate lots that could be affected. Recent
+        construction near mapped rail approximates where density could change.
+        {is_pa ? 'Pennsylvania also uses a partial local zoning review.' :
+          'Local zoning coverage is assumed where parcel data are unavailable.'}</dd>
+      <dt>Assumptions and transferred evidence</dt>
+      <dd>Parking rules that bind, builder response, completion time and
+        local take-up. <a href={`${base}/methods/#national-benchmarks`}>
+          See how those inputs vary</a>.</dd>
+    </dl>
+  </details>
   <p class="small">{shortfall > 0
       ? 'The 2024 estimate is a fixed reference for all five years.'
       : 'The 2024 model estimates a statewide gap of 0 homes. The chart ' +

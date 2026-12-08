@@ -97,9 +97,10 @@
   </a>
   <nav aria-label="Main navigation">
     <a href={`${base}/`}>The story</a>
-    <a href={`${base}/dashboard/`}>Your state</a>
-    <a href={`${base}/methods/`}>Methods</a>
-    <a href={`${base}/evidence/`}>Research</a>
+    <a href={`${base}/dashboard/`}>Explore your state</a>
+    <a href={`${base}/dashboard/?slide=1`}>Compare reforms</a>
+    <a href={`${base}/methods/`}>Methods &amp; data</a>
+    <a href={`${base}/evidence/`}>Research &amp; evidence</a>
     <a href={`${base}/affordability/`}>Affordability for all</a>
   </nav>
 </header>
@@ -158,7 +159,8 @@
 <footer>
   <span>State Housing Navigator</span>
   <div>
-    <a href={`${base}/equicity-research/`}>Made by EquiCity Research, LLC</a>
+    <a href="https://equicity-research.goldensquid4096.chatgpt.site/">
+      Made by EquiCity Research</a>
     <p>Christina Plerhoples Stacy, PhD · Founder and Principal<br />
       <a href="mailto:equicityresearch@gmail.com">equicityresearch@gmail.com</a>
     </p>

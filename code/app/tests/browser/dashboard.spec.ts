@@ -1,5 +1,23 @@
 import { test, expect } from '@playwright/test';
 
+test('parking controls carry through shared links and the state brief',
+  async ({ page }) => {
+    await page.goto('/dashboard/?state=42&slide=1');
+    await page.getByText('Advanced parking assumptions', { exact: true })
+      .click();
+    const response = page.getByLabel('Construction response to lower costs');
+    await response.selectOption('0');
+    const bar = page.locator('rect[data-year="2031"][data-scenario="parking"]');
+    await expect(bar.locator('title')).toContainText('586 extra homes');
+    await page.getByRole('button', { name: 'Copy scenario link' }).click();
+    await expect(page).toHaveURL(/parking_response=0/);
+    await page.reload();
+    await expect(bar.locator('title')).toContainText('586 extra homes');
+    const saved = page.waitForEvent('download');
+    await page.getByRole('button', { name: 'Download policy brief' }).click();
+    expect((await saved).suggestedFilename()).toBe('pennsylvania-brief.txt');
+  });
+
 test('palette updates reform fills and survives reload', async ({ page }) => {
   await page.goto('/dashboard/?state=06&slide=1');
   const swatch = page.locator('.policy_picker .swatch').first();

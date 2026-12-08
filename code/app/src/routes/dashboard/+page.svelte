@@ -282,15 +282,19 @@
     aria-labelledby="heading-1">
     <div class="dashboard_scene">
       {#key state_fips}
+      {@const parking_mix = +data.parking_recent_housing_mix.find(
+        row => row.state_fips === state_fips)!.multifamily_share}
       {#if state_fips === '42'}
         <PaBenchmarks comparisons={data.pa_benchmark_comparison}
           paths={data.pa_benchmark_paths}
-          shortfall={axis_shortfall}/>
+          shortfall={axis_shortfall} {parking_mix}
+          parking_parameters={data.parking_benchmark_parameters}/>
       {:else}
       <PaBenchmarks comparisons={state_paths.filter(
           (row: Record<string, string>) => +row.policy_year === 5)}
         paths={state_paths} shortfall={axis_shortfall} {state_name}
-        is_pa={false}/>
+        is_pa={false} {parking_mix}
+        parking_parameters={data.parking_benchmark_parameters}/>
       <details class="quiet_details" open={ready &&
         /[?&](share|policies|reform|horizon)=/.test(location.search)}>
       <summary>Earlier exploratory simulator</summary>

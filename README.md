@@ -1331,3 +1331,10 @@ public professional profile for the photo.
 
 Replaced the Urban Institute profile link with the founder's LinkedIn
 profile and checked the link in the page source.
+added validation links. Linked the separate EquiCity Research site.
+
+### 2026-12-08: Add the EquiCity Research street photo
+
+Added a web-sized photo supplied by Christina Stacy, with her permission
+to publish and an on-page photo credit. Removed metadata from the site copy.
+Added the founder's supplied headshot beside her bio.

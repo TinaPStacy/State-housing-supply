@@ -250,7 +250,9 @@
     Null and negative results remain eligible. Synthetic-control analyses
     require pretreatment fit, clean comparison areas, placebo checks,
     donor sensitivity, and checks for displacement of construction.</p>
-  <h2 id="simulations">How the exploratory simulations work</h2>
+  <details id="simulations">
+  <summary>Model development history and earlier simulator</summary>
+  <h2>How the exploratory simulations work</h2>
   <p>The earlier simulator uses the exploratory assumptions below.</p>
   <p>Choose one or more reforms and the share of the state's 2025 housing
     in areas comparable to the research cases (25% by default). This is a
@@ -300,26 +302,40 @@
     sensitivity, not statistical confidence intervals. Ten-year results are
     extrapolations. The CSV download records all inputs and the
     exploratory status.</p>
+  </details>
   <h2>AI assistance</h2>
   <p>Equicity Research used AI tools, including OpenAI Codex, to assist
     with coding, literature searches, data preparation, and drafting.
     Data sources, model assumptions, and validation checks are documented
     in the project's reproducibility materials.</p>
+  <h2 id="validation">Validation and reproducibility</h2>
+  <p>The automated model checks cover zero policy effects, completion timing,
+    and construction shifting within a state. The national comparison sums
+    the state estimates and credits additions only up to each state’s gap.
+    Browser checks confirm that the statewide results and annual bars use
+    the published data. These checks establish that the calculations behave
+    as intended. Uncertainty in transferring effects across markets remains.</p>
+  <p><a href="https://github.com/TinaPStacy/State-housing-supply/tree/main/code/tests">
+    R checks</a> · <a href="https://github.com/TinaPStacy/State-housing-supply/actions">
+    GitHub workflow results</a> ·
+    <a href="https://github.com/TinaPStacy/State-housing-supply/blob/main/output/national/README.md">
+      Reproduction instructions</a>.</p>
   <h2>Limitations</h2>
   <p>We have not completed original causal evaluations, local policy
-    exposure mapping, or international transfer calibration. The research
-    preview is not a forecast of the effect of any particular legislation.
+    exposure mapping, or international transfer calibration. The scenarios
+    illustrate possible outcomes under stated assumptions.
     Local null and negative findings remain in the evidence inventory;
     these three reference cases are not a pooled estimate or a systematic
     measure of typical reform effects.</p>
   <a href={`${base}/dashboard/`}>Explore your state →</a>
   <section aria-labelledby="about-equicity">
     <h2 id="about-equicity">About EquiCity Research</h2>
-    <p>EquiCity Research, LLC is a woman-owned research and consulting firm
+    <p>EquiCity Research is a woman-owned research and consulting practice
       founded by Christina Plerhoples Stacy, PhD. The firm uses data and
       policy research to help communities address challenges in housing,
       land use, transportation, and economic development.</p>
-    <p><a href={`${base}/equicity-research/`}>Visit EquiCity Research</a>.</p>
+    <p><a href="https://equicity-research.goldensquid4096.chatgpt.site/">
+      Visit EquiCity Research</a>.</p>
     <p><strong>Christina Plerhoples Stacy, PhD</strong><br />
       Founder and Principal<br />
       <a href="mailto:equicityresearch@gmail.com">equicityresearch@gmail.com</a>
