@@ -21,3 +21,4 @@ for (name in names(tables)) {
   write.csv(tables[[name]], file.path(destination, paste0(name, '.csv')),
     row.names = FALSE)
 }
+source('code/build_national_reform_summary.R', local = new.env())

@@ -35,7 +35,6 @@
 {/snippet}
 <main id="main" class="scroll_story">
   <div class="story_toolbar">
-    <span>ABOUT 3 MINUTES</span>
     <a href={`${base}/dashboard/?state=${state_fips}`}>Skip to your state ↗</a>
   </div>
   <section class="story_scene">
@@ -50,12 +49,15 @@
       <p class="eyebrow">01 · THE PROBLEM</p>
       <h1>America is short of homes. States can change that.</h1>
       <p class="lead">How much more housing could your state have?</p>
-      <p>Estimates of the national shortfall range from 1.2 million to
-        4.7 million homes. Freddie Mac puts it at
+      <p>Estimates of the national housing shortfall vary by method.
+        Freddie Mac puts it at
         <a href="https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied">3.7 million</a>.</p>
-      <p>State rules decide much of what can be built. Changing them is
-        one of the most direct ways to get more homes.</p>
+      <p>Cities and towns set many of the rules that shape what gets built.
+        States can set limits on what local rules can restrict and help
+        communities plan together. That matters when people live, work,
+        and look for homes across city and town lines.</p>
       {@render next_section('housing_gap', 'Why the housing gap matters')}
+      <span class="scroll_hint">Or scroll to see more.</span>
     </div>
   </section>
   <section id="housing_gap" class="story_scene">
@@ -143,22 +145,10 @@
   <section id="on_the_ground" class="satellite_section">
     <p class="eyebrow">04 · CHANGE ON THE GROUND</p>
     <h2>See the change from above.</h2>
-    <p>Aerial photos of six neighborhoods, grouped by reform. Scroll to move
+    <p>Aerial photos of neighborhoods, grouped by reform. Scroll to move
       through the years, or jump to a reform or place. These views
-      illustrate development. Where we have a street-level photo, it follows
-      the aerial views for that place.</p>
-    <SatelliteScroller sites={data.satellite_sites}
-      story={data.satellite_story} photos={data.neighborhood_photos} />
-    <div id="oregon_adu_example" class="story_scene">
-      <NeighborhoodPhotos photos={data.neighborhood_photos.filter(
-        (photo: Record<string, string>) => photo.site_id === 'oregon_adu')} />
-      <div class="scene_copy">
-        <p class="eyebrow">ACCESSORY DWELLING UNITS</p>
-        <h3>What a backyard cottage looks like.</h3>
-        <p>This detached home shows how a second dwelling can fit on an
-          existing lot.</p>
-      </div>
-    </div>
+      illustrate how neighborhoods change over time.</p>
+    <SatelliteScroller sites={data.satellite_sites} story={data.satellite_story} />
     <div id="portland_fee_example" class="story_scene">
       <div class="housing_gap_visual">
         <span class="large_stat">$25,221</span>
@@ -174,6 +164,13 @@
         <a href="https://www.portland.gov/ppd/documents/report-temporary-sdc-exemptions-housing-aug-15-2025-through-jan-15-2026/download">Read Portland’s report ↗</a>
       </div>
     </div>
+    {@render next_section('street_views', 'See what the homes look like')}
+  </section>
+  <section id="street_views" class="satellite_section">
+    <h2>See what the homes look like.</h2>
+    <p>Street-level examples of townhomes, apartments, and a backyard cottage.
+      Some show different locations from the aerial views.</p>
+    <NeighborhoodPhotos photos={data.neighborhood_photos} />
     {@render next_section('your_state', 'Explore your state')}
   </section>
   <section id="your_state" class="story_scene">
@@ -212,6 +209,7 @@
     color: var(--accent-dark); border: 1px solid currentColor;
     border-radius: 1.5rem; font-weight: 600; text-decoration: none; }
   .story_next:hover { background: var(--accent-soft); }
+  .scroll_hint { margin-left: 0.75rem; font-size: 0.9rem; }
   .scroll_story :global([id]) { scroll-margin-top: 5.5rem; }
   .affordability_next { max-width: 850px; margin: 40px auto;
     padding: 36px 0; }

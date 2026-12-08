@@ -41,7 +41,7 @@ stopifnot(!anyDuplicated(sites$site_id),
 # Every site shows two years, at least one after its reform. Houston (1998)
 # and Seattle (1994) reformed before the imagery begins.
 stopifnot(all(sites$reform_group %in% c("missing_middle", "transit_density",
-  "parking", "code_rewrite")))
+  "parking", "code_rewrite", "adu", "development_fees")))
 for (site_id in sites$site_id) {
   years <- as.integer(story$year[story$site_id == site_id])
   reform_year <- as.integer(sites$reform_year[sites$site_id == site_id])

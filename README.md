@@ -1298,3 +1298,15 @@ Added a plain-text scroll cue at the end of the introduction.
 
 Replaced the scroll cue with Next links between the main sections.
 Readers can still scroll normally, including through the aerial sequence.
+
+### 2026-12-08: Connect state reform estimates to national affordability
+
+Added a reproducible national comparison to the affordability page and
+linked it from the state dashboard. The high-case comparison caps credit
+at each state's 2024 gap. Removed the reading-time and preview labels.
+Kept Next navigation and added a scroll hint. Clarified how states shape
+local rules and coordinate across communities.
+Moved street photos to their own gallery. Added USDA aerial views of
+North Hollywood and Portland with links to local ADU and fee evidence.
+The Portland frames both follow the fee waiver, since the available
+imagery starts after it took effect.

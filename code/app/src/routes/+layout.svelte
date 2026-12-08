@@ -156,7 +156,7 @@
 </details>
 {@render children()}
 <footer>
-  <span>State Housing Navigator · Research preview</span>
+  <span>State Housing Navigator</span>
   <span>Made by Equicity Research.</span>
   <img class="footer_logo" src={`${base}/images/equicity-research.svg`}
     alt="Equicity Research" width="210" height="77" loading="lazy"/>

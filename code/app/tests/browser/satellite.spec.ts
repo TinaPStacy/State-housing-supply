@@ -15,9 +15,13 @@ test('aerial frames follow the scroll and the reform chapters',
     await expect(place).toHaveText('Buffalo');
     await expect(story.getByRole('button', { name: 'Parking reform' }))
       .toHaveAttribute('aria-current', 'step');
-    await expect(story.locator('.street_photos').filter({
-      hasText: 'Apartments along Main Street'
-    }).locator('xpath=..')).toContainText('Buffalo');
+    await expect(page.locator('#street_views .street_photos figure'))
+      .toHaveCount(4);
+    await story.getByRole('button', { name: 'Accessory dwelling units' })
+      .click();
+    await expect(place).toHaveText('North Hollywood');
+    await story.getByRole('button', { name: 'Lower development fees' }).click();
+    await expect(place).toHaveText('Portland');
     await story.getByRole('button', { name: 'Philadelphia' }).click();
     await expect(place).toHaveText('Philadelphia');
     await page.setViewportSize({ width: 390, height: 844 });

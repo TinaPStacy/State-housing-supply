@@ -36,7 +36,8 @@ export function validate_satellite(sites, story, frame_files) {
       errors.push(`satellite_story: ${site.site_id} needs two years, ` +
         'at least one after the reform');
     }
-    if (!['missing_middle', 'transit_density', 'parking', 'code_rewrite']
+    if (!['missing_middle', 'transit_density', 'parking', 'code_rewrite',
+      'adu', 'development_fees']
       .includes(site.reform_group)) {
       errors.push(`satellite_sites: ${site.site_id} has no reform group`);
     }

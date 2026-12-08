@@ -31,7 +31,8 @@
 
 <style>
   .street_photos { margin: 28px 0; }
-  .photo_grid { display: grid; gap: 26px; margin-top: 12px; }
+  .photo_grid { display: grid; gap: 26px; margin-top: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); }
   figure { margin: 0; min-width: 0; }
   img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain;
     background: white; display: block; border-radius: 8px; }
@@ -40,6 +41,7 @@
   figcaption p { font-size: 15px; line-height: 1.6; }
   .photo_credit { font-size: 12px; }
   @media (max-width: 850px) {
+    .photo_grid { grid-template-columns: 1fr; }
     img { max-height: 400px; }
   }
 </style>

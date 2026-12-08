@@ -1,5 +1,7 @@
 <script lang="ts">
   import { base } from '$app/paths';
+  let { data } = $props();
+  const millions = (value: string) => (+value / 1e6).toFixed(2);
 </script>
 <svelte:head>
   <title>Housing affordable to all households | State Housing Supply</title>
@@ -10,7 +12,26 @@
   <p class="eyebrow">THE NEXT STEPS</p>
   <h1>What else do we need to ensure that there is housing affordable
     to all households?</h1>
-  <p class="opening">More homes can ease competition and improve choices.
+  <p class="opening">Even if every state adopted all five reforms and each
+    delivered its high-case estimate, about <strong>{millions(
+    data.summary.remaining)} million homes</strong> of the estimated 2024
+    gap would remain after five years in this illustration. To make homes
+    affordable to households at all income levels, other policies matter too.</p>
+  <p>Our local estimates add up to {millions(data.summary.gap)} million
+    homes across the 50 states and DC in 2024. For comparison, Freddie Mac
+    estimated 3.7 million in 2024 and Up for Growth estimated 3.78 million
+    in 2023. The estimates use different methods.
+    <a href="https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied">Freddie Mac</a> ·
+    <a href="https://upforgrowth.org/news_insights/2025-hup/">Up for Growth</a>.</p>
+  <p>The five high cases sum to {millions(data.summary.high_reform_sum)}
+    million additional homes above baseline. Counting additions only up to
+    each state's own gap gives {millions(data.summary.credited)} million
+    homes, or {Math.round(+data.summary.share * 100)}% of the national gap.
+    The same project may benefit from more than one reform. This comparison
+    holds the 2024 gap fixed and does not project the shortage in 2031.
+    <a href={`${base}/data/national_reform_by_state.csv`} download>
+      Download the state calculations</a>.</p>
+  <p>More homes can ease competition and improve choices.
     Affordability also depends on household incomes, what it costs to build
     and operate housing, and support for homes the market cannot provide
     at rents people can afford.</p>

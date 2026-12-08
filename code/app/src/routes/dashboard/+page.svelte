@@ -303,6 +303,10 @@
       {/if}
       {/key}
     </div>
+    <p>Supply reforms can help narrow the housing gap. Other policies help
+      make homes affordable to households at all income levels.</p>
+    <a class="primary" href={`${base}/affordability/`}>
+      What else do we need? →</a>
   </section>
   </div>
 </main>
