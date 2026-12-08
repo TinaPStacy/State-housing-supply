@@ -157,7 +157,12 @@
 {@render children()}
 <footer>
   <span>State Housing Navigator</span>
-  <span>Made by Equicity Research.</span>
+  <div>
+    <a href={`${base}/methods/#about-equicity`}>Made by EquiCity Research, LLC</a>
+    <p>Christina Plerhoples Stacy, PhD · Founder and Principal<br />
+      <a href="mailto:equicityresearch@gmail.com">equicityresearch@gmail.com</a>
+    </p>
+  </div>
   <img class="footer_logo" src={`${base}/images/equicity-research.svg`}
     alt="Equicity Research" width="210" height="77" loading="lazy"/>
 </footer>

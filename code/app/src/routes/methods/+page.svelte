@@ -313,4 +313,15 @@
     these three reference cases are not a pooled estimate or a systematic
     measure of typical reform effects.</p>
   <a href={`${base}/dashboard/`}>Explore your state →</a>
+  <section aria-labelledby="about-equicity">
+    <h2 id="about-equicity">About EquiCity Research</h2>
+    <p>EquiCity Research, LLC is a woman-owned research and consulting firm
+      founded by Christina Plerhoples Stacy, PhD. The firm uses data and
+      policy research to help communities address challenges in housing,
+      land use, transportation, and economic development.</p>
+    <p><strong>Christina Plerhoples Stacy, PhD</strong><br />
+      Founder and Principal<br />
+      <a href="mailto:equicityresearch@gmail.com">equicityresearch@gmail.com</a>
+    </p>
+  </section>
 </main>

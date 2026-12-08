@@ -1315,3 +1315,8 @@ imagery starts after it took effect.
 
 Combined the explanation of local rules, state authority, and building
 at scale into one sentence. Checked the homepage copy and staged diff.
+
+### 2026-12-08: Add EquiCity Research credits and contact information
+
+Added a brief footer credit and linked it to the About section on the
+Methods page. Both list the founder and the EquiCity Research email.
