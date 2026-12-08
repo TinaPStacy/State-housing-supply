@@ -141,7 +141,12 @@ test('mobile and reduced motion remain readable', async ({ page }) => {
     .toHaveText('Selected site: 1 before → 8 after · +7 net homes');
   expect(await page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(390);
-  await page.getByRole('link', { name: 'Skip to your state' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(
+    'How many more homes could your state have?');
+  const home_state = page.getByLabel('Choose a state', { exact: true });
+  await home_state.selectOption('51');
+  await page.getByRole('button', { name: 'Explore your state' }).click();
+  await expect(page).toHaveURL(/state=51/);
   for (let slide = 1; slide <= 2; slide += 1) {
     await page.getByRole('button', { name: `Question ${slide}:` }).click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth))

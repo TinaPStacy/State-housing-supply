@@ -242,10 +242,8 @@ details a { margin-right: 18px; }
 
 /* Quiet, visual-first story and dashboard layouts. */
 .scroll_story, .simple_dashboard { max-width: 1250px; }
-.story_toolbar, .dashboard_toolbar { display: flex;
+.dashboard_toolbar { display: flex;
   justify-content: space-between; align-items: center; gap: 16px; }
-.story_toolbar { position: sticky; top: 0; z-index: 3;
-  background: var(--page-bg); padding: 16px 0; font-size: 12px; }
 .story_scene, .dashboard_scene { display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: center; gap: clamp(28px, 6vw, 85px); }
@@ -257,7 +255,6 @@ details a { margin-right: 18px; }
 .scroll_story figure { margin: 0; }
 .scroll_story figcaption { font-size: 12px; line-height: 1.5;
   color: #535d76; margin-top: 14px; }
-.opening_photo { width: 100%; height: 420px; object-fit: cover; }
 .scroll_story svg, .dashboard_visual > svg { width: 100%; display: block; }
 .scroll_story svg text { fill: #303750; font-size: 17px; }
 .lot_story { display: grid; position: relative;
@@ -311,7 +308,6 @@ details a { margin-right: 18px; }
   .story_scene, .dashboard_scene { grid-template-columns: 1fr; gap: 25px; }
   .story_scene { padding: 45px 0; min-height: auto; }
   .story_scene > .scene_copy, .dashboard_scene > .scene_copy { grid-row: 1; }
-  .opening_photo { height: 240px; }
   .lot_story { display: block; }
   .lot_visual { top: 45px; background: var(--page-bg); padding: 10px 0;
     z-index: 1; }
@@ -432,7 +428,10 @@ details a { margin-right: 18px; }
   --body-font: 'Comic Sans MS', 'Comic Sans', cursive;
   --heading-font: 'Comic Sans MS', 'Comic Sans', cursive;
 }
-.palette_preview { margin: 12px 4% 0; text-align: right; }
+.palette_preview { flex: 0 0 auto; margin-left: auto; font-size: 13px; }
+.palette_preview[open] { flex-basis: 100%; padding: 10px 0 0;
+  border-top: 1px solid #ded9eb; }
+.palette_preview[open] > div { justify-content: flex-start; }
 .palette_preview summary { cursor: pointer; font-size: 13px;
   color: var(--accent-dark); }
 .palette_preview > div { display: flex; justify-content: flex-end;

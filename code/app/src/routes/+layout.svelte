@@ -103,58 +103,58 @@
     <a href={`${base}/evidence/`}>Research &amp; evidence</a>
     <a href={`${base}/affordability/`}>Affordability for all</a>
   </nav>
+  <details class="palette_preview">
+    <summary>Appearance settings</summary>
+    <p class="palette_label">Graph and accent colors</p>
+    <div role="group" aria-label="Preview color combinations">
+      {#each palettes as option}
+        <button aria-pressed={palette === option.value}
+          disabled={!palette_ready}
+          onclick={() => apply_palette(option.value)}>
+          <span class="palette_chips" aria-hidden="true">
+            {#each option.colors as color}
+              <span style:background={color}></span>
+            {/each}
+          </span>
+          {option.label}
+        </button>
+      {/each}
+    </div>
+    <p class="palette_status" role="status">
+      {palettes.find(option => option.value === palette)?.label} selected.
+      Applies to graphs, illustrations, and page accents.
+    </p>
+    <p class="palette_label">Page background</p>
+    <div role="group" aria-label="Preview page backgrounds">
+      {#each backgrounds as option}
+        <button aria-pressed={background === option.value}
+          disabled={!palette_ready}
+          onclick={() => apply_background(option.value)}>
+          <span class="palette_chips background_chip" aria-hidden="true">
+            <span style:background={option.color}></span>
+          </span>
+          {option.label}
+        </button>
+      {/each}
+    </div>
+    <p class="palette_status" role="status">
+      {backgrounds.find(option => option.value === background)?.label}
+      background selected.
+    </p>
+    <p class="palette_label">Font</p>
+    <div role="group" aria-label="Preview fonts">
+      {#each fonts as option}
+        <button aria-pressed={font === option.value}
+          style:font-family={option.family} disabled={!palette_ready}
+          onclick={() => apply_font(option.value)}>{option.label}</button>
+      {/each}
+    </div>
+    <p class="palette_status" role="status">
+      {fonts.find(option => option.value === font)?.label} selected.
+      Font availability depends on your device.
+    </p>
+  </details>
 </header>
-<details class="palette_preview">
-  <summary>Try colors and fonts</summary>
-  <p class="palette_label">Graph and accent colors</p>
-  <div role="group" aria-label="Preview color combinations">
-    {#each palettes as option}
-      <button aria-pressed={palette === option.value}
-        disabled={!palette_ready}
-        onclick={() => apply_palette(option.value)}>
-        <span class="palette_chips" aria-hidden="true">
-          {#each option.colors as color}
-            <span style:background={color}></span>
-          {/each}
-        </span>
-        {option.label}
-      </button>
-    {/each}
-  </div>
-  <p class="palette_status" role="status">
-    {palettes.find(option => option.value === palette)?.label} selected.
-    Applies to graphs, illustrations, and page accents.
-  </p>
-  <p class="palette_label">Page background</p>
-  <div role="group" aria-label="Preview page backgrounds">
-    {#each backgrounds as option}
-      <button aria-pressed={background === option.value}
-        disabled={!palette_ready}
-        onclick={() => apply_background(option.value)}>
-        <span class="palette_chips background_chip" aria-hidden="true">
-          <span style:background={option.color}></span>
-        </span>
-        {option.label}
-      </button>
-    {/each}
-  </div>
-  <p class="palette_status" role="status">
-    {backgrounds.find(option => option.value === background)?.label}
-    background selected.
-  </p>
-  <p class="palette_label">Font</p>
-  <div role="group" aria-label="Preview fonts">
-    {#each fonts as option}
-      <button aria-pressed={font === option.value}
-        style:font-family={option.family} disabled={!palette_ready}
-        onclick={() => apply_font(option.value)}>{option.label}</button>
-    {/each}
-  </div>
-  <p class="palette_status" role="status">
-    {fonts.find(option => option.value === font)?.label} selected.
-    Font availability depends on your device.
-  </p>
-</details>
 {@render children()}
 <footer>
   <span>State Housing Navigator</span>

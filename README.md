@@ -1358,3 +1358,10 @@ The main chart explains that the actual gap is likely to change by 2031.
 The historical files remain available for reproducing earlier work.
 Svelte checks, 14 app tests, the production build and 10 dashboard browser
 tests passed.
+
+### 2026-12-08: Put the state selector on the Navigator homepage
+
+Reworked the opening to lead with the state selector, the two national
+statistics, and the Mt Roskill before-and-after aerials. Kept the
+educational story below and moved appearance controls into the header.
+The mobile browser test checks that the homepage opens the chosen state.

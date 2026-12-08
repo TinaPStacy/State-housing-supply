@@ -27,55 +27,84 @@
   });
 </script>
 <svelte:head>
-  <title>More homes are possible | State Housing Navigator</title>
+  <title>How many more homes could your state have? | State Housing Navigator</title>
+  <meta name="description" content="Compare five housing reforms and see how
+    many additional homes they could help build in your state." />
 </svelte:head>
 {#snippet next_section(target: string, title: string)}
   <a class="story_next" href={`#${target}`} aria-label={`Next: ${title}`}>
     Next <span aria-hidden="true">↓</span></a>
 {/snippet}
 <main id="main" class="scroll_story">
-  <div class="story_toolbar">
-    <a href={`${base}/dashboard/?state=${state_fips}`}>Skip to your state ↗</a>
-  </div>
-  <section class="story_scene">
-    <figure>
-      <img class="opening_photo" src={`${base}/images/family-walking.jpg`}
-        alt="A family smiling and jumping together outside apartment buildings" />
-      <figcaption>Photo:
-        <a href="https://www.pexels.com/photo/4127436/">Gustavo Fring</a>,
-        Pexels. Illustrative photo.</figcaption>
+  <section class="navigator_opening" aria-labelledby="opening_title">
+    <div class="opening_copy">
+      <h1 id="opening_title">How many more homes could your state have?</h1>
+      <p class="lead">Explore how five research-informed housing reforms
+        could help close your state’s housing shortage.</p>
+      <form class="state_entry" method="get" action={`${base}/dashboard/`}>
+        <div>
+          <label for="intro_state">Choose a state</label>
+          <select id="intro_state" name="state" bind:value={state_fips}>
+            {#each states as state}
+              <option value={state.fips}>{state.name}</option>
+            {/each}
+          </select>
+        </div>
+        <button type="submit" class="primary">Explore your state</button>
+      </form>
+      <p class="opening_credit">Developed by EquiCity Research, using
+        published housing research and transparent modeling assumptions.</p>
+      <a class="story_next" href="#housing_gap"
+        aria-label="Next: Why the housing gap matters">
+        How housing reform works <span aria-hidden="true">↓</span></a>
+    </div>
+    <figure class="opening_aerial">
+      <div class="opening_frames">
+        <div>
+          <span>Before · 2015</span>
+          <img src={`${base}/images/satellite/auckland_mt_roskill_2015.webp`}
+            alt="Mt Roskill, Auckland, in 2015, with detached homes"
+            width="1000" height="750" />
+        </div>
+        <div>
+          <span>After · 2024</span>
+          <img src={`${base}/images/satellite/auckland_mt_roskill_2024.webp`}
+            alt="The same area in 2024, with new homes in the center"
+            width="1000" height="750" />
+        </div>
+      </div>
+      <figcaption><strong>Mt Roskill, Auckland, New Zealand.</strong>
+        The later view shows part of Kāinga Ora’s Roskill South housing
+        redevelopment. Imagery by Toitū Te Whenua LINZ, CC BY 4.0.</figcaption>
     </figure>
-    <div class="scene_copy">
-      <p class="eyebrow">01 · THE PROBLEM</p>
-      <h1>America is short of homes. States can change that.</h1>
-      <p class="lead">How much more housing could your state have?</p>
-      <p>Estimates of the national housing shortfall vary by method.
-        Freddie Mac puts it at
-        <a href="https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied">3.7 million</a>.</p>
-      <p>While cities and towns set many of the rules that shape what gets
-        built, states can set limits on what local rules can restrict, help
-        communities plan together, and help housing be built at scale.
-        That matters when people live, work, and look for homes across
-        city and town lines.</p>
-      {@render next_section('housing_gap', 'Why the housing gap matters')}
-      <span class="scroll_hint">Or scroll to see more.</span>
-    </div>
+    <dl class="opening_stats">
+      <div>
+        <dt>Estimated US housing shortfall</dt>
+        <dd>3.7 million homes</dd>
+        <dd class="stat_source">
+          <a href="https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied">
+            Freddie Mac, 2024</a>
+        </dd>
+      </div>
+      <div>
+        <dt>Renters spending at least 30% of income on housing</dt>
+        <dd>{Math.round(+national_pressure.rent_burden_percent)}%</dd>
+        <dd class="stat_source">
+          <a href="https://data.census.gov/table/ACSDT1Y2024.B25070">
+            American Community Survey, 2024</a>
+        </dd>
+      </div>
+    </dl>
   </section>
-  <section id="housing_gap" class="story_scene">
-    <div class="housing_gap_visual">
-      <span class="large_stat">{Math.round(+national_pressure.rent_burden_percent)}%</span>
-      <p>of renters spend 30% or more of income on housing</p>
-      <span class="small">Census American Community Survey, 2024</span>
-    </div>
-    <div class="scene_copy">
-      <p class="eyebrow">02 · WHY IT MATTERS</p>
-      <h2>Too few homes means higher costs.</h2>
-      <p>When homes are scarce, families pay more, live farther from work,
-        or cannot move to where jobs are.
-        <a href="https://data.census.gov/table/ACSDT1Y2024.B25070">Census
-        rent data</a>.</p>
-      {@render next_section('moving_chain_heading', 'Why new housing helps')}
-    </div>
+  <section id="housing_gap" class="gap_story">
+    <h2>America is short of homes. States can change that.</h2>
+    <p>When homes are scarce, families pay more, live farther from work,
+      or cannot move to where jobs are.</p>
+    <p>While cities and towns set many of the rules that shape what gets
+      built, states can set limits on local restrictions, help communities
+      plan together, and help housing be built at scale. That matters when
+      people live, work, and look for homes across city and town lines.</p>
+    {@render next_section('moving_chain_heading', 'Why new housing helps')}
   </section>
   <MovingChains>
     {@render next_section('permission', 'Five housing reforms')}
@@ -185,10 +214,6 @@
       <h2>How many homes could reform add?</h2>
       <p>See your state's shortfall. Then combine reforms and see how many
         homes they could add, and how much of the gap they could close.</p>
-      <label for="intro_state">Choose a state</label>
-      <select id="intro_state" bind:value={state_fips}>
-        {#each states as state}<option value={state.fips}>{state.name}</option>{/each}
-      </select>
       <p><a class="primary" href={`${base}/dashboard/?state=${state_fips}`}>
         Explore your state →</a></p>
       <p class="small">Estimates scale research results to each state using
@@ -211,7 +236,36 @@
     color: var(--accent-dark); border: 1px solid currentColor;
     border-radius: 1.5rem; font-weight: 600; text-decoration: none; }
   .story_next:hover { background: var(--accent-soft); }
-  .scroll_hint { margin-left: 0.75rem; font-size: 0.9rem; }
+  .navigator_opening { display: grid; align-items: center;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px clamp(24px, 4vw, 56px); padding: 8px 0 24px; }
+  .opening_copy h1 { font-size: clamp(34px, 5vw, 66px);
+    line-height: 1.04; margin-bottom: 14px; }
+  .opening_copy .lead { font-size: clamp(17px, 2vw, 21px); }
+  .state_entry { display: flex; flex-wrap: wrap; align-items: end;
+    gap: 8px 12px; margin-top: 18px; }
+  .state_entry label { display: block; font-weight: 600; margin-bottom: 4px; }
+  .state_entry select, .state_entry button { min-height: 44px; }
+  .state_entry button { cursor: pointer; }
+  .opening_credit { font-size: 13px; margin: 12px 0 0; }
+  .opening_frames { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .opening_frames div { min-width: 0; }
+  .opening_frames span { display: block; font-weight: 600; font-size: 13px;
+    margin: 0 0 6px; }
+  .opening_frames img { display: block; width: 100%; height: auto; }
+  .opening_stats { grid-column: 1 / -1; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 12px 26px; margin: 0;
+    padding: 15px 0; border-block: 1px solid #ded9eb; }
+  .opening_stats > div { display: flex; flex-direction: column; }
+  .opening_stats dd { order: -1; margin: 0; color: var(--accent-dark);
+    font-size: clamp(24px, 4vw, 38px); }
+  .opening_stats .stat_source { order: 1; font-size: 12px; margin-top: 4px; }
+  .gap_story { max-width: 68ch; padding: 42px 0; }
+  .gap_story h2 { font-size: clamp(24px, 3vw, 36px); }
+  @media (max-width: 760px) {
+    .navigator_opening { grid-template-columns: minmax(0, 1fr); }
+    .opening_stats { grid-row: 2; }
+  }
   .scroll_story :global([id]) { scroll-margin-top: 5.5rem; }
   .affordability_next { max-width: 850px; margin: 40px auto;
     padding: 36px 0; }
