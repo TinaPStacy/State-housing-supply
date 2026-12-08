@@ -1320,3 +1320,9 @@ at scale into one sentence. Checked the homepage copy and staged diff.
 
 Added a brief footer credit and linked it to the About section on the
 Methods page. Both list the founder and the EquiCity Research email.
+
+### 2026-12-08: Add a dedicated EquiCity Research page
+
+Added a firm page with the founder bio, email and featured project.
+Linked it from the footer and Methods page. It links to the founder's
+public professional profile for the photo.

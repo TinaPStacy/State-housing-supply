@@ -319,6 +319,7 @@
       founded by Christina Plerhoples Stacy, PhD. The firm uses data and
       policy research to help communities address challenges in housing,
       land use, transportation, and economic development.</p>
+    <p><a href={`${base}/equicity-research/`}>Visit EquiCity Research</a>.</p>
     <p><strong>Christina Plerhoples Stacy, PhD</strong><br />
       Founder and Principal<br />
       <a href="mailto:equicityresearch@gmail.com">equicityresearch@gmail.com</a>
