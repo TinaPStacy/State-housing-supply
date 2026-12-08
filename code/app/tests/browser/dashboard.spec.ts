@@ -236,7 +236,7 @@ test('Pennsylvania comparisons match the published calculation',
     const axis = +latest.shortfall || Math.max(1,
       ...rows.map(row => +row.additional_net_homes));
     if (+latest.shortfall === 0) {
-      await expect(chart.getByText('Scale based on reform scenarios',
+      await expect(chart.getByText('Estimated 2024 housing gap: 0 homes',
         { exact: true })).toBeVisible();
       await expect(page.getByText(/estimates a statewide gap of 0 homes/))
         .toBeVisible();

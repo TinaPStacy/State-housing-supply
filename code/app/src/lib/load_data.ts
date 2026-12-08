@@ -2,7 +2,7 @@ import { csvParse } from 'd3-dsv';
 import { base } from '$app/paths';
 export async function load_tables(fetcher: typeof fetch) {
   const filenames = ['history', 'projections', 'summaries', 'release',
-    'state_shortages', 'population_reference', 'peer_states', 'housing_pressure',
+    'population_reference', 'peer_states', 'housing_pressure',
     'sandbox_baseline', 'sandbox_responses', 'simulation_references',
     'satellite_sites', 'satellite_story', 'neighborhood_photos',
     'pa_benchmark_comparison', 'pa_benchmark_paths', 'national_shortfalls',

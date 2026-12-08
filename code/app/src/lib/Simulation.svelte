@@ -128,7 +128,7 @@
       {#if shortfall > 0}
         <span class="takeaway">About <b>{closes.toFixed(0)}%</b> of the
           state's estimated shortfall of
-          {format_number(Math.round(shortfall / 1000) * 1000)}
+          {format_number(Math.round(shortfall))}
           homes ({shortfall_year}).</span>
       {/if}
     </div>
@@ -175,14 +175,14 @@
         <line x1="85" x2="610" y1={y_scale(shortfall)} y2={y_scale(shortfall)}
           stroke="#303750" stroke-width="2" stroke-dasharray="6 5" />
         <text x="90" y={y_scale(shortfall) - 7} font-size="13"
-          font-weight="600">Estimated shortfall ({shortfall_year})</text>
+          font-weight="600">Estimated {shortfall_year} housing gap</text>
       {/if}
       <text x="20" y="345" font-size="12">Extra homes compared with the
         recent trend. Assumption-driven estimate, not a forecast.</text>
     </svg>
     </div>
     <p class="small">The scale stays fixed as assumptions change.
-      {#if show_shortfall}The top is the state's estimated shortfall.
+      {#if show_shortfall}The top is the state's estimated {shortfall_year} housing gap.
       {:else}No positive shortfall is estimated; the top uses the maximum
         response allowed by the controls.{/if}
       {#if exceeds_axis}Some bars exceed the chart's scale and stop at the

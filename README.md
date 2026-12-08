@@ -1347,3 +1347,14 @@ aerials because the photos do not verify individual ADUs or fee waivers.
 Retained the source photos because comparable flight times were not verified.
 Svelte checks, 14 app tests, the production build, and the aerial browser
 test passed.
+
+### 2026-12-08: Use the cost-adjusted gap on state pages
+
+Removed the historical comparison based on observed 2000 household formation
+from the public state pages and Methods. The dashboard shows cost-adjusted
+2000 and 2024 estimates, including sensitivity to assumptions and a cheaper
+peer comparison. Both reform tools use the 2024 estimate as their benchmark.
+The main chart explains that the actual gap is likely to change by 2031.
+The historical files remain available for reproducing earlier work.
+Svelte checks, 14 app tests, the production build and 10 dashboard browser
+tests passed.

@@ -9,35 +9,6 @@
   <div class="notice">Shortfalls use Census data for every state. Reform
     effects are transferred from studies under assumptions you can change.
     They are not validated forecasts.</div>
-  <h2 id="shortages">How many homes are missing?</h2>
-  <p>Our provisional historical benchmark applies each state's 2000
-    household-formation rates in eight age groups to its current age
-    population. Potential households are the larger of this estimate
-    and observed households. Required homes equal potential households
-    divided by one minus the state's 2000 nonseasonal vacancy rate,
-    plus current seasonal homes. Shortfall is required minus actual
-    homes, with negative values shown as zero.</p>
-  <p>Inputs are Census 2000 SF1 (P012, H016, H003, H005) and annual
-    ACS one-year tables (B01001, B25007, B25002, B25004), 2010–2024.
-    Standard 2020 ACS one-year estimates are unavailable. For display,
-    the 2020 shortfall and vacancy-sensitivity bounds are linearly
-    interpolated halfway between 2019 and 2021. A hollow point and dashed
-    line identify the interpolation; the source download excludes 2020.
-    Age populations
-    include group quarters. Shading changes the vacancy target by one
-    percentage point in either direction, holding other inputs fixed.
-    It excludes sampling error and is not a confidence interval. Changes
-    in population controls can affect year-to-year movements.</p>
-  <p>This benchmark does not establish that 2000 was an adequate market
-    or that changes in household formation reflect housing constraints.
-    Marriage, preferences and institutional living also matter. A zero
-    statewide estimate does not rule out local shortages.</p>
-  <p><a href="https://www.freddiemac.com/research/insight/housing-supply-still-undersupplied">
-    Freddie Mac's 3.7 million national estimate</a> for the third quarter
-    of 2024 uses a different, cost-adjusted household model and vacancy
-    target. Our estimates are not a replication or allocation of that
-    total. State positive gaps sum to about 5.0 million in 2024 under
-    our historical benchmark.</p>
   <h2>What do the comparison lines mean?</h2>
   <p>US-average homes per resident equals total housing divided by total
     population across 50 states and DC. The 90th percentile uses equal
@@ -60,7 +31,9 @@
     five-year horizon. Archived-release errors also reflect changes in
     Census methods, so they are revision diagnostics, not model-selection
     evidence. No uncertainty interval is validated.</p>
-  <h2 id="cost-adjusted-shortfalls">Shortfalls in 2000 and 2024</h2>
+  <h2 id="shortages"><span id="cost-adjusted-shortfalls">
+    Estimated housing gaps in 2000 and 2024
+  </span></h2>
   <p>We use Census 2000 and ACS 2024 public use microdata to estimate
     how household formation varies with local rents after accounting for
     housing quality, demographics, and state differences. The central case
@@ -77,8 +50,9 @@
   <p>A second, statewide approach uses household formation observed in cheaper peers,
     matched by age, sex, and positive income. Where peer samples are too
     small, the range allows for all possible household formation rates in
-    those groups. These estimates describe conditional statewide gaps.
-    The older annual series uses observed 2000 rates and is shown separately.</p>
+    those groups. A zero estimate means the model found no gap under
+    those assumptions. Households can still face high rents or a shortage
+    of suitable homes in particular communities.</p>
   <h2 id="national-benchmarks">State reform comparisons</h2>
   <p>Each reform uses a common state baseline based on recent net housing
     growth. Permit flows use the 2023–2025 Census Building Permits Survey

@@ -254,7 +254,9 @@
   <p class="small">Each stacked bar adds the selected reforms’ separate
     estimates through that year. If reforms apply to the same projects,
     some homes could be counted twice. The bars show additions above expected
-    construction. The dotted line shows the gap already estimated for 2024.</p>
+    construction. The chart uses the estimated 2024 housing gap as a fixed
+    reference. By 2031, the gap will likely change as the number of
+    households and available homes changes.</p>
   {#if !selected_reforms.length}
     <p>Select a reform to show its bars.</p>
   {/if}
@@ -282,7 +284,7 @@
       <title>{state_name}: additional net homes above baseline</title>
       <desc>One stacked bar per year from 2027 to 2031 shows the sum of
         cumulative additions estimated separately for the selected reforms.
-        {shortfall > 0 ? 'The top tick marks the total housing gap.' :
+        {shortfall > 0 ? 'The top tick marks the estimated 2024 housing gap.' :
           'The estimated gap is zero, so the scale uses the scenario maximum.'}
         The scale stays fixed as the settings change.</desc>
       <text x="20" y="24" font-size="18">
@@ -290,7 +292,7 @@
       <text class="gap_label" x="85" y="48" font-size="15">
         {shortfall > 0
           ? `Estimated 2024 housing gap: ${exact_homes(shortfall)} homes`
-          : 'Scale based on reform scenarios'}</text>
+          : 'Estimated 2024 housing gap: 0 homes'}</text>
       {#each [0, 0.25, 0.5, 0.75, 1] as fraction}
         <line x1="85" x2="700" y1={y(axis_top * fraction)}
           y2={y(axis_top * fraction)} stroke={fraction === 1 && shortfall > 0
@@ -361,11 +363,13 @@
           See how those inputs vary</a>.</dd>
     </dl>
   </details>
-  <p class="small">{shortfall > 0
-      ? 'The 2024 estimate is a fixed reference for all five years.'
-      : 'The 2024 model estimates a statewide gap of 0 homes. The chart ' +
-        'uses a fixed scenario scale so you can still compare the bars.'}
-    An arrow marks bars that exceed it. See the table for their full values.
+  <p class="small">{#if shortfall > 0}
+      An arrow marks bars that exceed the estimated 2024 gap.
+      See the table for their full values.
+    {:else}
+      The 2024 model estimates a statewide gap of 0 homes. The chart
+      uses a fixed scenario scale so you can still compare the bars.
+    {/if}
     The transit density control holds the mapped area fixed.</p>
   <p>The rail range uses uncertainty from the source study. The parking
     range varies costs, coverage and the number of homes that fit on a site.
