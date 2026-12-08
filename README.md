@@ -1326,3 +1326,8 @@ Methods page. Both list the founder and the EquiCity Research email.
 Added a firm page with the founder bio, email and featured project.
 Linked it from the footer and Methods page. It links to the founder's
 public professional profile for the photo.
+
+### 2026-12-08: Link the EquiCity founder bio to LinkedIn
+
+Replaced the Urban Institute profile link with the founder's LinkedIn
+profile and checked the link in the page source.

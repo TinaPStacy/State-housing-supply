@@ -27,8 +27,8 @@
       land use, and transportation policies affect affordability and access
       to opportunity.</p>
     <p><a href="mailto:equicityresearch@gmail.com">equicityresearch@gmail.com</a></p>
-    <p><a href="https://www.urban.org/author/christina-plerhoples-stacy">
-      View Christina’s professional profile and photo</a>.</p>
+    <p><a href="https://www.linkedin.com/in/christina-stacy-phd-010b233/">
+      View Christina’s LinkedIn profile</a>.</p>
   </section>
 
   <section aria-labelledby="featured_work">
