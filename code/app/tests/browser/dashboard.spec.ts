@@ -105,10 +105,7 @@ test('map, shortfall context and browser history', async ({ page }) => {
 test('Next navigation and five policy illustrations work together',
   async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'Next: Why the housing gap matters' })
-    .click();
-  await expect(page).toHaveURL(/#housing_gap$/);
-  await page.getByRole('link', { name: 'Next: Why new housing helps' }).click();
+  await page.getByRole('link', { name: 'How housing reform works' }).click();
   await expect(page).toHaveURL(/#moving_chain_heading$/);
   await expect(page.locator('.lot_visual [data-lot]')).toHaveCount(9);
   const captions = [
@@ -125,6 +122,9 @@ test('Next navigation and five policy illustrations work together',
     await expect(page.locator('.lot_visual figcaption'))
       .toHaveText(captions[stage]);
   }
+  await page.getByRole('link', { name: 'Next: Why reform design matters' })
+    .click();
+  await expect(page).toHaveURL(/#reform_design$/);
   await page.getByLabel('Choose a state').selectOption('36');
   await page.getByRole('link', { name: 'Explore your state →', exact: true })
     .click();
@@ -142,9 +142,13 @@ test('mobile and reduced motion remain readable', async ({ page }) => {
   expect(await page.evaluate(() => document.documentElement.scrollWidth))
     .toBeLessThanOrEqual(390);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'How many more homes could your state have?');
+    'America is short of homes. States can change that.');
   const home_state = page.getByLabel('Choose a state', { exact: true });
   await home_state.selectOption('51');
+  const preview = page.locator('.state_preview');
+  await expect(preview).toContainText('Virginia');
+  await expect(preview).toContainText('Estimated 2024 housing gap');
+  await expect(preview).toContainText(/\d[\d,]* homes/);
   await page.getByRole('button', { name: 'Explore your state' }).click();
   await expect(page).toHaveURL(/state=51/);
   for (let slide = 1; slide <= 2; slide += 1) {

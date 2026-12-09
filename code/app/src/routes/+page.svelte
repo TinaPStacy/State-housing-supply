@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
-  import { states } from '$lib/model';
+  import { format_number, states } from '$lib/model';
   import Neighborhood from '$lib/Neighborhood.svelte';
   import SatelliteScroller from '$lib/SatelliteScroller.svelte';
   import NeighborhoodPhotos from '$lib/NeighborhoodPhotos.svelte';
@@ -11,6 +11,11 @@
     row.state_fips === '00')!);
   let state_fips = $state('42');
   let stage = $state(0);
+  let selected_state = $derived(states.find(state => state.fips === state_fips));
+  let selected_gap = $derived(data.national_shortfalls.find(row =>
+    row.state_fips === state_fips && row.year === '2024' &&
+    row.specification === 'demographic_controls' &&
+    +row.rent_percentile === 25 && +row.vacancy_target === 0.05));
 
   onMount(() => {
     const requested = new URLSearchParams(location.search).get('state');
@@ -27,7 +32,7 @@
   });
 </script>
 <svelte:head>
-  <title>How many more homes could your state have? | State Housing Navigator</title>
+  <title>America is short of homes. States can change that. | State Housing Navigator</title>
   <meta name="description" content="Compare five housing reforms and see how
     many additional homes they could help build in your state." />
 </svelte:head>
@@ -38,7 +43,7 @@
 <main id="main" class="scroll_story">
   <section class="navigator_opening" aria-labelledby="opening_title">
     <div class="opening_copy">
-      <h1 id="opening_title">How many more homes could your state have?</h1>
+      <h1 id="opening_title">America is short of homes. States can change that.</h1>
       <p class="lead">Explore how five research-informed housing reforms
         could help close your state’s housing shortage.</p>
       <form class="state_entry" method="get" action={`${base}/dashboard/`}>
@@ -54,29 +59,22 @@
       </form>
       <p class="opening_credit">Developed by EquiCity Research, using
         published housing research and transparent modeling assumptions.</p>
-      <a class="story_next" href="#housing_gap"
-        aria-label="Next: Why the housing gap matters">
+      <a class="story_next" href="#moving_chain_heading">
         How housing reform works <span aria-hidden="true">↓</span></a>
     </div>
-    <figure class="opening_aerial">
-      <div class="opening_frames">
-        <div>
-          <span>Before · 2015</span>
-          <img src={`${base}/images/satellite/auckland_mt_roskill_2015.webp`}
-            alt="Mt Roskill, Auckland, in 2015, with detached homes"
-            width="1000" height="750" />
-        </div>
-        <div>
-          <span>After · 2024</span>
-          <img src={`${base}/images/satellite/auckland_mt_roskill_2024.webp`}
-            alt="The same area in 2024, with new homes in the center"
-            width="1000" height="750" />
-        </div>
-      </div>
-      <figcaption><strong>Mt Roskill, Auckland, New Zealand.</strong>
-        The later view shows part of Kāinga Ora’s Roskill South housing
-        redevelopment. Imagery by Toitū Te Whenua LINZ, CC BY 4.0.</figcaption>
-    </figure>
+    <div class="state_preview" aria-live="polite" aria-atomic="true">
+      <p class="eyebrow">{selected_state?.name}</p>
+      <h2>Estimated 2024 housing gap</h2>
+      <p class="preview_gap">{selected_gap
+        ? `${format_number(+selected_gap.shortfall)} homes`
+        : 'Estimate unavailable'}</p>
+      {#if selected_gap && +selected_gap.shortfall === 0}
+        <p>The model estimates no gap under its main assumptions.
+          Local housing needs can still vary.</p>
+      {:else}
+        <p>The estimate adds up shortages across local areas.</p>
+      {/if}
+    </div>
     <dl class="opening_stats">
       <div>
         <dt>Estimated US housing shortfall</dt>
@@ -95,16 +93,6 @@
         </dd>
       </div>
     </dl>
-  </section>
-  <section id="housing_gap" class="gap_story">
-    <h2>America is short of homes. States can change that.</h2>
-    <p>When homes are scarce, families pay more, live farther from work,
-      or cannot move to where jobs are.</p>
-    <p>While cities and towns set many of the rules that shape what gets
-      built, states can set limits on local restrictions, help communities
-      plan together, and help housing be built at scale. That matters when
-      people live, work, and look for homes across city and town lines.</p>
-    {@render next_section('moving_chain_heading', 'Why new housing helps')}
   </section>
   <MovingChains>
     {@render next_section('permission', 'Five housing reforms')}
@@ -158,9 +146,9 @@
         <h2>A small home beside an existing one.</h2>
         <p>Allow one additional home on a lot with a single-family house.
           It could be a backyard cottage or a converted garage.</p>
-        <p>California recorded 26,648 ADUs added in 2024 under a broader
-          set of policies. <a href={`${base}/methods/#additional-reforms`}>
-          See how we use that example</a>.</p>
+        <p>California recorded 26,648 ADUs added in 2024.
+          Its rules allow more than one on some lots.
+          <a href="#reform_design">See why the rules matter</a>.</p>
       </div>
       <div data-stage="5" class="scene_copy">
         <p class="eyebrow">LOWER DEVELOPMENT FEES</p>
@@ -168,9 +156,34 @@
         <p>Our example cuts fees from $50,000 to $25,000 per home. The
           savings can make a project financially feasible, while communities
           still need to fund infrastructure and services.</p>
-        {@render next_section('on_the_ground', 'What the changes look like')}
+        {@render next_section('reform_design', 'Why reform design matters')}
       </div>
     </div>
+  </section>
+  <section id="reform_design" class="gap_story"
+    aria-labelledby="reform_design_title">
+    <h2 id="reform_design_title">How a reform is designed matters</h2>
+    <p>Two places can pass reforms with the same name and see very different
+      results. Consider accessory dwelling units (ADUs), such as backyard
+      cottages or garage conversions. A rule might allow one ADU per lot.
+      If it also requires large setbacks (space between the home and the
+      property line) or caps the unit at a very small size, fewer lots may
+      work and fewer owners may build.</p>
+    <p>California saw ADU permitting rise after a series of state reforms
+      made it easier to build. State law allows multiple units in certain
+      configurations and limits how restrictive local setback and size
+      rules can be. <a href="https://www.huduser.gov/portal/periodicals/cityscape/vol25num2/ch5.pdf">
+      California permitting study</a> ·
+      <a href="https://www.hcd.ca.gov/building-standards/adu/handbook">
+      California ADU handbook</a></p>
+    <p>The Navigator starts with California’s observed production rate and
+      uses a fraction of it to model a rule allowing one ADU without
+      requiring another parking space. California’s experience reflects
+      several changes together, so the estimate cannot tell us how many
+      extra homes a particular setback, size cap, or unit limit would
+      produce on its own.
+      <a href={`${base}/methods/#additional-reforms`}>See the ADU assumptions</a></p>
+    {@render next_section('on_the_ground', 'What the changes look like')}
   </section>
   <section id="on_the_ground" class="satellite_section">
     <p class="eyebrow">04 · CHANGE ON THE GROUND</p>
@@ -248,11 +261,12 @@
   .state_entry select, .state_entry button { min-height: 44px; }
   .state_entry button { cursor: pointer; }
   .opening_credit { font-size: 13px; margin: 12px 0 0; }
-  .opening_frames { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .opening_frames div { min-width: 0; }
-  .opening_frames span { display: block; font-weight: 600; font-size: 13px;
-    margin: 0 0 6px; }
-  .opening_frames img { display: block; width: 100%; height: auto; }
+  .state_preview { background: var(--accent-soft);
+    border-left: 3px solid var(--accent); padding: clamp(16px, 3vw, 30px); }
+  .state_preview h2 { margin: 0; }
+  .state_preview .preview_gap { color: var(--accent-dark);
+    font-size: clamp(28px, 5vw, 50px); margin: 4px 0; }
+  .state_preview p:last-child { margin-bottom: 0; }
   .opening_stats { grid-column: 1 / -1; display: grid;
     grid-template-columns: 1fr 1fr; gap: 12px 26px; margin: 0;
     padding: 15px 0; border-block: 1px solid #ded9eb; }
@@ -264,7 +278,6 @@
   .gap_story h2 { font-size: clamp(24px, 3vw, 36px); }
   @media (max-width: 760px) {
     .navigator_opening { grid-template-columns: minmax(0, 1fr); }
-    .opening_stats { grid-row: 2; }
   }
   .scroll_story :global([id]) { scroll-margin-top: 5.5rem; }
   .affordability_next { max-width: 850px; margin: 40px auto;

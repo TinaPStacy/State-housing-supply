@@ -1365,3 +1365,10 @@ Reworked the opening to lead with the state selector, the two national
 statistics, and the Mt Roskill before-and-after aerials. Kept the
 educational story below and moved appearance controls into the header.
 The mobile browser test checks that the homepage opens the chosen state.
+
+### 2026-12-09: Explain how reform design shapes housing production
+
+Added a story section on ADU rules and clarified how California's observed
+production informs the model. Replaced the opening aerial pair with an
+estimated gap that updates with the state selector, kept the aerials in the
+case-study section, and linked the opening directly to the housing story.

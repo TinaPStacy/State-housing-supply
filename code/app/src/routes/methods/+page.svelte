@@ -84,9 +84,11 @@
     existing rights, differences in demand and feasibility, and units that
     may already exist. They are assumptions. California is assigned zero
     additional homes from the modeled rule because its existing policy is
-    treated as part of the baseline. The reference reflects a broader set
-    of California rules. It cannot isolate the effect of allowing multiple
-    ADUs per lot. <a href="https://dof.ca.gov/wp-content/sites/352/Forecasting/Demographics/Documents/E-1_2025_Press_Release.pdf">
+    treated as part of the baseline. California’s observed rate reflects a
+    package of rules, including multiple units on some lots and limits on
+    local setback and size restrictions. It cannot isolate the effect of
+    any one provision. <a href="https://www.hcd.ca.gov/building-standards/adu/handbook">
+      California ADU handbook</a> · <a href="https://dof.ca.gov/wp-content/sites/352/Forecasting/Demographics/Documents/E-1_2025_Press_Release.pdf">
       California Department of Finance</a>.</p>
   <p>The fee scenario cuts an assumed $50,000 development fee in half. The
     $25,000 saving equals 7.1% of a $350,000 project cost per home.
