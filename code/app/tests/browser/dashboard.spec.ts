@@ -94,8 +94,7 @@ test('map, shortfall context and browser history', async ({ page }) => {
       hasText: new RegExp(`^${name}$`) })).toBeVisible();
   }
   await page.getByRole('button', { name: 'Question 2:' }).click();
-  await expect(page.locator('#heading-1'))
-    .toHaveText('What could each reform add?');
+  await expect(page.locator('#heading-0')).toBeFocused();
   await page.getByRole('button', { name: 'Question 1:' }).click();
   await page.goBack();
   await expect(page.getByRole('button', { name: 'Question 2:' }))
@@ -164,7 +163,7 @@ test('mobile and reduced motion remain readable', async ({ page }) => {
   }
   await page.getByRole('button', { name: 'Question 1:' }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.locator('#heading-0')).toBeFocused();
+  await expect(page.locator('#heading-1')).toBeFocused();
 });
 
 test('legacy reform links open the simulator with that reform',
@@ -218,13 +217,14 @@ test('Pennsylvania comparisons match the published calculation',
     const { csvParse } = await import('d3-dsv');
     const rows = csvParse(await response.text());
     const central = rows.filter(row => row.setting === 'central');
-    await expect(page.locator('.comparison_grid article')).toHaveCount(5);
+    const summary = page.locator('.central_summary');
+    await expect(summary.getByRole('listitem').filter({ visible: true }))
+      .toHaveCount(5);
     for (const [index, row] of central.entries()) {
-      const value = +row.additional_net_homes;
-      const number = (value < 1000 ? Math.round(value) :
-        Math.round(value / 100) * 100).toLocaleString('en-US');
-      await expect(page.locator('.comparison_grid .result').nth(index))
-        .toHaveText(`+${number}`);
+      const number = Math.round(+row.additional_net_homes)
+        .toLocaleString('en-US');
+      await expect(summary.locator('.bar_value').nth(index))
+        .toHaveText(number);
     }
     await expect(page.locator('#question-1'))
       .toContainText('confidence interval for statewide housing production');
@@ -232,9 +232,11 @@ test('Pennsylvania comparisons match the published calculation',
     const chart = page.locator('#pa_benchmark_chart');
     await expect(page.getByRole('heading', { name: 'How short is the state?' }))
       .toBeVisible();
-    await expect(page.getByRole('heading', {
-      name: 'How many homes were needed in 2000 and 2024?'
-    })).toBeHidden();
+    await expect(page.locator('#question-0 table').first()).toBeHidden();
+    const chart_top = await chart.evaluate(el => el.getBoundingClientRect().top);
+    const gap_top = await page.locator('#heading-0').evaluate(el =>
+      el.getBoundingClientRect().top);
+    expect(chart_top).toBeLessThan(gap_top);
     await expect(chart.locator('rect')).toHaveCount(25);
     for (const year of [2027, 2028, 2029, 2030, 2031]) {
       const segments = chart.locator(`rect[data-year="${year}"]`);

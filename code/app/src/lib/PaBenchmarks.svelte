@@ -1,6 +1,7 @@
 <script lang="ts">
   import { base } from '$app/paths';
   import { onMount } from 'svelte';
+  import ReformBars from './ReformBars.svelte';
   import type { TableRow } from './simulation';
   let { comparisons, paths, shortfall, state_name = 'Pennsylvania',
     is_pa = true, parking_mix, parking_parameters }: {
@@ -127,6 +128,11 @@
     parking: 'var(--reform-parking)', adu: '#6a8f78',
     development_fees: '#b48857'
   };
+  let central_reforms = $derived(central.map(row => ({
+    label: labels[row.scenario],
+    color: colors[row.scenario],
+    homes: +row.additional_net_homes
+  })));
   const year_x = (year: number) => 148 + (year - 1) * 122;
   let selected_reforms = $derived(Object.keys(labels).filter(scenario =>
     shown.includes(scenario)));
@@ -181,36 +187,7 @@
 <section aria-labelledby="heading-1">
   <p class="eyebrow">{state_name.toUpperCase()} · FIVE FULL YEARS · 2027–2031</p>
   <h2 id="heading-1" tabindex="-1">What could each reform add?</h2>
-  <p><strong>{exact_homes(shortfall)} homes</strong> in the estimated 2024
-    housing gap.</p>
-  <p>Each reform is compared separately with the same baseline:
-    <strong>{homes(central[0]?.baseline_additions)} net homes added</strong>
-    without the additional reform. These conditional planning scenarios
-    use measured housing data, research findings, and stated assumptions.</p>
-  <div class="comparison_grid">
-    {#each central as row}
-      <article>
-        <h3>{labels[row.scenario]}</h3>
-        <p class="result">+{homes(row.additional_net_homes)}</p>
-        <p>additional net homes by the end of 2031</p>
-        {#if row.scenario === 'adu' && state_name === 'California'}
-          <p>The benchmark rule is treated as already in the baseline.</p>
-        {:else}
-        <p>{range_labels[row.scenario]}:
-          {homes(bound(row.scenario, 'low'))}–{homes(bound(row.scenario,
-            'high'))} additional homes.</p>
-        {/if}
-        <p class="small">{evidence[row.scenario][0]}</p>
-        <details>
-          <summary>How did we calculate this?</summary>
-          <p>{evidence[row.scenario][2]}</p>
-          <a href={`${base}/methods/#${evidence[row.scenario][1]}`}>
-            Evidence and assumptions</a>
-        </details>
-      </article>
-    {/each}
-  </div>
-  <fieldset disabled={!ready}>
+  <fieldset class="reform_controls" disabled={!ready}>
     <legend>Reforms to compare</legend>
     {#each Object.entries(labels) as [scenario, label]}
       <label><input type="checkbox" value={scenario} bind:group={shown} />
@@ -223,56 +200,6 @@
       <option value="low">Low</option>
       <option value="central">Central</option>
       <option value="high">High</option>
-    </select>
-  </label>
-  <p><button type="button" onclick={share_scenario} disabled={!ready}>
-    Copy scenario link</button>
-    <button type="button" onclick={download_brief} disabled={!ready}>
-      Download policy brief</button> <span role="status">{share_message}</span></p>
-  <details>
-    <summary>Advanced parking assumptions</summary>
-    <p>Adjust the central case. The site-capacity response stays fixed.</p>
-    <label>Cost per parking space
-      <select bind:value={parking_cost} disabled={!ready || setting !== 'central'}>
-        <option value={15000}>$15,000</option><option value={30000}>$30,000</option>
-        <option value={40000}>$40,000</option>
-      </select>
-    </label>
-    <label>Construction response to lower costs
-      <select bind:value={parking_response} disabled={!ready || setting !== 'central'}>
-        <option value={0}>0</option><option value={0.5}>0.5</option>
-        <option value={1}>1</option><option value={1.5}>1.5</option>
-      </select>
-    </label>
-    <button type="button" onclick={() => {
-      parking_cost = parking_default('avoidable_space_cost');
-      parking_response = parking_default('cost_response_elasticity');
-    }}>Reset parking assumptions</button>
-    <p>Modeled statewide permit increase before timing and offsets:
-      {(parking_rate(parking_cost, parking_response) * 100).toFixed(2)}%.</p>
-  </details>
-  <p class="small">Each stacked bar adds the selected reforms’ separate
-    estimates through that year. If reforms apply to the same projects,
-    some homes could be counted twice. The bars show additions above expected
-    construction. The chart uses the estimated 2024 housing gap as a fixed
-    reference. By 2031, the gap will likely change as the number of
-    households and available homes changes.</p>
-  {#if !selected_reforms.length}
-    <p>Select a reform to show its bars.</p>
-  {/if}
-  {#if !is_pa}
-  <label>Detached homes covered by missing middle reform (central case)
-    <select bind:value={coverage} disabled={!ready || setting !== 'central'}>
-      <option value={0}>0%</option><option value={10}>10%</option>
-      <option value={25}>25%</option><option value={50}>50%</option>
-    </select>
-  </label>
-  {/if}
-  <label>Allowed density near transit (central case)
-    <select bind:value={density} disabled={!ready || setting !== 'central'}>
-      <option value={0.5}>Low (+0.5 FAR)</option>
-      <option value={1.5}>Medium (+1.5 FAR)</option>
-      <option value={2}>High (+2.0 FAR)</option>
     </select>
   </label>
   <!-- svelte-ignore a11y_no_noninteractive_tabindex (Chart scrolling.) -->
@@ -323,6 +250,56 @@
       {/each}
     </svg>
   </div>
+  <p><button type="button" onclick={share_scenario} disabled={!ready}>
+    Copy scenario link</button>
+    <button type="button" onclick={download_brief} disabled={!ready}>
+      Download policy brief</button> <span role="status">{share_message}</span></p>
+  <details>
+    <summary>Advanced parking assumptions</summary>
+    <p>Adjust the central case. The site-capacity response stays fixed.</p>
+    <label>Cost per parking space
+      <select bind:value={parking_cost} disabled={!ready || setting !== 'central'}>
+        <option value={15000}>$15,000</option><option value={30000}>$30,000</option>
+        <option value={40000}>$40,000</option>
+      </select>
+    </label>
+    <label>Construction response to lower costs
+      <select bind:value={parking_response} disabled={!ready || setting !== 'central'}>
+        <option value={0}>0</option><option value={0.5}>0.5</option>
+        <option value={1}>1</option><option value={1.5}>1.5</option>
+      </select>
+    </label>
+    <button type="button" onclick={() => {
+      parking_cost = parking_default('avoidable_space_cost');
+      parking_response = parking_default('cost_response_elasticity');
+    }}>Reset parking assumptions</button>
+    <p>Modeled statewide permit increase before timing and offsets:
+      {(parking_rate(parking_cost, parking_response) * 100).toFixed(2)}%.</p>
+  </details>
+  <p class="small">Each stacked bar adds the selected reforms’ separate
+    estimates through that year. If reforms apply to the same projects,
+    some homes could be counted twice. The bars show additions above expected
+    construction. The chart uses the estimated 2024 housing gap as a fixed
+    reference. By 2031, the gap will likely change as the number of
+    households and available homes changes.</p>
+  {#if !selected_reforms.length}
+    <p>Select a reform to show its bars.</p>
+  {/if}
+  {#if !is_pa}
+  <label>Detached homes covered by missing middle reform (central case)
+    <select bind:value={coverage} disabled={!ready || setting !== 'central'}>
+      <option value={0}>0%</option><option value={10}>10%</option>
+      <option value={25}>25%</option><option value={50}>50%</option>
+    </select>
+  </label>
+  {/if}
+  <label>Allowed density near transit (central case)
+    <select bind:value={density} disabled={!ready || setting !== 'central'}>
+      <option value={0.5}>Low (+0.5 FAR)</option>
+      <option value={1.5}>Medium (+1.5 FAR)</option>
+      <option value={2}>High (+2.0 FAR)</option>
+    </select>
+  </label>
   {#if selected_reforms.length}
     <details>
       <summary>View values by year</summary>
@@ -346,6 +323,36 @@
       </div>
     </details>
   {/if}
+  <section class="central_summary" aria-labelledby="central_reform_title">
+    <h3 id="central_reform_title">How many homes could each reform add?</h3>
+    <p>Central estimates of additional net homes by the end of 2031.</p>
+    <ReformBars rows={central_reforms} />
+    <details>
+      <summary>Ranges and calculations by reform</summary>
+      <ul class="reform_ranges">
+        {#each central as row}
+          <li>
+            <strong>{labels[row.scenario]}</strong>
+            {#if row.scenario === 'adu' && state_name === 'California'}
+              <p>The benchmark rule is treated as already in the baseline.</p>
+            {:else}
+              <p>{range_labels[row.scenario]}:
+                {homes(bound(row.scenario, 'low'))}–{homes(bound(row.scenario,
+                  'high'))} additional homes.</p>
+            {/if}
+            <p>{evidence[row.scenario][2]}
+              <a href={`${base}/methods/#${evidence[row.scenario][1]}`}>
+                Evidence and assumptions</a>
+            </p>
+          </li>
+        {/each}
+      </ul>
+    </details>
+  </section>
+  <p>Each reform is compared separately with the same baseline:
+    <strong>{homes(central[0]?.baseline_additions)} net homes added</strong>
+    without the additional reform. These conditional planning scenarios
+    use measured housing data, research findings, and stated assumptions.</p>
   <details>
     <summary>State data availability</summary>
     <dl>
@@ -399,13 +406,11 @@
 
 <style>
   section { grid-column: 1 / -1; min-width: 0; }
-  .comparison_grid { display: grid; gap: 1rem;
-    grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  article { border: 1px solid var(--reform-missing-middle);
-    border-radius: 1rem;
-    padding: 1rem; }
-  h3 { margin-top: 0; }
-  .result { font-size: 2rem; font-weight: bold; margin: 0.5rem 0; }
+  .reform_controls { display: flex; gap: 6px 18px; flex-wrap: wrap;
+    margin: 12px 0; }
+  .reform_controls label { margin: 0; }
+  .central_summary { margin-top: 28px; }
+  .reform_ranges p { margin: 4px 0 12px; }
   .reform_swatch { display: inline-block; width: 0.75em; height: 0.75em;
     border-radius: 0.15em; }
   .gap_label { fill: var(--accent-dark); font-weight: bold; }
@@ -413,7 +418,4 @@
     overflow-x: auto; }
   svg { min-width: 620px; width: 100%; fill: currentColor;
     height: auto; display: block; }
-  @media (max-width: 700px) {
-    .comparison_grid { grid-template-columns: 1fr; }
-  }
 </style>

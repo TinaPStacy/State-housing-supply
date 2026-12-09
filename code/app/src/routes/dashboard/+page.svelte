@@ -10,10 +10,13 @@
   import { states, format_number } from '$lib/model';
   let { data } = $props();
   let state_fips = $state('42');
-  let slide = $state(0);
+  let slide = $state(1);
   let ready = $state(false);
   let share_message = $state('');
-  const titles = ['How short is the state?', 'What could reforms add?'];
+  const questions = [
+    { slide: 1, title: 'What could reforms add?' },
+    { slide: 0, title: 'How short is the state?' }
+  ];
   let pressure = $derived(data.housing_pressure.find((row: any) =>
     row.state_fips === state_fips)!);
   let peers = $derived(data.peer_states.filter((row: any) =>
@@ -68,8 +71,7 @@
     const candidate = query.get('state');
     state_fips = states.some(row => row.fips === candidate) ? candidate! : '42';
     // Older links used four slides; the reform simulator was slide 3.
-    const requested = Number(query.get('slide') ?? query.get('step') ??
-      (query.get('view') === 'reforms' ? 1 : 0));
+    const requested = Number(query.get('slide') ?? query.get('step') ?? 1);
     slide = requested === 1 || requested === 3 ? 1 : 0;
   }
   function save_url() {
@@ -116,7 +118,9 @@
       read_url();
       document.getElementById(`question-${slide}`)?.scrollIntoView();
     };
-    const frame = requestAnimationFrame(restore_view);
+    const query = new URLSearchParams(location.search);
+    const frame = query.has('slide') || query.has('step') ||
+      query.has('view') ? requestAnimationFrame(restore_view) : undefined;
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!active || !location.pathname.includes('/dashboard')) return;
@@ -132,7 +136,7 @@
     window.addEventListener('popstate', restore_view);
     return () => {
       active = false;
-      cancelAnimationFrame(frame);
+      if (frame !== undefined) cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener('popstate', restore_view);
     };
@@ -152,17 +156,57 @@
         disabled={!ready} />
     </div>
     <nav class="story_questions" aria-label="Dashboard questions">
-      {#each titles as title, index}
-        <button aria-label={`Question ${index + 1}: ${title}`}
-          aria-current={slide === index ? 'step' : undefined}
-          disabled={!ready} onclick={() => go_to_slide(index)}>{title}</button>
+      {#each questions as question, index}
+        <button aria-label={`Question ${index + 1}: ${question.title}`}
+          aria-current={slide === question.slide ? 'step' : undefined}
+          disabled={!ready} onclick={() => go_to_slide(question.slide)}>{question.title}</button>
       {/each}
     </nav>
   </aside>
   <div class="dashboard_content">
+  <section id="question-1" data-question="1" class="dashboard_question"
+    aria-labelledby="heading-1">
+    <div class="reforms_content">
+      {#key state_fips}
+      {@const parking_mix = +data.parking_recent_housing_mix.find(
+        row => row.state_fips === state_fips)!.multifamily_share}
+      {#if state_fips === '42'}
+        <PaBenchmarks comparisons={data.pa_benchmark_comparison}
+          paths={data.pa_benchmark_paths}
+          shortfall={axis_shortfall} {parking_mix}
+          parking_parameters={data.parking_benchmark_parameters}/>
+      {:else}
+      <PaBenchmarks comparisons={state_paths.filter(
+          (row: Record<string, string>) => +row.policy_year === 5)}
+        paths={state_paths} shortfall={axis_shortfall} {state_name}
+        is_pa={false} {parking_mix}
+        parking_parameters={data.parking_benchmark_parameters}/>
+      <details class="quiet_details" open={ready &&
+        /[?&](share|policies|reform|horizon)=/.test(location.search)}>
+      <summary>Earlier exploratory simulator</summary>
+      <Simulation {state_fips} {state_name}
+        baselines={data.sandbox_baseline} responses={data.sandbox_responses}
+        references={data.simulation_references}
+        shortfall={axis_shortfall} shortfall_year="2024" />
+      </details>
+      {/if}
+      {/key}
+    </div>
+  </section>
   <section id="question-0" data-question="0" class="dashboard_question"
     aria-labelledby="heading-0">
-    <div class="dashboard_scene">
+      <div class="scene_copy">
+        <p class="eyebrow">{state_name.toUpperCase()}</p>
+        <h2 id="heading-0" tabindex="-1">How short is the state?</h2>
+        <p><strong>{format_homes(axis_shortfall)} homes</strong>
+          in estimated 2024 shortages across local areas.</p>
+        <p class="small">{(+pressure.rent_burden_percent).toFixed(0)}% of
+          renters spend 30% or more of their income on rent and utilities
+          (2024).</p>
+        <p class="small">Housing grew {state_rate.toFixed(1)}% from 2020 to
+          2025, compared with {national_rate.toFixed(1)}% nationally.</p>
+      </div>
+    <details class="quiet_details"><summary>Details, context and data</summary>
       <div class="dashboard_visual">
         <section aria-label="Cost-adjusted housing shortfall estimates">
           <h3>Estimated housing gap</h3>
@@ -198,19 +242,6 @@
               Download peer comparison</a></p>
         </section>
       </div>
-      <div class="scene_copy">
-        <p class="eyebrow">{state_name.toUpperCase()}</p>
-        <h2 id="heading-0" tabindex="-1">How short is the state?</h2>
-        <p><strong>{format_homes(axis_shortfall)} homes</strong>
-          in estimated 2024 shortages across local areas.</p>
-        <p class="small">{(+pressure.rent_burden_percent).toFixed(0)}% of
-          renters spend 30% or more of their income on rent and utilities
-          (2024).</p>
-        <p class="small">Housing grew {state_rate.toFixed(1)}% from 2020 to
-          2025, compared with {national_rate.toFixed(1)}% nationally.</p>
-      </div>
-    </div>
-    <details class="quiet_details"><summary>Details, context and data</summary>
       <h3>Homes added each year</h3>
       <p>{state_name} had {format_number(Math.abs(growth_units))}
         {growth_units >= 0 ? 'more' : 'fewer'} homes in 2025 than in 2020.
@@ -242,35 +273,6 @@
           Share view</button></p>
       <p aria-live="polite">{share_message}</p>
     </details>
-  </section>
-  <section id="question-1" data-question="1" class="dashboard_question"
-    aria-labelledby="heading-1">
-    <div class="dashboard_scene">
-      {#key state_fips}
-      {@const parking_mix = +data.parking_recent_housing_mix.find(
-        row => row.state_fips === state_fips)!.multifamily_share}
-      {#if state_fips === '42'}
-        <PaBenchmarks comparisons={data.pa_benchmark_comparison}
-          paths={data.pa_benchmark_paths}
-          shortfall={axis_shortfall} {parking_mix}
-          parking_parameters={data.parking_benchmark_parameters}/>
-      {:else}
-      <PaBenchmarks comparisons={state_paths.filter(
-          (row: Record<string, string>) => +row.policy_year === 5)}
-        paths={state_paths} shortfall={axis_shortfall} {state_name}
-        is_pa={false} {parking_mix}
-        parking_parameters={data.parking_benchmark_parameters}/>
-      <details class="quiet_details" open={ready &&
-        /[?&](share|policies|reform|horizon)=/.test(location.search)}>
-      <summary>Earlier exploratory simulator</summary>
-      <Simulation {state_fips} {state_name}
-        baselines={data.sandbox_baseline} responses={data.sandbox_responses}
-        references={data.simulation_references}
-        shortfall={axis_shortfall} shortfall_year="2024" />
-      </details>
-      {/if}
-      {/key}
-    </div>
     <p>Supply reforms can help narrow the housing gap. Other policies help
       make homes affordable to households at all income levels.</p>
     <a class="primary" href={`${base}/affordability/`}>
@@ -278,3 +280,9 @@
   </section>
   </div>
 </main>
+
+<style>
+  .reforms_content { min-width: 0; }
+  .dashboard_question > .scene_copy { max-width: 64ch; margin-bottom: 24px; }
+  .dashboard_question .dashboard_visual { margin-block: 18px 28px; }
+</style>

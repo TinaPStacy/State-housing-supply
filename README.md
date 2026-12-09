@@ -1390,3 +1390,12 @@ additions above baseline. The national counts are not capped by state gaps.
 Updated the Navigator's EquiCity Research links after verifying the new
 custom domain over HTTPS. Svelte diagnostics, 14 app tests, the production
 build, and nine dashboard browser tests passed.
+
+### 2026-12-09: Lead state pages with the reform chart
+
+Moved the stacked annual reform chart to the top of state pages, with
+reform checkboxes and the assumptions selector immediately above it.
+Replaced the five reform cards with a horizontal central-estimate chart.
+Moved the 2024 gap summary lower and kept the estimates table and source
+links in the collapsed details. Existing shared slide links retain their
+destinations.
