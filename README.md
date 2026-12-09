@@ -1399,3 +1399,10 @@ Replaced the five reform cards with a horizontal central-estimate chart.
 Moved the 2024 gap summary lower and kept the estimates table and source
 links in the collapsed details. Existing shared slide links retain their
 destinations.
+
+### 2026-12-09: Put national reform estimates in the homepage opening
+
+Moved the national chart beside the state picker and rounded its labels
+to the nearest thousand. Each bar shows the central five-year estimate
+for one reform across all 50 states and DC. State estimates remain on
+the dashboard. The moving-chain section now follows the opening.

@@ -1,8 +1,9 @@
 <script lang="ts">
   import { format_number } from './model';
 
-  let { rows }: {
+  let { rows, round_to = 1 }: {
     rows: { label: string; color: string; homes: number | null }[];
+    round_to?: number;
   } = $props();
 
   let largest = $derived(Math.max(1, ...rows.map(row => row.homes ?? 0)));
@@ -17,8 +18,9 @@
           style:width={`${(row.homes ?? 0) / largest * 100}%`}
           style:background={row.color}></div>
         <span class="bar_value">{row.homes === null
-          ? 'Unavailable' : row.homes > 0 && row.homes < 1 ? '<1'
-          : format_number(row.homes)}</span>
+          ? 'Unavailable' : row.homes > 0 && row.homes < (round_to === 1 ? 1 : round_to / 2)
+            ? `<${format_number(round_to)}`
+            : format_number(Math.round(row.homes / round_to) * round_to)}</span>
       </div>
     </li>
   {/each}

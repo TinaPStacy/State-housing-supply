@@ -143,17 +143,15 @@ test('mobile and reduced motion remain readable', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'America is short of homes. States can change that.');
   const home_state = page.getByLabel('Choose a state', { exact: true });
-  const preview = page.locator('.state_preview');
-  await expect(preview.getByRole('heading')).toContainText('Pennsylvania');
-  await expect(preview.getByRole('listitem')).toHaveCount(5);
-  await expect(preview.getByRole('listitem').first()).toContainText('23,405');
-  const national = page.locator('#national_reforms');
-  await expect(national.getByRole('listitem')).toHaveCount(5);
-  await expect(national.getByRole('listitem').first()).toContainText('463,861');
+  const national = page.locator('.navigator_opening #national_reforms');
+  await expect(national.getByRole('heading')).toHaveText(
+    'How many more homes could the U.S. add?');
+  const national_values = national.locator('.bar_value');
+  await expect(national_values).toHaveText([
+    '464,000', '76,000', '79,000', '267,000', '136,000'
+  ]);
   await home_state.selectOption('51');
-  await expect(preview.getByRole('heading')).toContainText('Virginia');
-  await expect(preview.getByRole('link', { name: 'Explore Virginia' }))
-    .toHaveAttribute('href', /state=51&slide=1$/);
+  await expect(national_values.first()).toHaveText('464,000');
   await page.getByRole('button', { name: 'Explore your state' }).click();
   await expect(page).toHaveURL(/state=51/);
   for (let slide = 1; slide <= 2; slide += 1) {

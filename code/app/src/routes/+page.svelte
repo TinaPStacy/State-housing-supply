@@ -13,7 +13,6 @@
     row.state_fips === '00')!);
   let state_fips = $state('42');
   let stage = $state(0);
-  let selected_state = $derived(states.find(state => state.fips === state_fips));
   const reforms = [
     { id: 'missing_middle', label: 'More homes per lot',
       color: 'var(--reform-missing-middle)' },
@@ -29,11 +28,6 @@
     ...data.national_benchmark_paths,
     ...data.pa_benchmark_paths
   ].filter(row => row.setting === 'central' && +row.policy_year === 5));
-  let state_reforms = $derived(reforms.map(reform => {
-    const row = benchmark_rows.find(row =>
-      row.state_fips === state_fips && row.scenario === reform.id);
-    return { ...reform, homes: row ? +row.additional_net_homes : null };
-  }));
   let national_reforms = $derived(reforms.map(reform => {
     const rows = benchmark_rows.filter(row => row.scenario === reform.id);
     return { ...reform, homes: rows.length === states.length
@@ -87,17 +81,16 @@
       <a class="story_next" href="#moving_chain_heading">
         How housing reform works <span aria-hidden="true">↓</span></a>
     </div>
-    <section class="state_preview" aria-labelledby="state_preview_title">
-      <div aria-live="polite" aria-atomic="true">
-        <h2 id="state_preview_title">How many more homes could
-          {selected_state?.name} add?</h2>
-        <p class="chart_context">Estimated additional homes over five years,
-          compared with current trends. Central estimates.</p>
-        <ReformBars rows={state_reforms} />
-      </div>
-      <a href={`${base}/dashboard/?state=${state_fips}&slide=1`}>
-        Explore {selected_state?.name} →
-      </a>
+    <section id="national_reforms" class="national_preview"
+      aria-labelledby="national_reforms_title">
+      <h2 id="national_reforms_title">How many more homes could the U.S. add?</h2>
+      <p class="chart_context">Estimated additional homes over five years if
+        all 50 states and DC adopted each reform individually.</p>
+      <ReformBars rows={national_reforms} round_to={1000} />
+      <p class="chart_context">Each bar shows a separate central estimate
+        above current trends, rounded to the nearest thousand. The same
+        homes could appear in more than one scenario.</p>
+      <a href={`${base}/methods/#national-benchmarks`}>Methods &amp; data</a>
     </section>
     <dl class="opening_stats">
       <div>
@@ -117,19 +110,6 @@
         </dd>
       </div>
     </dl>
-  </section>
-  <section id="national_reforms" class="national_reforms"
-    aria-labelledby="national_reforms_title">
-    <h2 id="national_reforms_title">What if every state adopted the same
-      housing reform?</h2>
-    <p class="chart_context">Estimated additional homes over five years,
-      compared with current trends. Central estimates for all 50 states
-      and DC.</p>
-    <ReformBars rows={national_reforms} />
-    <p>Each bar sums the additional homes across states for one reform.
-      Projects can benefit from several reforms, so adding the bars could
-      count the same homes twice.</p>
-    <a href={`${base}/methods/#national-benchmarks`}>Methods &amp; data</a>
   </section>
   <MovingChains>
     {@render next_section('permission', 'Five housing reforms')}
@@ -298,12 +278,11 @@
   .state_entry select, .state_entry button { min-height: 44px; }
   .state_entry button { cursor: pointer; }
   .opening_credit { font-size: 13px; margin: 12px 0 0; }
-  .state_preview { background: var(--accent-soft);
+  .national_preview { background: var(--accent-soft);
     border-left: 3px solid var(--accent); padding: clamp(16px, 3vw, 30px); }
-  .state_preview h2 { margin: 0; }
+  .national_preview h2 { margin: 0; }
   .chart_context { margin: 6px 0 0; font-size: 14px; }
-  .national_reforms { max-width: 54rem; padding: 30px 0; }
-  .national_reforms > p:last-of-type { font-size: 14px; }
+  .national_preview a { display: inline-block; margin-top: 8px; }
   .opening_stats { grid-column: 1 / -1; display: grid;
     grid-template-columns: 1fr 1fr; gap: 12px 26px; margin: 0;
     padding: 15px 0; border-block: 1px solid #ded9eb; }
