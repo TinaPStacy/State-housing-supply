@@ -1,4 +1,7 @@
-<script lang="ts">import { base } from '$app/paths';</script>
+<script lang="ts">
+  import { base } from '$app/paths';
+  import { equicity_url } from '$lib/site_links';
+</script>
 <svelte:head><title>Methods | State Housing Navigator</title></svelte:head>
 <main id="main" class="prose">
   <p class="eyebrow">METHODS & ASSUMPTIONS</p>
@@ -280,7 +283,7 @@
     exploratory status.</p>
   </details>
   <h2>AI assistance</h2>
-  <p>Equicity Research used AI tools, including OpenAI Codex, to assist
+  <p><a href={equicity_url}>EquiCity Research</a> used AI tools, including OpenAI Codex, to assist
     with coding, literature searches, data preparation, and drafting.
     Data sources, model assumptions, and validation checks are documented
     in the project's reproducibility materials.</p>
@@ -305,12 +308,12 @@
     measure of typical reform effects.</p>
   <a href={`${base}/dashboard/`}>Explore your state →</a>
   <section aria-labelledby="about-equicity">
-    <h2 id="about-equicity">About EquiCity Research</h2>
-    <p>EquiCity Research is a woman-owned research and consulting practice
+    <h2 id="about-equicity">About <a href={equicity_url}>EquiCity Research</a></h2>
+    <p><a href={equicity_url}>EquiCity Research</a> is a woman-owned research and consulting practice
       founded by Christina Plerhoples Stacy, PhD. The firm uses data and
       policy research to help communities address challenges in housing,
       land use, transportation, and economic development.</p>
-    <p><a href="https://equicity-research.goldensquid4096.chatgpt.site/">
+    <p><a href={equicity_url}>
       Visit EquiCity Research</a>.</p>
     <p><strong>Christina Plerhoples Stacy, PhD</strong><br />
       Founder and Principal<br />

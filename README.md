@@ -1372,3 +1372,10 @@ Added a story section on ADU rules and clarified how California's observed
 production informs the model. Replaced the opening aerial pair with an
 estimated gap that updates with the state selector, kept the aerials in the
 case-study section, and linked the opening directly to the housing story.
+
+### 2026-12-09: Link EquiCity Research branding
+
+Linked the Navigator's EquiCity Research logos and credits to the live
+standalone site. The Navigator title links to its own homepage. The
+standalone address is defined once so it can be updated after the custom
+domain passes DNS and HTTPS verification.

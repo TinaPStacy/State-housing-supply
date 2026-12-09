@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
+  import { equicity_url } from '$lib/site_links';
   import { format_number, states } from '$lib/model';
   import Neighborhood from '$lib/Neighborhood.svelte';
   import SatelliteScroller from '$lib/SatelliteScroller.svelte';
@@ -57,8 +58,9 @@
         </div>
         <button type="submit" class="primary">Explore your state</button>
       </form>
-      <p class="opening_credit">Developed by EquiCity Research, using
-        published housing research and transparent modeling assumptions.</p>
+      <p class="opening_credit">Developed by
+        <a href={equicity_url}>EquiCity Research</a>, using published housing
+        research and transparent modeling assumptions.</p>
       <a class="story_next" href="#moving_chain_heading">
         How housing reform works <span aria-hidden="true">↓</span></a>
     </div>

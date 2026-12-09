@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
+  import { equicity_url } from '$lib/site_links';
   import '../style.css';
   let { children } = $props();
   let palette = $state('equicity');
@@ -89,12 +90,14 @@
 
 <a class="skip" href="#main">Skip to content</a>
 <header class="site_header">
-  <a class="brand" href={`${base}/`}>
-    <img class="equicity_logo" src={`${base}/images/equicity-research.svg`}
-      alt="Equicity Research" width="180" height="66"/>
-    <span class="project_name">STATE HOUSING
-      <span class="brand_light">NAVIGATOR</span></span>
-  </a>
+  <div class="brand">
+    <a href={equicity_url}>
+      <img class="equicity_logo" src={`${base}/images/equicity-research.svg`}
+        alt="EquiCity Research" width="180" height="66"/>
+    </a>
+    <a class="project_name" href={`${base}/`}>STATE HOUSING
+      <span class="brand_light">NAVIGATOR</span></a>
+  </div>
   <nav aria-label="Main navigation">
     <a href={`${base}/`}>The story</a>
     <a href={`${base}/dashboard/`}>Explore your state</a>
@@ -159,12 +162,14 @@
 <footer>
   <span>State Housing Navigator</span>
   <div>
-    <a href="https://equicity-research.goldensquid4096.chatgpt.site/">
+    <a href={equicity_url}>
       Made by EquiCity Research</a>
     <p>Christina Plerhoples Stacy, PhD · Founder and Principal<br />
       <a href="mailto:equicityresearch@gmail.com">equicityresearch@gmail.com</a>
     </p>
   </div>
-  <img class="footer_logo" src={`${base}/images/equicity-research.svg`}
-    alt="Equicity Research" width="210" height="77" loading="lazy"/>
+  <a href={equicity_url}>
+    <img class="footer_logo" src={`${base}/images/equicity-research.svg`}
+      alt="EquiCity Research" width="210" height="77" loading="lazy"/>
+  </a>
 </footer>
