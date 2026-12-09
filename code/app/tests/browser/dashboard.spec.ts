@@ -30,7 +30,7 @@ test('palette updates reform fills and survives reload', async ({ page }) => {
   await expect(page.locator('.palette_status').first())
     .toContainText('Navy + teal');
   await expect(page.locator('.equicity_logo'))
-    .toHaveAttribute('alt', 'Equicity Research');
+    .toHaveAttribute('alt', 'EquiCity Research');
   await expect(page.locator('#reference_chart path[stroke="var(--reform-transit)"]')
     .last()).toHaveCSS('stroke', 'rgb(145, 199, 189)');
   await page.reload();
@@ -144,11 +144,17 @@ test('mobile and reduced motion remain readable', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'America is short of homes. States can change that.');
   const home_state = page.getByLabel('Choose a state', { exact: true });
-  await home_state.selectOption('51');
   const preview = page.locator('.state_preview');
-  await expect(preview).toContainText('Virginia');
-  await expect(preview).toContainText('Estimated 2024 housing gap');
-  await expect(preview).toContainText(/\d[\d,]* homes/);
+  await expect(preview.getByRole('heading')).toContainText('Pennsylvania');
+  await expect(preview.getByRole('listitem')).toHaveCount(5);
+  await expect(preview.getByRole('listitem').first()).toContainText('23,405');
+  const national = page.locator('#national_reforms');
+  await expect(national.getByRole('listitem')).toHaveCount(5);
+  await expect(national.getByRole('listitem').first()).toContainText('463,861');
+  await home_state.selectOption('51');
+  await expect(preview.getByRole('heading')).toContainText('Virginia');
+  await expect(preview.getByRole('link', { name: 'Explore Virginia' }))
+    .toHaveAttribute('href', /state=51&slide=1$/);
   await page.getByRole('button', { name: 'Explore your state' }).click();
   await expect(page).toHaveURL(/state=51/);
   for (let slide = 1; slide <= 2; slide += 1) {

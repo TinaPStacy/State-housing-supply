@@ -1379,3 +1379,14 @@ Linked the Navigator's EquiCity Research logos and credits to the live
 standalone site. The Navigator title links to its own homepage. The
 standalone address is defined once so it can be updated after the custom
 domain passes DNS and HTTPS verification.
+
+### 2026-12-09: Compare reform estimates on the Navigator homepage
+
+Replaced the opening housing-gap card with five-year central estimates for
+each reform in the selected state. Added a national chart that sums each
+reform separately across all 50 states and DC, including the Pennsylvania
+benchmark. Both charts draw on the existing dashboard data and show net
+additions above baseline. The national counts are not capped by state gaps.
+Updated the Navigator's EquiCity Research links after verifying the new
+custom domain over HTTPS. Svelte diagnostics, 14 app tests, the production
+build, and nine dashboard browser tests passed.

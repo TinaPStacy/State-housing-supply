@@ -2,10 +2,11 @@
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
   import { equicity_url } from '$lib/site_links';
-  import { format_number, states } from '$lib/model';
+  import { states } from '$lib/model';
   import Neighborhood from '$lib/Neighborhood.svelte';
   import SatelliteScroller from '$lib/SatelliteScroller.svelte';
   import NeighborhoodPhotos from '$lib/NeighborhoodPhotos.svelte';
+  import ReformBars from '$lib/ReformBars.svelte';
   import MovingChains from '$lib/MovingChains.svelte';
   let { data } = $props();
   let national_pressure = $derived(data.housing_pressure.find((row: any) =>
@@ -13,10 +14,32 @@
   let state_fips = $state('42');
   let stage = $state(0);
   let selected_state = $derived(states.find(state => state.fips === state_fips));
-  let selected_gap = $derived(data.national_shortfalls.find(row =>
-    row.state_fips === state_fips && row.year === '2024' &&
-    row.specification === 'demographic_controls' &&
-    +row.rent_percentile === 25 && +row.vacancy_target === 0.05));
+  const reforms = [
+    { id: 'missing_middle', label: 'More homes per lot',
+      color: 'var(--reform-missing-middle)' },
+    { id: 'transit_density', label: 'More homes near rail',
+      color: 'var(--reform-transit)' },
+    { id: 'parking', label: 'Parking reform',
+      color: 'var(--reform-parking)' },
+    { id: 'adu', label: 'Accessory dwelling units', color: '#6a8f78' },
+    { id: 'development_fees', label: 'Lower development fees',
+      color: '#b48857' }
+  ];
+  let benchmark_rows = $derived([
+    ...data.national_benchmark_paths,
+    ...data.pa_benchmark_paths
+  ].filter(row => row.setting === 'central' && +row.policy_year === 5));
+  let state_reforms = $derived(reforms.map(reform => {
+    const row = benchmark_rows.find(row =>
+      row.state_fips === state_fips && row.scenario === reform.id);
+    return { ...reform, homes: row ? +row.additional_net_homes : null };
+  }));
+  let national_reforms = $derived(reforms.map(reform => {
+    const rows = benchmark_rows.filter(row => row.scenario === reform.id);
+    return { ...reform, homes: rows.length === states.length
+      ? rows.reduce((total, row) => total + +row.additional_net_homes, 0)
+      : null };
+  }));
 
   onMount(() => {
     const requested = new URLSearchParams(location.search).get('state');
@@ -64,19 +87,18 @@
       <a class="story_next" href="#moving_chain_heading">
         How housing reform works <span aria-hidden="true">↓</span></a>
     </div>
-    <div class="state_preview" aria-live="polite" aria-atomic="true">
-      <p class="eyebrow">{selected_state?.name}</p>
-      <h2>Estimated 2024 housing gap</h2>
-      <p class="preview_gap">{selected_gap
-        ? `${format_number(+selected_gap.shortfall)} homes`
-        : 'Estimate unavailable'}</p>
-      {#if selected_gap && +selected_gap.shortfall === 0}
-        <p>The model estimates no gap under its main assumptions.
-          Local housing needs can still vary.</p>
-      {:else}
-        <p>The estimate adds up shortages across local areas.</p>
-      {/if}
-    </div>
+    <section class="state_preview" aria-labelledby="state_preview_title">
+      <div aria-live="polite" aria-atomic="true">
+        <h2 id="state_preview_title">How many more homes could
+          {selected_state?.name} add?</h2>
+        <p class="chart_context">Estimated additional homes over five years,
+          compared with current trends. Central estimates.</p>
+        <ReformBars rows={state_reforms} />
+      </div>
+      <a href={`${base}/dashboard/?state=${state_fips}&slide=1`}>
+        Explore {selected_state?.name} →
+      </a>
+    </section>
     <dl class="opening_stats">
       <div>
         <dt>Estimated US housing shortfall</dt>
@@ -95,6 +117,19 @@
         </dd>
       </div>
     </dl>
+  </section>
+  <section id="national_reforms" class="national_reforms"
+    aria-labelledby="national_reforms_title">
+    <h2 id="national_reforms_title">What if every state adopted the same
+      housing reform?</h2>
+    <p class="chart_context">Estimated additional homes over five years,
+      compared with current trends. Central estimates for all 50 states
+      and DC.</p>
+    <ReformBars rows={national_reforms} />
+    <p>Each bar sums the additional homes across states for one reform.
+      Projects can benefit from several reforms, so adding the bars could
+      count the same homes twice.</p>
+    <a href={`${base}/methods/#national-benchmarks`}>Methods &amp; data</a>
   </section>
   <MovingChains>
     {@render next_section('permission', 'Five housing reforms')}
@@ -266,9 +301,9 @@
   .state_preview { background: var(--accent-soft);
     border-left: 3px solid var(--accent); padding: clamp(16px, 3vw, 30px); }
   .state_preview h2 { margin: 0; }
-  .state_preview .preview_gap { color: var(--accent-dark);
-    font-size: clamp(28px, 5vw, 50px); margin: 4px 0; }
-  .state_preview p:last-child { margin-bottom: 0; }
+  .chart_context { margin: 6px 0 0; font-size: 14px; }
+  .national_reforms { max-width: 54rem; padding: 30px 0; }
+  .national_reforms > p:last-of-type { font-size: 14px; }
   .opening_stats { grid-column: 1 / -1; display: grid;
     grid-template-columns: 1fr 1fr; gap: 12px 26px; margin: 0;
     padding: 15px 0; border-block: 1px solid #ded9eb; }

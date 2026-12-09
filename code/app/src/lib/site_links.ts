@@ -1,1 +1,1 @@
-export const equicity_url = 'https://equicity-research.goldensquid4096.chatgpt.site/';
+export const equicity_url = 'https://equicityresearch.org/';
