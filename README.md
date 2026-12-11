@@ -1421,3 +1421,10 @@ scrolling, and respected the reduced-motion preference. Added Spanish and
 Amharic summary guides with interactive state estimates and language
 markup; detailed research and dashboard pages remain in English. Both
 translations are preliminary and need native-speaker review.
+
+### 2026-12-11: Feature Spanish as the sole translated guide
+
+Removed the Amharic guide and its navigation link because its translation
+could not be reviewed. Retained the Spanish guide and its interactive
+state estimates. Moved Español into a standalone language button outside
+the main navigation, including on small screens.

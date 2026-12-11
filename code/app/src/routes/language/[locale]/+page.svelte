@@ -61,10 +61,6 @@
   <p><a href={`${base}/affordability/`}>{guide.beyond} →</a></p>
 </main>
 <style>
-  .language_guide[lang='am'] { font-family: 'Noto Sans Ethiopic',
-    'Nyala', 'Abyssinica SIL', sans-serif; line-height: 1.65; }
-  .language_guide[lang='am'] :global(h1),
-  .language_guide[lang='am'] :global(h2) { font-family: inherit; }
   select { margin: 8px 0; max-width: 100%; }
   section { margin-bottom: 26px; }
 </style>

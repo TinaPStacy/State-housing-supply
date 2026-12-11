@@ -26,10 +26,10 @@
     <a href={`${base}/methods/`}>Methods &amp; data</a>
     <a href={`${base}/evidence/`}>Research &amp; evidence</a>
     <a href={`${base}/affordability/`}>Affordability for all</a>
-    <a href={`${base}/language/es/`} lang="es">Español</a>
-    <a href={`${base}/language/am/`} lang="am">አማርኛ</a>
   </nav>
-
+  <a class="language_link" href={`${base}/language/es/`} lang="es">
+    Español
+  </a>
 </header>
 {@render children()}
 <footer>

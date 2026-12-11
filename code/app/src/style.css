@@ -21,6 +21,11 @@ button:disabled, select:disabled { cursor: default; opacity: .65; }
 .brand_light { font-weight: 400; }
 nav { display: flex; flex-wrap: wrap; gap: 12px 24px; font-size: 14px; }
 nav a { text-decoration: none; }
+.site_header .language_link { flex: 0 0 auto; display: inline-flex;
+  align-items: center; min-height: 44px; padding: 8px 14px;
+  border: 1px solid var(--accent-dark); border-radius: 6px;
+  font-size: 14px; text-decoration: none; }
+.site_header .language_link:hover { background: var(--accent-soft); }
 main { max-width: 1460px; margin: auto; padding: 38px 4% 60px; }
 .intro { display: flex; justify-content: space-between;
   align-items: center; gap: 25px; margin-bottom: 24px; }
@@ -207,7 +212,10 @@ details a { margin-right: 18px; }
   .story_progress { margin: 20px 0 28px; }
   .story_navigation { margin-top: 24px; }
   .journey_steps button { flex: 1 1 45%; }
-  .site_header { align-items: start; flex-direction: column; }
+  .site_header { display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start; gap: 12px; }
+  .site_header > nav { grid-column: 1 / -1; grid-row: 2; }
+  .site_header .language_link { grid-column: 2; grid-row: 1; }
   main { padding: 24px 16px; }
   .workspace { grid-template-columns: 1fr; }
   aside { display: grid; grid-template-columns: 1fr; }
