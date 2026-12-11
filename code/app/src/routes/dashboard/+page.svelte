@@ -2,7 +2,6 @@
   import { onMount, tick } from 'svelte';
   import { base } from '$app/paths';
   import Chart from '$lib/Chart.svelte';
-  import StateMap from '$lib/StateMap.svelte';
   import GrowthChart from '$lib/GrowthChart.svelte';
   import StockChart from '$lib/StockChart.svelte';
   import Simulation from '$lib/Simulation.svelte';
@@ -62,10 +61,6 @@
     sum + Number(row.value), 0);
   let national_rate = $derived((national_total(2025) /
     national_total(2020) - 1) * 100);
-  function select_state(fips: string) {
-    state_fips = fips;
-    save_url();
-  }
   function read_url() {
     const query = new URLSearchParams(location.search);
     const candidate = query.get('state');
@@ -151,10 +146,7 @@
         {#each states as state}<option value={state.fips}>{state.name}</option>{/each}
       </select>
     </div>
-    <div class="sidebar_map">
-      <StateMap selected={state_fips} onchange={select_state}
-        disabled={!ready} />
-    </div>
+    <p><a href={`${base}/story/states/`}>Choose another state on the map</a></p>
     <nav class="story_questions" aria-label="Dashboard questions">
       {#each questions as question, index}
         <button aria-label={`Question ${index + 1}: ${question.title}`}

@@ -149,7 +149,7 @@
     illustrates housing quantities under selected land-use reforms.
     It does not estimate rents, household affordability, or the effects
     of the additional policies discussed here.</p>
-  <p><a href={`${base}/#moving_chain_heading`}>Revisit how moving chains work</a>
+  <p><a href={`${base}/story/why-supply/#moving_chain_heading`}>Revisit how moving chains work</a>
     · <a href={`${base}/dashboard/`}>Explore your state</a></p>
 </main>
 <style>

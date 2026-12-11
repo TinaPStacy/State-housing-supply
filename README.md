@@ -1406,3 +1406,18 @@ Moved the national chart beside the state picker and rounded its labels
 to the nearest thousand. Each bar shows the central five-year estimate
 for one reform across all 50 states and DC. State estimates remain on
 the dashboard. The moving-chain section now follows the opening.
+
+### 2026-12-11: Restore the six-page housing story
+
+Split the Navigator story into six navigable pages with Back and Next
+links. The opening uses the family photograph and national shortfall;
+the later pages retain the moving-chain explanation, reform illustrations,
+aerial comparisons and street-level photographs. The final chapter uses
+an enlarged hexagonal state map and an alternative keyboard-native state
+selector; individual state pages retain the dropdown and remove the map.
+Locked the EquiCity palette, warm white background and Georgia font.
+Added explicit controls to select the reform illustrations without
+scrolling, and respected the reduced-motion preference. Added Spanish and
+Amharic summary guides with interactive state estimates and language
+markup; detailed research and dashboard pages remain in English. Both
+translations are preliminary and need native-speaker review.

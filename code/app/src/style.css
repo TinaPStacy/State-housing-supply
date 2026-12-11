@@ -517,3 +517,13 @@ h1, h2, h3, .brand {
 .satellite_section { padding: 60px 0 20px; }
 .satellite_section > h2 { font-size: clamp(30px, 4vw, 44px); margin: 6px 0; }
 .satellite_section > p { font-size: 18px; max-width: 640px; }
+
+/* Keep the opening compact while letting zoomed and small screens reflow. */
+body:has(.opening_page) footer { display: none; }
+body:has(.opening_page) .site_header { padding-block: 10px; }
+body:has(.opening_page) .equicity_logo { width: 118px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important; }
+}

@@ -18,33 +18,15 @@ test('parking controls carry through shared links and the state brief',
     expect((await saved).suggestedFilename()).toBe('pennsylvania-brief.txt');
   });
 
-test('palette updates reform fills and survives reload', async ({ page }) => {
+test('fixed palette and branding remain in place', async ({ page }) => {
   await page.goto('/dashboard/?state=06&slide=1');
-  const swatch = page.locator('.policy_picker .swatch').first();
-  const color = () => swatch.evaluate(el => getComputedStyle(el).backgroundColor);
-  await page.locator('.palette_preview summary').click();
-  await page.getByRole('button', { name: 'Navy + teal', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Navy + teal', exact: true }))
-    .toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(color).toBe('rgb(39, 76, 119)');
-  await expect(page.locator('.palette_status').first())
-    .toContainText('Navy + teal');
+  await expect(page.locator('html')).toHaveAttribute('data-palette', 'equicity');
+  await expect(page.locator('html')).toHaveAttribute('data-background', 'cream');
+  await expect(page.locator('.palette_preview')).toHaveCount(0);
   await expect(page.locator('.equicity_logo'))
     .toHaveAttribute('alt', 'EquiCity Research');
-  await expect(page.locator('#reference_chart path[stroke="var(--reform-transit)"]')
-    .last()).toHaveCSS('stroke', 'rgb(145, 199, 189)');
-  await page.reload();
-  await expect.poll(color).toBe('rgb(39, 76, 119)');
-  await page.locator('.palette_preview summary').click();
-  await page.getByRole('button', { name: 'Plum + sage', exact: true }).click();
-  await expect.poll(color).toBe('rgb(140, 79, 117)');
-  await page.getByRole('button', { name: 'Purple + pink + baby blue' }).click();
-  await expect.poll(color).toBe('rgb(148, 112, 196)');
-  const fills = await page.locator('#simulation_chart > rect').evaluateAll(
-    elements => elements.slice(1, 4).map(el => getComputedStyle(el).fill));
-  expect(fills).toEqual([
-    'rgb(148, 112, 196)', 'rgb(244, 184, 208)', 'rgb(166, 213, 245)'
-  ]);
+  await expect(page.locator('#pa_benchmark_chart rect').first())
+    .toHaveCSS('fill', 'rgb(150, 122, 171)');
 });
 
 test('reform coverage keeps the state shortfall scale fixed',
@@ -81,11 +63,12 @@ test('reform coverage keeps the state shortfall scale fixed',
 });
 
 test('map, shortfall context and browser history', async ({ page }) => {
-  await page.goto('/dashboard/?state=42');
+  await page.goto('/story/states/');
   await expect(page.getByRole('group', {
     name: 'Choose a state on the map' })).toBeVisible();
   await page.getByRole('button', { name: 'New York', exact: true }).click();
   await expect(page.getByLabel('State', { exact: true })).toHaveValue('36');
+  await expect(page.locator('.state_tiles')).toHaveCount(0);
   await page.getByLabel('State', { exact: true }).selectOption('42');
   await page.locator('#question-0 summary').click();
   await expect(page.locator('#growth_chart rect')).toHaveCount(7);
@@ -104,8 +87,11 @@ test('map, shortfall context and browser history', async ({ page }) => {
 test('Next navigation and five policy illustrations work together',
   async ({ page }) => {
   await page.goto('/');
-  await page.getByRole('link', { name: 'How housing reform works' }).click();
-  await expect(page).toHaveURL(/#moving_chain_heading$/);
+  await expect(page.locator('.lot_visual')).toHaveCount(0);
+  await page.getByRole('link', { name: /Next: Why would new housing/ }).click();
+  await expect(page).toHaveURL(/story\/why-supply\/$/);
+  await page.getByRole('link', { name: /Next: Five ways/ }).click();
+  await expect(page).toHaveURL(/story\/reforms\/$/);
   await expect(page.locator('.lot_visual [data-lot]')).toHaveCount(9);
   const captions = [
     'Nine lots: eight homes and one parking site.',
@@ -121,12 +107,11 @@ test('Next navigation and five policy illustrations work together',
     await expect(page.locator('.lot_visual figcaption'))
       .toHaveText(captions[stage]);
   }
-  await page.getByRole('link', { name: 'Next: Why reform design matters' })
-    .click();
-  await expect(page).toHaveURL(/#reform_design$/);
-  await page.getByLabel('Choose a state').selectOption('36');
-  await page.getByRole('link', { name: 'Explore your state →', exact: true })
-    .click();
+  await page.getByRole('link', { name: /Next: See the change from above/ }).click();
+  await page.getByRole('link', { name: /Next: See what the homes look like/ }).click();
+  await page.getByRole('link', { name: /Next: How many homes/ }).click();
+  await page.getByLabel('Choose a state', { exact: true }).selectOption('36');
+  await page.getByRole('button', { name: 'Explore your state →' }).click();
   await expect(page.getByLabel('State', { exact: true })).toHaveValue('36');
 });
 
@@ -134,25 +119,17 @@ test('mobile and reduced motion remain readable', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
-  await page.locator('[data-stage="2"]').evaluate(el =>
-    el.scrollIntoView({ block: 'center' }));
-  await expect(page.locator('.lot_visual figcaption'))
-    .toHaveText('Selected site: 1 before → 8 after · +7 net homes');
-  expect(await page.evaluate(() => document.documentElement.scrollWidth))
-    .toBeLessThanOrEqual(390);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
     'America is short of homes. States can change that.');
-  const home_state = page.getByLabel('Choose a state', { exact: true });
-  const national = page.locator('.navigator_opening #national_reforms');
-  await expect(national.getByRole('heading')).toHaveText(
-    'How many more homes could the U.S. add?');
-  const national_values = national.locator('.bar_value');
-  await expect(national_values).toHaveText([
-    '464,000', '76,000', '79,000', '267,000', '136,000'
-  ]);
-  await home_state.selectOption('51');
-  await expect(national_values.first()).toHaveText('464,000');
-  await page.getByRole('button', { name: 'Explore your state' }).click();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth))
+    .toBeLessThanOrEqual(390);
+  await page.goto('/story/reforms/');
+  await page.getByRole('button', { name: 'Homes near transit' }).click();
+  await expect(page.locator('.lot_visual figcaption'))
+    .toHaveText('Selected site: 1 before → 8 after · +7 net homes');
+  await page.goto('/story/states/');
+  await page.getByLabel('Choose a state', { exact: true }).selectOption('51');
+  await page.getByRole('button', { name: 'Explore your state →' }).click();
   await expect(page).toHaveURL(/state=51/);
   for (let slide = 1; slide <= 2; slide += 1) {
     await page.getByRole('button', { name: `Question ${slide}:` }).click();
@@ -264,9 +241,6 @@ test('Pennsylvania comparisons match the published calculation',
       .selectOption({ label: 'High (+2.0 FAR)' });
     await expect(transit_bar).not.toHaveAttribute('height', medium_height!);
     await expect(chart).toHaveAttribute('data-axis-top', String(axis));
-    await page.locator('.palette_preview summary').click();
-    await page.getByRole('button', { name: 'Navy + teal', exact: true })
-      .click();
     await expect(chart.locator('rect').first())
-      .toHaveCSS('fill', 'rgb(39, 76, 119)');
+      .toHaveCSS('fill', 'rgb(150, 122, 171)');
   });

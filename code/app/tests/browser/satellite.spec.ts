@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 test('aerial frames follow the scroll and the reform chapters',
   async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/story/aerials/');
     const story = page.locator('.satellite_story');
     const place = story.locator('.satellite_place');
     const year = story.locator('.satellite_year');
@@ -33,8 +33,6 @@ test('aerial frames follow the scroll and the reform chapters',
     await expect(outline).toHaveCount(0);
     await highlight_toggle.click();
     await expect(outline).toBeVisible();
-    await expect(page.locator('#street_views .street_photos figure'))
-      .toHaveCount(4);
     await story.getByRole('button', { name: 'Accessory dwelling units' })
       .click();
     await expect(place).toHaveText('North Hollywood');
@@ -47,4 +45,8 @@ test('aerial frames follow the scroll and the reform chapters',
     await expect(story.locator('.satellite_frame')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth))
       .toBeLessThanOrEqual(390);
+    await page.getByRole('link', { name: /Next: See what the homes look like/ })
+      .click();
+    await expect(page.locator('#street_views .street_photos figure'))
+      .toHaveCount(4);
   });
