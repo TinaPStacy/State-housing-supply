@@ -131,8 +131,9 @@
           communities plan together, and help housing be built at scale.</p>
         <p>Explore how five research-informed housing reforms could help
           close your state’s housing shortage.</p>
-        <p class="opening_credit">Developed by
-          <a href={equicity_url}>EquiCity Research</a>, using published
+        <p class="opening_credit">Developed by Christina Plerhoples Stacy, PhD,
+          founder of <a href={equicity_url}>EquiCity Research</a>, and Brian
+          Stacy, using published
           housing research and transparent modeling assumptions.</p>
       </div>
       <figure>

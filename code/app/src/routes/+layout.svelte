@@ -35,9 +35,8 @@
 <footer>
   <span>State Housing Navigator</span>
   <div>
-    <a href={equicity_url}>
-      Made by EquiCity Research</a>
-    <p>Christina Plerhoples Stacy, PhD · Founder and Principal<br />
+    <strong>Created by Christina Plerhoples Stacy, PhD, and Brian Stacy</strong>
+    <p>Christina is the founder of <a href={equicity_url}>EquiCity Research</a>.<br />
       <a href="mailto:equicityresearch@gmail.com">equicityresearch@gmail.com</a>
     </p>
   </div>

@@ -283,7 +283,7 @@
     exploratory status.</p>
   </details>
   <h2>AI assistance</h2>
-  <p><a href={equicity_url}>EquiCity Research</a> used AI tools, including OpenAI Codex, to assist
+  <p>The Navigator's creators used AI tools, including OpenAI Codex, to assist
     with coding, literature searches, data preparation, and drafting.
     Data sources, model assumptions, and validation checks are documented
     in the project's reproducibility materials.</p>
