@@ -4,10 +4,11 @@
   import ReformBars from './ReformBars.svelte';
   import type { TableRow } from './simulation';
   let { comparisons, paths, shortfall, state_name = 'Pennsylvania',
-    is_pa = true, parking_mix, parking_parameters }: {
+    is_pa = true, parking_mix, parking_parameters, existing_reforms = [] }: {
     comparisons: TableRow[]; paths: TableRow[]; shortfall: number;
     state_name?: string; is_pa?: boolean;
     parking_mix: number; parking_parameters: TableRow[];
+    existing_reforms?: TableRow[];
   } = $props();
   const labels: Record<string, string> = {
     missing_middle: 'Missing middle',
@@ -129,7 +130,8 @@
     development_fees: '#b48857'
   };
   let central_reforms = $derived(central.map(row => ({
-    label: labels[row.scenario],
+    label: labels[row.scenario] + (row.status === 'partial_unquantified'
+      ? ' (unadjusted)' : ''),
     color: colors[row.scenario],
     homes: +row.additional_net_homes
   })));
@@ -163,6 +165,9 @@
       `Selected case: ${setting}`, '',
       ...results.map(row => `${labels[row.scenario]}: ${exact_homes(row.value)} ` +
         `additional net homes. ${evidence[row.scenario][2]}`), '',
+      ...existing_reforms.map(row => `${labels[row.scenario]}: ${row.notes} ` +
+        `Source: ${row.source_url}`),
+      'A partial reform without measured coverage retains the conditional, unadjusted estimate.',
       ...(setting === 'central' ? [
         `Additional floor area ratio near rail: ${density}`,
         ...(!is_pa ? [`Missing middle coverage: ${coverage}%`] : []),
@@ -187,6 +192,25 @@
 <section aria-labelledby="heading-1">
   <p class="eyebrow">{state_name.toUpperCase()} · FIVE FULL YEARS · 2027–2031</p>
   <h2 id="heading-1" tabindex="-1">What could each reform add?</h2>
+  {#if existing_reforms.length}
+    <details class="quiet_details" open>
+      <summary>Reforms already enacted in {state_name}</summary>
+      <ul>
+        {#each existing_reforms as row}
+          <li><strong>{labels[row.scenario]}:</strong>
+            {#if row.policy_status === 'benchmark_in_baseline'}
+              Already in baseline; zero additional homes from repeating the rule.
+            {:else if row.policy_status === 'partial_adjusted'}
+              Estimate scaled to approximately {Math.round(+row.remaining_scope * 100)}%
+              of the original exposure.
+            {:else}
+              Partial reform; remaining exposure not quantified. Estimate is unadjusted.
+            {/if}
+            {row.notes} <a href={row.source_url}>Source</a></li>
+        {/each}
+      </ul>
+    </details>
+  {/if}
   <fieldset class="reform_controls" disabled={!ready}>
     <legend>Reforms to compare</legend>
     {#each Object.entries(labels) as [scenario, label]}
@@ -333,7 +357,7 @@
         {#each central as row}
           <li>
             <strong>{labels[row.scenario]}</strong>
-            {#if row.scenario === 'adu' && state_name === 'California'}
+            {#if row.status === 'benchmark_in_baseline'}
               <p>The benchmark rule is treated as already in the baseline.</p>
             {:else}
               <p>{range_labels[row.scenario]}:

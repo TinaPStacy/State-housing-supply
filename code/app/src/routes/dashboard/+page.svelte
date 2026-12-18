@@ -185,10 +185,12 @@
           (row: Record<string, string>) => +row.policy_year === 5)}
         paths={state_paths} shortfall={axis_shortfall} {state_name}
         is_pa={false} {parking_mix}
+        existing_reforms={data.existing_state_reforms.filter(
+          row => row.state_fips === state_fips)}
         parking_parameters={data.parking_benchmark_parameters}/>
       <details class="quiet_details" open={ready &&
         /[?&](share|policies|reform|horizon)=/.test(location.search)}>
-      <summary>Earlier exploratory simulator</summary>
+      <summary>Earlier exploratory simulator (does not adjust for existing laws)</summary>
       <Simulation {state_fips} {state_name}
         baselines={data.sandbox_baseline} responses={data.sandbox_responses}
         references={data.simulation_references}

@@ -57,6 +57,20 @@
     those assumptions. Households can still face high rents or a shortage
     of suitable homes in particular communities.</p>
   <h2 id="national-benchmarks">State reform comparisons</h2>
+  <p>We compare additional reforms with laws enacted by December 2026,
+    including laws taking effect at the start of the 2027 projection.
+    Where the benchmark is treated as already in place, its additional
+    effect is zero. Iowa and California meet this treatment for ADUs.
+    North Carolina's parking estimate is scaled to the share of homes
+    built since 2010 in the 20 coastal counties exempt from the new law.
+    This ACS proxy does not identify which projects have binding parking
+    requirements and may overstate remaining exposure within those counties.</p>
+  <p>Other identified partial reforms are flagged but not adjusted without
+    comparable legal and geographic coverage. Their estimates represent
+    conditional potential and may overstate incremental additions.
+    Unlisted state-reform combinations have not been systematically verified.
+    <a href={`${base}/data/existing_state_reforms.csv`} download>
+      Download the initial existing-law review and sources</a>.</p>
   <p>Each reform uses a common state baseline based on recent net housing
     growth. Permit flows use the 2023–2025 Census Building Permits Survey
     monthly totals. Outside Pennsylvania, detached housing is a proxy for
@@ -85,8 +99,8 @@
     annual rate to each state's estimated detached stock, with a one-year
     ramp before any additions. These fractions account approximately for
     existing rights, differences in demand and feasibility, and units that
-    may already exist. They are assumptions. California is assigned zero
-    additional homes from the modeled rule because its existing policy is
+    may already exist. They are assumptions. California and Iowa are assigned zero
+    additional homes from the modeled rule because their existing policy is
     treated as part of the baseline. California’s observed rate reflects a
     package of rules, including multiple units on some lots and limits on
     local setback and size restrictions. It cannot isolate the effect of

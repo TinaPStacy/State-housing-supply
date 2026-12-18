@@ -1,4 +1,5 @@
 source('code/R/benchmark_model.R')
+source('code/R/existing_state_reforms.R')
 
 lookup <- read.csv('data/state_lookup.csv', colClasses = 'character')
 history <- read.csv('code/app/static/data/history.csv',
@@ -79,6 +80,9 @@ for (state_fips in lookup$state_fips) {
   }
 }
 paths <- do.call(rbind, paths)
+rules <- existing_reform_scope()
+paths <- apply_existing_reform_scope(paths, rules)
+write.csv(rules, 'output/national/existing_state_reforms.csv', row.names = FALSE)
 stopifnot(nrow(paths) == 4500, !anyDuplicated(paths[1:4]))
 write.csv(paths, 'output/national/benchmark_paths.csv', row.names = FALSE)
 write.csv(do.call(rbind, exposure), 'output/national/benchmark_exposure.csv',
