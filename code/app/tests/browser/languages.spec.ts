@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('Spanish is the sole translated guide and shows current state estimates',
   async ({ page }) => {
+    await page.route('https://get.geojs.io/**', route => route.abort());
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto('/');
     await expect(page.getByRole('link', { name: 'Español' })).toBeVisible();

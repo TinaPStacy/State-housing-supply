@@ -2,8 +2,8 @@
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
   import { goto } from '$app/navigation';
-  import { equicity_url } from './site_links';
   import { states } from './model';
+  import { detect_visitor_state } from './visitor_state';
   import Neighborhood from './Neighborhood.svelte';
   import SatelliteScroller from './SatelliteScroller.svelte';
   import NeighborhoodPhotos from './NeighborhoodPhotos.svelte';
@@ -16,6 +16,7 @@
   let state_fips = $state('42');
   let stage = $state(0);
   let ready = $state(false);
+  let state_chosen = false;
   let manual_stage = -1;
   let steps_element: HTMLElement | undefined = $state();
   const reform_names = ['Starting neighborhood', 'More homes per lot',
@@ -84,6 +85,10 @@
   });
   onMount(() => {
     ready = true;
+    let active = true;
+    if (chapter === 5) void detect_visitor_state().then(fips => {
+      if (active && !state_chosen && fips) state_fips = fips;
+    });
     const hashes: Record<string, number> = {
       '#moving_chain_heading': 1, '#permission': 2, '#reform_design': 2,
       '#on_the_ground': 3, '#street_views': 4, '#your_state': 5,
@@ -93,6 +98,7 @@
     if (chapter === 0 && requested !== undefined) {
       goto(chapter_url(requested) + location.hash, { replaceState: true });
     }
+    return () => { active = false; };
   });
 </script>
 
@@ -131,10 +137,6 @@
           communities plan together, and help housing be built at scale.</p>
         <p>Explore how five research-informed housing reforms could help
           close your state’s housing shortage.</p>
-        <p class="opening_credit">Developed by Christina Plerhoples Stacy, PhD,
-          founder of <a href={equicity_url}>EquiCity Research</a>, and Brian
-          Stacy, using published
-          housing research and transparent modeling assumptions.</p>
       </div>
       <figure>
         <img src={`${base}/images/family-walking.jpg`}
@@ -285,7 +287,8 @@
       <StateMap selected="" onchange={open_state} disabled={!ready} expanded />
       <form method="get" action={`${base}/dashboard/`} class="state_entry">
         <label for="intro_state">Choose a state</label>
-        <select name="state" id="intro_state" bind:value={state_fips} disabled={!ready}>
+        <select name="state" id="intro_state" bind:value={state_fips}
+          disabled={!ready} onchange={() => { state_chosen = true; }}>
           {#each states as state}
             <option value={state.fips}>{state.name}</option>
           {/each}
@@ -313,7 +316,6 @@
     line-height: 1.08; }
   .navigator_opening img { width: 100%; height: auto;
     max-height: 43svh; object-fit: cover; }
-  .opening_credit { font-size: 13px; margin-bottom: 0; }
   .story_navigation { display: grid; align-items: center;
     grid-template-columns: 1fr auto 1fr; gap: 12px;
     border-top: 1px solid var(--accent-soft); padding-top: 16px;

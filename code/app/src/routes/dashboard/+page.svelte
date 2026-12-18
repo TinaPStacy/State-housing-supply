@@ -7,11 +7,13 @@
   import Simulation from '$lib/Simulation.svelte';
   import PaBenchmarks from '$lib/PaBenchmarks.svelte';
   import { states, format_number } from '$lib/model';
+  import { detect_visitor_state } from '$lib/visitor_state';
   let { data } = $props();
   let state_fips = $state('42');
   let slide = $state(1);
   let ready = $state(false);
   let share_message = $state('');
+  let state_chosen = false;
   const questions = [
     { slide: 1, title: 'What could reforms add?' },
     { slide: 0, title: 'How short is the state?' }
@@ -64,7 +66,10 @@
   function read_url() {
     const query = new URLSearchParams(location.search);
     const candidate = query.get('state');
-    state_fips = states.some(row => row.fips === candidate) ? candidate! : '42';
+    if (candidate && states.some(row => row.fips === candidate)) {
+      state_fips = candidate;
+      state_chosen = true;
+    }
     // Older links used four slides; the reform simulator was slide 3.
     const requested = Number(query.get('slide') ?? query.get('step') ?? 1);
     slide = requested === 1 || requested === 3 ? 1 : 0;
@@ -109,6 +114,14 @@
     let active = true;
     read_url();
     ready = true;
+    if (!state_chosen) void detect_visitor_state().then(fips => {
+      if (active && !state_chosen && fips) {
+        state_fips = fips;
+        const query = new URLSearchParams(location.search);
+        query.set('state', fips);
+        window.history.replaceState(null, '', '?' + query);
+      }
+    });
     const restore_view = () => {
       read_url();
       document.getElementById(`question-${slide}`)?.scrollIntoView();
@@ -142,7 +155,7 @@
   <aside class="dashboard_sidebar" aria-label="Explore states">
     <div><label for="state">State</label>
       <select id="state" bind:value={state_fips} disabled={!ready}
-        onchange={save_url}>
+        onchange={() => { state_chosen = true; save_url(); }}>
         {#each states as state}<option value={state.fips}>{state.name}</option>{/each}
       </select>
     </div>

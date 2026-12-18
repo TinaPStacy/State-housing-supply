@@ -282,6 +282,13 @@
     extrapolations. The CSV download records all inputs and the
     exploratory status.</p>
   </details>
+  <h2>Automatic state selection</h2>
+  <p>When you open a state selector without choosing a state, your browser
+    requests an approximate state from <a href="https://www.geojs.io/privacy/">
+      GeoJS</a>, an external IP location service. The Navigator stores only
+    the suggested state code for the browser session. It does not store
+    your IP address or precise location. You can always choose another
+    state. A direct link to a state takes precedence over the suggestion.</p>
   <h2>AI assistance</h2>
   <p>The Navigator's creators used AI tools, including OpenAI Codex, to assist
     with coding, literature searches, data preparation, and drafting.

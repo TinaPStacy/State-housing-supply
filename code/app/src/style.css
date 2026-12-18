@@ -527,7 +527,12 @@ h1, h2, h3, .brand {
 .satellite_section > p { font-size: 18px; max-width: 640px; }
 
 /* Keep the opening compact while letting zoomed and small screens reflow. */
-body:has(.opening_page) footer { display: none; }
+body:has(.opening_page) #main { margin-bottom: auto; }
+body:has(.opening_page) { min-height: 100svh; display: flex;
+  flex-direction: column; }
+body:has(.opening_page) #main { width: 100%; }
+body:has(.opening_page) footer { padding-block: 12px; }
+body:has(.opening_page) .footer_logo { width: 130px; }
 body:has(.opening_page) .site_header { padding-block: 10px; }
 body:has(.opening_page) .equicity_logo { width: 118px; }
 @media (prefers-reduced-motion: reduce) {

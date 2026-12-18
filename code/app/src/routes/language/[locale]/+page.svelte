@@ -2,13 +2,22 @@
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
   import { states, format_number } from '$lib/model';
+  import { detect_visitor_state } from '$lib/visitor_state';
   import { guides } from '$lib/language_guides';
   import ReformBars from '$lib/ReformBars.svelte';
   let { data } = $props();
   let guide = $derived(guides[data.locale as keyof typeof guides]);
   let state_fips = $state('42');
   let ready = $state(false);
-  onMount(() => { ready = true; });
+  let state_chosen = false;
+  onMount(() => {
+    ready = true;
+    let active = true;
+    void detect_visitor_state().then(fips => {
+      if (active && !state_chosen && fips) state_fips = fips;
+    });
+    return () => { active = false; };
+  });
   const slugs = ['why-supply', 'reforms', 'aerials', 'homes'];
   const reform_ids = ['missing_middle', 'transit_density', 'parking',
     'adu', 'development_fees'];
@@ -44,7 +53,8 @@
   <section aria-labelledby="translated_state">
     <h2 id="translated_state">{guide.state_title}</h2>
     <label for="translated_state_select">{guide.state_label}</label>
-    <select id="translated_state_select" bind:value={state_fips} disabled={!ready}>
+    <select id="translated_state_select" bind:value={state_fips}
+      disabled={!ready} onchange={() => { state_chosen = true; }}>
       {#each states as item}
         <option value={item.fips} lang="en">{item.name}</option>
       {/each}
