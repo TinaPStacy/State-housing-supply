@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - 'code/app/**'
+      - 'submission/**'
       - '.github/workflows/pages.yml'
 
 permissions:
@@ -38,6 +39,11 @@ jobs:
         run: npm run build
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+      - name: Include public challenge deliverables
+        run: |
+          mkdir -p build/submission
+          cp ../../submission/*.pdf ../../submission/*.mp4 \
+            ../../submission/*.srt build/submission/
       - uses: actions/upload-pages-artifact@v4
         with:
           path: code/app/build

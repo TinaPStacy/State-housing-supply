@@ -1,0 +1,283 @@
+1
+00:00:00,370 --> 00:00:04,690
+America is short millions of homes, but the
+rules that shape what we build,
+
+2
+00:00:05,270 --> 00:00:09,050
+where we build it, and how much it costs,
+are not set in stone.
+
+3
+00:00:09,690 --> 00:00:10,530
+I'm Christina Stacy.
+
+4
+00:00:11,290 --> 00:00:15,630
+Brian Stacy and I developed the State
+Housing Navigator to help policymakers
+
+5
+00:00:15,630 --> 00:00:20,770
+understand how five research-informed
+housing reforms could help address the
+
+6
+00:00:20,770 --> 00:00:23,890
+housing shortage in every state and the
+District of Columbia.
+
+7
+00:00:24,630 --> 00:00:27,590
+Why would building new housing make existing
+housing more affordable?
+
+8
+00:00:28,590 --> 00:00:32,330
+As people move into new homes, they free up
+other homes for new residents.
+
+9
+00:00:32,990 --> 00:00:36,610
+Research finds that these moving chains can
+reach neighborhoods where people have
+
+10
+00:00:36,610 --> 00:00:37,230
+lower incomes.
+
+11
+00:00:38,190 --> 00:00:41,210
+More housing can help relieve competition
+for existing homes.
+
+12
+00:00:42,110 --> 00:00:47,070
+This tool explores five ways states can make
+housing easier to build, allowing more
+
+13
+00:00:47,070 --> 00:00:52,330
+homes on a lot, allowing more density near
+transit, removing minimum parking
+
+14
+00:00:52,330 --> 00:00:52,830
+requirements,
+
+15
+00:00:53,570 --> 00:00:55,570
+allowing accessory dwelling units,
+
+16
+00:00:56,230 --> 00:00:57,890
+and reducing development fees.
+
+17
+00:00:58,510 --> 00:01:00,490
+How these reforms are designed matters.
+
+18
+00:01:01,330 --> 00:01:06,210
+For example, California's accessory dwelling
+unit law allows multiple units on some
+
+19
+00:01:06,210 --> 00:01:08,010
+lots and limits local restriction.
+
+20
+00:01:08,610 --> 00:01:11,410
+More restrictive policies may produce far
+fewer homes.
+
+21
+00:01:11,670 --> 00:01:17,470
+We also include real aerial views of some of
+these changes, as well as photographs
+
+22
+00:01:17,470 --> 00:01:22,230
+at the street level to help visitors
+visualize the types of changes that are
+
+23
+00:01:22,230 --> 00:01:25,370
+possible. Now let's explore what these
+reforms could mean in your state.
+
+24
+00:01:25,690 --> 00:01:29,790
+The Navigator automatically suggests your
+state based on your approximate location.
+
+25
+00:01:30,370 --> 00:01:32,350
+I'm in Virginia, so let's start here.
+
+26
+00:01:32,750 --> 00:01:34,990
+Our model estimates that Virginia was short
+
+27
+00:01:35,610 --> 00:01:38,850
+about 112,000 homes in 2024.
+
+28
+00:01:39,330 --> 00:01:43,730
+Under our central assumptions, allowing more
+homes per lot could add approximately
+
+29
+00:01:44,130 --> 00:01:47,150
+11,600 homes over five years,
+
+30
+00:01:47,950 --> 00:01:50,230
+beyond what we would expect under current
+trends.
+
+31
+00:01:51,070 --> 00:01:56,790
+Accessory dwelling units could add about
+7,500 more homes, reforms, and the other
+
+32
+00:01:56,790 --> 00:01:58,730
+reforms could also contribute.
+
+33
+00:01:59,230 --> 00:02:03,110
+Users can compare individual reforms, adjust
+assumptions,
+
+34
+00:02:04,270 --> 00:02:07,230
+and see how the estimated impacts change
+over time.
+
+35
+00:02:07,930 --> 00:02:10,430
+These are conditional estimates rather than
+predictions,
+
+36
+00:02:11,210 --> 00:02:13,870
+and the effects of different reforms may
+overlap.
+
+37
+00:02:14,330 --> 00:02:18,550
+Because housing markets and existing
+policies differ across states,
+
+38
+00:02:19,190 --> 00:02:22,930
+the potential impacts of these reforms may
+vary across the country.
+
+39
+00:02:22,930 --> 00:02:26,890
+Users can explore any state and the District
+of Columbia,
+
+40
+00:02:27,750 --> 00:02:32,050
+share their selected scenario, or download a
+customized policy brief.
+
+41
+00:02:32,670 --> 00:02:35,830
+Our housing shortage estimates draw on
+Census microdata.
+
+42
+00:02:36,410 --> 00:02:39,270
+Our reform scenarios combine published
+housing research,
+
+43
+00:02:40,010 --> 00:02:40,790
+state-level data,
+
+44
+00:02:41,570 --> 00:02:43,310
+and transparent modeling assumptions.
+
+45
+00:02:43,870 --> 00:02:46,010
+The strength of the evidence varies by
+reform.
+
+46
+00:02:46,890 --> 00:02:49,070
+We make our data, code, assumptions,
+
+47
+00:02:49,750 --> 00:02:53,670
+and limitations available so that others can
+exam examine, reproduce,
+
+48
+00:02:54,330 --> 00:02:55,870
+or improve our work.
+
+49
+00:02:56,230 --> 00:03:00,430
+We also designed the website with
+accessibility in mind and include a Spanish
+
+50
+00:03:00,430 --> 00:03:01,850
+language summary guide.
+
+51
+00:03:02,450 --> 00:03:05,710
+Increasing housing supply matters, but is
+not enough.
+
+52
+00:03:06,310 --> 00:03:10,830
+Market rate housing is unlikely to provide
+homes affordable to households with
+
+53
+00:03:10,830 --> 00:03:15,310
+extremely low income. Leaders also need to
+expand and preserve public and assisted
+
+54
+00:03:15,310 --> 00:03:15,850
+housing,
+
+55
+00:03:16,430 --> 00:03:18,910
+reduce the cost of building and operating
+homes,
+
+56
+00:03:19,690 --> 00:03:23,310
+and improve household income. Our goal is to
+help states move beyond broad
+
+57
+00:03:23,310 --> 00:03:28,370
+discussions about the housing crisis and
+towards informed decisions about what they
+
+58
+00:03:28,370 --> 00:03:28,830
+can do.
+
+59
+00:03:29,450 --> 00:03:33,150
+We hope that the state housing Navigator
+makes housing research more accessible,
+
+60
+00:03:33,630 --> 00:03:34,010
+transparent,
+
+61
+00:03:34,690 --> 00:03:36,110
+and actionable. Thank you.
