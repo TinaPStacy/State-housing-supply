@@ -13,6 +13,15 @@ export const guides = {
       { title: 'Vea cómo son las viviendas',
         body: 'Los ejemplos a nivel de calle incluyen casas adosadas, apartamentos y una pequeña vivienda accesoria. Estas viviendas pueden ampliar las opciones de los hogares.' }
     ],
+    design_title: 'Cómo diseñar reformas para lograr un mayor impacto',
+    design_recommendations: [
+      'Más viviendas por lote: permitir dúplex, tríplex y edificios de cuatro viviendas sin permisos especiales, con normas de tamaño y distancias a los linderos compatibles.',
+      'Viviendas cerca del transporte público: permitir apartamentos cerca de servicios frecuentes, con suficiente altura y densidad para que los proyectos sean viables.',
+      'Estacionamiento: eliminar los mínimos obligatorios y permitir que los constructores respondan a las necesidades de los residentes.',
+      'Viviendas accesorias: permitir varias unidades cuando sea viable, con tamaños y distancias razonables, trámites sencillos y sin exigir estacionamiento adicional.',
+      'Tasas de desarrollo: reducir o aplazar las tasas que dificultan la construcción y buscar otras formas de financiar la infraestructura y los servicios.'
+    ],
+    design_note: 'Estas son recomendaciones de diseño, no estimaciones independientes del efecto de cada medida.',
     state_title: '¿Cuántas viviendas adicionales podría tener su estado?',
     state_label: 'Elija un estado',
     gap: 'Déficit estimado de viviendas en 2024',

@@ -47,6 +47,15 @@
     <section>
       <h2>{chapter.title}</h2>
       <p>{chapter.body}</p>
+      {#if index === 1}
+        <h3>{guide.design_title}</h3>
+        <ul>
+          {#each guide.design_recommendations as recommendation}
+            <li>{recommendation}</li>
+          {/each}
+        </ul>
+        <p>{guide.design_note}</p>
+      {/if}
       <a href={`${base}/story/${slugs[index]}/`}>{guide.english}</a>
     </section>
   {/each}

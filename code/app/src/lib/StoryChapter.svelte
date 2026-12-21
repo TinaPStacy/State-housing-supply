@@ -243,6 +243,28 @@
       extra homes a particular setback, size cap, or unit limit would
       produce on its own.
       <a href={`${base}/methods/#additional-reforms`}>See the ADU assumptions</a></p>
+    <h3>Design reforms for greater impact</h3>
+    <ul class="design_recommendations">
+      <li><strong>More homes per lot:</strong> Allow duplexes, triplexes and
+        fourplexes by right across a broad area. Align lot-size, setback and
+        building-size rules so those homes can actually fit.</li>
+      <li><strong>Homes near transit:</strong> Allow apartments by right
+        near frequent transit, with enough height and density to support
+        financially feasible projects.</li>
+      <li><strong>Parking reform:</strong> Eliminate minimum parking
+        requirements, rather than just reduce them. Let builders provide
+        parking based on residents' needs.</li>
+      <li><strong>Accessory dwelling units:</strong> Allow multiple units
+        where feasible, reasonable setbacks and sizes, straightforward
+        approvals and no additional parking requirement.</li>
+      <li><strong>Development fees:</strong> Reduce or defer fees that make
+        housing infeasible, especially for smaller homes. Plan for other
+        ways to fund necessary infrastructure and services.</li>
+    </ul>
+    <p>Across reforms, states can set clear standards, simplify approvals,
+      track permits and completed homes, and address remaining barriers.
+      These are design recommendations, not separate estimates of each
+      provision's effect.</p>
   </section>
 
   {:else if chapter === 3}
@@ -327,6 +349,8 @@
   .story_navigation span { font-size: 14px; }
   .gap_story { max-width: 68ch; padding: 42px 0; }
   .gap_story h2 { font-size: clamp(24px, 3vw, 36px); }
+  .design_recommendations { padding-inline-start: 1.4em; }
+  .design_recommendations li { margin-block: 0.65em; }
   .reform_steps_menu { display: flex; flex-wrap: wrap; gap: 6px;
     margin-bottom: 20px; }
   .reform_steps_menu button[aria-pressed='true'] {

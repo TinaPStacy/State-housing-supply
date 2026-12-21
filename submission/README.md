@@ -15,10 +15,7 @@ Christina Stacy, PhD (founder, EquiCity Research), and Brian Stacy, PhD
 | Source code | [Repository README](../README.md), [MIT license](../LICENSE), [model and app code](../code/) |
 | Dependency inventories | [npm CycloneDX SBOM](npm_sbom.cyclonedx.json), [R dependency inventory](r_dependency_inventory.csv) |
 
-The demo uses Christina's December 19 recording, edited to remove repeated
-takes and silent browsing, with conservative audio cuts to preserve word
-endings. The slide deck uses the latest supplied revision
-and the published national central estimates. The PDF is the required deck
+The slide deck uses the published national central estimates. The PDF is the required deck
 submission; editable files are included for convenience.
 
 ## Disclosures and outstanding verification
@@ -34,10 +31,16 @@ submission; editable files are included for convenience.
 - The first-party source code is MIT licensed. Third-party photos and data
   retain their original rights; see [photo credits](../data/photo_credits.csv).
 - The npm inventory is provided but is not the organizer-required GitHub
-  dependency graph export. The team must obtain that export and verify
-  GitHub security settings and unresolved alerts. R and certain R packages
-  have copyleft licenses; the competition's dependency eligibility rule
-  requires resolution or organizer clarification. No compliance claim is made.
+  dependency graph export. The owner reports enabling the dependency graph
+  on December 21; the official export is pending. Security settings and
+  unresolved alerts require owner verification.
+- On December 21, GitHub reported successful CodeQL and Pages runs for
+  commit `99c6341`; offline tests passed for `4f7a26f`. CodeQL does not
+  cover R in this repository. Passing workflows do not establish zero alerts.
+- R and certain R packages have copyleft licenses. The live static website
+  does not require R, but the reproducible analytical pipeline does. The
+  competition's dependency eligibility rule requires resolution or written
+  organizer clarification; no exemption or compliance claim is made.
 - Model estimates are conditional, not forecasts. The existing-law review
   is incomplete, and estimates for some partial reforms are unadjusted.
 

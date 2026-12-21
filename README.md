@@ -429,12 +429,14 @@ see LICENSE and data/photo_credits.csv. Data retain their source terms.
 
 The challenge's dependency rule requires organizer clarification for GPL
 analysis tools, including R and several locked packages. No compliance
-claim is made. Dependabot and CodeQL configuration files are present, but
-repository security settings, private-repository eligibility, zero-alert
-status, and workflow execution have not been verified. R is outside the
-configured CodeQL language coverage. Before submission, export GitHub's
-SBOM and supplement its coverage with the R dependency inventory. The
-current npm SBOM is a development artifact, not the required final export.
+claim is made. As of December 21, 2026, the repository is public and
+GitHub reports successful CodeQL and Pages workflows for commit `99c6341`.
+Offline tests passed for `4f7a26f`. R is outside the configured CodeQL
+language coverage. The owner reports enabling the dependency graph on
+December 21. The GitHub SBOM export and owner verification of security
+settings and unresolved alerts remain pending. The npm SBOM supplements, but does not replace,
+the official export. The analytical pipeline uses R; the static website
+does not. Organizer clarification is needed for copyleft dependencies.
 
 
 Validation for the second review: the offline R tests, four JavaScript
@@ -1428,3 +1430,12 @@ Removed the Amharic guide and its navigation link because its translation
 could not be reviewed. Retained the Spanish guide and its interactive
 state estimates. Moved Español into a standalone language button outside
 the main navigation, including on small screens.
+
+### 2026-12-21: Reform design recommendations and submission review
+
+Added concise recommendations for all five reforms to the story chapter
+and the Spanish summary. Clarified that these are recommendations, not
+independent causal estimates. Updated the submission disclosures and
+checked public GitHub workflow status. Svelte checks, all 16 app tests,
+and the static build passed. The official SBOM, owner security
+checks, and organizer clarification of copyleft dependencies remain open.
