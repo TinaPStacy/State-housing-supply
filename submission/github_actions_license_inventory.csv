@@ -1,0 +1,8 @@
+repository,workflow_version,declared_license,source
+r-lib/actions,v2,CC0-1.0,https://github.com/r-lib/actions/blob/v2/LICENSE
+actions/checkout,v4,MIT,https://github.com/actions/checkout/blob/v4/LICENSE
+actions/setup-node,v4,MIT,https://github.com/actions/setup-node/blob/v4/LICENSE
+github/codeql-action,v3,MIT,https://github.com/github/codeql-action/blob/v3/LICENSE
+actions/upload-pages-artifact,v4,MIT,https://github.com/actions/upload-pages-artifact/blob/v4/LICENSE
+actions/configure-pages,v5,MIT,https://github.com/actions/configure-pages/blob/v5/LICENSE
+actions/deploy-pages,v4,MIT,https://github.com/actions/deploy-pages/blob/v4/LICENSE

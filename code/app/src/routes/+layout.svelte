@@ -27,9 +27,14 @@
     <a href={`${base}/evidence/`}>Research &amp; evidence</a>
     <a href={`${base}/affordability/`}>Affordability for all</a>
   </nav>
-  <a class="language_link" href={`${base}/language/es/`} lang="es">
-    Español
-  </a>
+  <div class="header_actions">
+    <a class="language_link" href={`${base}/language/es/`} lang="es">
+      Español
+    </a>
+    <a class="primary skip_state_link" href={`${base}/dashboard/?slide=1`}>
+      Skip to my state →
+    </a>
+  </div>
 </header>
 {@render children()}
 <footer>

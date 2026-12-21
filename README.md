@@ -432,9 +432,9 @@ analysis tools, including R and several locked packages. No compliance
 claim is made. As of December 21, 2026, the repository is public and
 GitHub reports successful CodeQL and Pages workflows for commit `99c6341`.
 Offline tests passed for `4f7a26f`. R is outside the configured CodeQL
-language coverage. The owner reports enabling the dependency graph on
-December 21. The GitHub SBOM export and owner verification of security
-settings and unresolved alerts remain pending. The npm SBOM supplements, but does not replace,
+language coverage. The official GitHub SPDX SBOM was exported December
+21 and is in `submission/`, along with R and workflow license inventories.
+Owner verification of security settings and unresolved alerts remains pending. The npm SBOM supplements, but does not replace,
 the official export. The analytical pipeline uses R; the static website
 does not. Organizer clarification is needed for copyleft dependencies.
 
@@ -1439,3 +1439,18 @@ independent causal estimates. Updated the submission disclosures and
 checked public GitHub workflow status. Svelte checks, all 16 app tests,
 and the static build passed. The official SBOM, owner security
 checks, and organizer clarification of copyleft dependencies remain open.
+
+### 2026-12-21: Complete official dependency inventory
+
+Added the official GitHub SPDX 2.3 export (138 package records), matched
+all 51 locked R package versions to local license declarations, and checked
+upstream licenses for the seven workflow repositories with missing SPDX
+licenses. Flagged R copyleft and the CC0 R setup action for clarification.
+The previous commit's CodeQL, Pages and offline tests all passed. Owner
+verification of security settings and organizer clarification remain open.
+
+### 2026-12-21: Add a direct link to the visitor's state
+
+Added a sitewide Skip to my state button in the upper-right header. It
+opens the reform dashboard, which already detects the visitor's state
+when no state is selected. The state dropdown remains available.

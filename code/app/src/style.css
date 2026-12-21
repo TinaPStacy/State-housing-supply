@@ -26,6 +26,20 @@ nav a { text-decoration: none; }
   border: 1px solid var(--accent-dark); border-radius: 6px;
   font-size: 14px; text-decoration: none; }
 .site_header .language_link:hover { background: var(--accent-soft); }
+.header_actions { flex: 0 0 auto; display: flex; gap: 8px;
+  align-items: center; justify-content: flex-end; }
+.site_header .skip_state_link { display: inline-flex; align-items: center;
+  justify-content: center; min-height: 44px; padding: 8px 12px;
+  text-align: center; font-size: 14px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .site_header { display: grid; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start; gap: 12px; }
+  .site_header > nav { grid-column: 1 / -1; grid-row: 2; }
+  .site_header .header_actions { grid-column: 2; grid-row: 1;
+    flex-direction: column; align-items: flex-end; }
+  .site_header .brand { min-width: 0; }
+  .site_header .brand img { max-width: 100%; }
+}
 main { max-width: 1460px; margin: auto; padding: 38px 4% 60px; }
 .intro { display: flex; justify-content: space-between;
   align-items: center; gap: 25px; margin-bottom: 24px; }
@@ -212,10 +226,6 @@ details a { margin-right: 18px; }
   .story_progress { margin: 20px 0 28px; }
   .story_navigation { margin-top: 24px; }
   .journey_steps button { flex: 1 1 45%; }
-  .site_header { display: grid; grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start; gap: 12px; }
-  .site_header > nav { grid-column: 1 / -1; grid-row: 2; }
-  .site_header .language_link { grid-column: 2; grid-row: 1; }
   main { padding: 24px 16px; }
   .workspace { grid-template-columns: 1fr; }
   aside { display: grid; grid-template-columns: 1fr; }

@@ -13,7 +13,7 @@ Christina Stacy, PhD (founder, EquiCity Research), and Brian Stacy, PhD
 | Model and assumptions (2 pages) | [PDF](Model_and_Assumptions_Overview.pdf), [Word](Model_and_Assumptions_Overview.docx) |
 | Policy scenario comparison (1 page) | [PDF](Policy_Scenario_Comparison.pdf), [Word](Policy_Scenario_Comparison.docx) |
 | Source code | [Repository README](../README.md), [MIT license](../LICENSE), [model and app code](../code/) |
-| Dependency inventories | [npm CycloneDX SBOM](npm_sbom.cyclonedx.json), [R dependency inventory](r_dependency_inventory.csv) |
+| Dependency inventories | [Official GitHub SPDX SBOM](github_sbom.spdx.json), [npm CycloneDX SBOM](npm_sbom.cyclonedx.json), [R dependency inventory](r_dependency_inventory.csv), [GitHub Actions license inventory](github_actions_license_inventory.csv) |
 
 The slide deck uses the published national central estimates. The PDF is the required deck
 submission; editable files are included for convenience.
@@ -30,16 +30,20 @@ submission; editable files are included for convenience.
   and the [source and existing-law documentation](../data/).
 - The first-party source code is MIT licensed. Third-party photos and data
   retain their original rights; see [photo credits](../data/photo_credits.csv).
-- The npm inventory is provided but is not the organizer-required GitHub
-  dependency graph export. The owner reports enabling the dependency graph
-  on December 21; the official export is pending. Security settings and
-  unresolved alerts require owner verification.
+- The official GitHub SPDX 2.3 SBOM was exported December 21, 2026.
+  It contains 138 package records, including the repository itself. Its
+  eight unlicensed action records are supplemented by the upstream
+  workflow license inventory. `r-lib/actions@v2` declares CC0-1.0;
+  its eligibility under the challenge rule needs clarification.
+  Security settings and unresolved alerts require owner verification.
 - On December 21, GitHub reported successful CodeQL and Pages runs for
-  commit `99c6341`; offline tests passed for `4f7a26f`. CodeQL does not
+  commit `99c6341`; offline tests also passed for that commit. CodeQL does not
   cover R in this repository. Passing workflows do not establish zero alerts.
 - R and certain R packages have copyleft licenses. The live static website
   does not require R, but the reproducible analytical pipeline does. The
-  competition's dependency eligibility rule requires resolution or written
+  supplementary R inventory records licenses from matching installed
+  DESCRIPTION files for all 51 locked packages, including GPL, LGPL and
+  MPL licenses. The competition's dependency eligibility rule requires resolution or written
   organizer clarification; no exemption or compliance claim is made.
 - Model estimates are conditional, not forecasts. The existing-law review
   is incomplete, and estimates for some partial reforms are unadjusted.
