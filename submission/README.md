@@ -9,14 +9,15 @@ Christina Stacy, PhD (founder, EquiCity Research), and Brian Stacy, PhD
 | --- | --- |
 | Live interactive tool | [State Housing Navigator](https://tinapstacy.github.io/State-housing-supply/) |
 | Slide deck (12 slides) | [PDF](State_Housing_Navigator_Pitch.pdf), [editable PowerPoint](State_Housing_Navigator_Pitch.pptx) |
-| Demonstration video (3:37) | [MP4](State_Housing_Navigator_Demo.mp4), [optional SRT captions](State_Housing_Navigator_Captions.srt) |
+| Demonstration video (3:53) | [MP4](State_Housing_Navigator_Demo.mp4), [optional SRT captions](State_Housing_Navigator_Captions.srt) |
 | Model and assumptions (2 pages) | [PDF](Model_and_Assumptions_Overview.pdf), [Word](Model_and_Assumptions_Overview.docx) |
 | Policy scenario comparison (1 page) | [PDF](Policy_Scenario_Comparison.pdf), [Word](Policy_Scenario_Comparison.docx) |
 | Source code | [Repository README](../README.md), [MIT license](../LICENSE), [model and app code](../code/) |
 | Dependency inventories | [npm CycloneDX SBOM](npm_sbom.cyclonedx.json), [R dependency inventory](r_dependency_inventory.csv) |
 
 The demo uses Christina's December 19 recording, edited to remove repeated
-takes and silent browsing. The slide deck uses the latest supplied revision
+takes and silent browsing, with conservative audio cuts to preserve word
+endings. The slide deck uses the latest supplied revision
 and the published national central estimates. The PDF is the required deck
 submission; editable files are included for convenience.
 
